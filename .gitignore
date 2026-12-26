@@ -1,7 +1,3 @@
 .venv/
-<<<<<<< HEAD
-simulatie/
-=======
 simulatie/
 __pycache__/
->>>>>>> 7ba6f73 (first commit)
