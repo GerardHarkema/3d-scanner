@@ -1,3 +1,10 @@
 .venv/
 simulatie/
 __pycache__/
+
+# opnamen van scannen.py
+scan_*/
+# opnamen met een eigen naam
+*_grijs.png
+*_diepte.png
+scan.json
