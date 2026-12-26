@@ -14,8 +14,10 @@ LINKS, RECHTS = dai.CameraBoardSocket.CAM_B, dai.CameraBoardSocket.CAM_C
 
 
 class Camera:
-    def __init__(self, fps=20, dichtbij=False, max_belichting_ms=6.0):
+    def __init__(self, fps=20, dichtbij=False, max_belichting_ms=6.0, imu=False):
         self.fps, self.dichtbij, self.belichting = fps, dichtbij, max_belichting_ms
+        self.wil_imu, self.imu_rij, self.R_ic = imu, None, None
+        self.tijd = 0.0                                       # tijdstip van het laatste beeld (s)
 
     def __enter__(self):
         self.pipeline = p = dai.Pipeline()
@@ -60,7 +62,38 @@ class Camera:
         stereo.rectifiedLeft.link(sync.inputs["links"])
         stereo.depth.link(sync.inputs["diepte"])
         self.rij = sync.out.createOutputQueue(maxSize=2, blocking=False)
+        if self.wil_imu:
+            self._start_imu(p)
         p.start()
+
+    def _start_imu(self, p):
+        """Zet de IMU aan, als deze camera er een heeft."""
+        naam = self.device.getConnectedIMU()
+        if not naam or naam.upper() in ("NONE", "UNKNOWN"):
+            return
+        imu = p.create(dai.node.IMU)
+        imu.enableIMUSensor([dai.IMUSensor.ACCELEROMETER_UNCALIBRATED,
+                             dai.IMUSensor.GYROSCOPE_UNCALIBRATED], 200)
+        imu.setBatchReportThreshold(5)
+        imu.setMaxBatchReports(20)
+        self.imu_rij = imu.out.createOutputQueue(maxSize=100, blocking=False)
+        try:                                                   # stand van de IMU t.o.v. de camera
+            kal = self.device.readCalibration()
+            R = np.array(kal.getStereoLeftRectificationRotation()) \
+                @ np.array(kal.getImuToCameraExtrinsics(LINKS))[:3, :3]
+            if np.allclose(R @ R.T, np.eye(3), atol=0.01) and np.linalg.det(R) > 0:
+                self.R_ic = R
+        except RuntimeError:
+            pass                                               # wordt later uit de scan bepaald
+
+    def lees_imu(self):
+        """Nieuwe metingen: [tijd (s), gyro xyz (rad/s), versnelling xyz (m/s2)]."""
+        uit = []
+        while self.imu_rij is not None and (g := self.imu_rij.tryGet()) is not None:
+            for q in g.packets:
+                w, a = q.gyroscope, q.acceleroMeter
+                uit.append([w.getTimestampDevice().total_seconds(), w.x, w.y, w.z, a.x, a.y, a.z])
+        return uit
 
     def __exit__(self, *a):
         self.pipeline.__exit__(*a)
@@ -69,6 +102,7 @@ class Camera:
         """Geeft (grijsbeeld uint8, diepte uint16 in mm, K 3x3)."""
         g = self.rij.get()
         links, diepte = g["links"], g["diepte"]
+        self.tijd = links.getTimestampDevice().total_seconds()
         K = np.array(diepte.getTransformation().getIntrinsicMatrix(), float)
         grijs = links.getCvFrame()
         if grijs.ndim == 3:

@@ -134,8 +134,11 @@ def main():
           f"camerapositie voor kalibratie {np.median(posfout):.1f} mm ernaast")
     p, vlak, gevonden = reconstrueer(a.map, a.map + ".stl", a.voxel)
 
-    # Vergelijk met de echte vorm. Vel 'vast' is de oorsprong, dus eerst fijn uitlijnen.
-    s = o3d.t.geometry.RaycastingScene()
+    vergelijk(p, vlak, delen)
+
+
+def vergelijk(p, vlak, delen):
+    """Vergelijkt de scan met de echte vorm, na fijn uitlijnen (de oorsprong ligt niet vast)."""
     echt = o3d.geometry.TriangleMesh()
     for deel in delen:
         echt += deel.to_legacy()

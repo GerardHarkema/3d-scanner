@@ -175,6 +175,8 @@ def schrijf_stl(pad, p, vlak):
 def reconstrueer(map_, uit, voxel=2.0, doos=300.0, onderkant=4.0):
     map_ = Path(map_)
     info = json.loads((map_ / "scan.json").read_text())
+    if info.get("modus") == "vrij":
+        raise SystemExit(f"Dit is een scan zonder mat. Gebruik: python reconstrueer_vrij.py {map_}")
     K, mat, det = np.array(info["K"]), Mat(info["kolommen"], info["rijen"]), maak_detector()
     paden = sorted(map_.glob("*_grijs.png"))
     print(f"{len(paden)} beelden lezen")
@@ -197,7 +199,11 @@ def reconstrueer(map_, uit, voxel=2.0, doos=300.0, onderkant=4.0):
     print(f"Mat gekalibreerd: markerfout van {voor:.2f} naar {np.mean([p.fout for p in poses]):.2f} px, "
           f"{len(poses)} beelden bruikbaar")
     a, b = corrigeer_diepte(poses, d, mat)
+    return *maak_stl(poses, d, K, a, b, uit, voxel, doos, onderkant), mat
 
+
+def maak_stl(poses, d, K, a, b, uit, voxel, doos, onderkant):
+    """Voegt de dieptekaarten samen en schrijft de STL. De tafel ligt op z = 0."""
     marge = 20
     vol = Volume(doos + 2 * marge, doos + marge, voxel, trunc=max(4 * voxel, 8.0))
     n = min(8, os.cpu_count() or 1)
@@ -210,13 +216,13 @@ def reconstrueer(map_, uit, voxel=2.0, doos=300.0, onderkant=4.0):
     print()
     mesh = naar_mesh(vol.veld(onderkant), vol)
     if mesh is None:
-        raise SystemExit("Geen object gevonden. Stond het in het midden van de mat?")
+        raise SystemExit("Geen object gevonden. Stond het in het midden van het scanvolume?")
     p, vlak = mesh
     schrijf_stl(uit, p, vlak)
     m = p.max(0) - p.min(0)
     print(f"{uit}: {len(vlak)} driehoeken, {m[0]:.0f} x {m[1]:.0f} x {m[2]:.0f} mm, "
           f"{'gesloten' if is_gesloten(vlak) else 'NIET helemaal gesloten'}")
-    return p, vlak, mat
+    return p, vlak
 
 
 if __name__ == "__main__":

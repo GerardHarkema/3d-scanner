@@ -2,7 +2,7 @@
 
 Handscanner in Python voor de OAK-D Lite. Scant objecten tot 30 × 30 × 30 cm en maakt er een
 gesloten STL van, met maten in mm. Het object staat op een geprinte markermat en jij loopt er
-met de camera omheen.
+met de camera omheen. Het kan ook zonder mat, op een ondergrond met patroon zoals een krant.
 
 ## Handleiding
 
@@ -18,7 +18,11 @@ Installeren, de mat printen, de camera testen en scannen staat stap voor stap in
 | `scannen.py` | Neemt een scan op |
 | `reconstrueer.py` | Maakt van een opname een STL |
 | `test_simulatie.py` | Test de hele keten zonder camera |
+| `scannen_vrij.py` | Neemt een scan op zonder markermat, met IMU |
+| `reconstrueer_vrij.py` | Maakt van een opname zonder markermat een STL |
+| `test_simulatie_vrij.py` | Test de variant zonder markermat, zonder camera |
 | `mat.py`, `oakd.py` | Hulpmodules voor de markermat en de camera |
+| `volgen.py`, `tafel.py` | Hulpmodules voor de variant zonder markermat |
 
 ## Stand van zaken
 
