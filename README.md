@@ -13,7 +13,8 @@ met de camera omheen. Een klein object kan ook op een draaiplateau van 260 mm. H
 ## Handleiding
 
 Installeren, de mat printen, de camera testen en scannen staat stap voor stap in de
-[handleiding](HANDLEIDING.md), ook in het [Engels](MANUAL.md).
+[handleiding](HANDLEIDING.md), ook in het [Engels](MANUAL.md). De documentatie als website komt op
+[gerardharkema.github.io/3d-scanner](https://gerardharkema.github.io/3d-scanner/), gemaakt uit de map `documentation`.
 
 ## Scripts
 

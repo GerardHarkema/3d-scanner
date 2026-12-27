@@ -93,7 +93,7 @@ const STAPPEN = {
       'Start de opname en draai het plateau langzaam rond aan de rand. Houd je hand uit beeld en weg van de markers.',
       'Zet na elke ronde de camera op een andere hoogte: laag, schuin en hoog. De app zegt wanneer een ronde compleet is.'],
   plato_hoog: ['Leg de ronde mat op het plateau, met het midden op de draaias, en zet het object in het midden. Zet het vast met een stukje kneedgum.',
-      'Zet de camera stevig neer op 25 tot 35 cm, gericht op het midden. Kijk bovenin of het beeld scherp is en start dan de opname.',
+      'Zet de camera stevig neer op 30 tot 35 cm, gericht op het midden. Kijk bovenin of het beeld scherp is en start dan de opname.',
       'Draai het plateau ongeveer 2 cm verder, laat los en houd het stil tot de app tikt. Herhaal dit tot de ronde compleet is.',
       'Zet na elke ronde de camera op een andere hoogte, maar op dezelfde afstand: laag, schuin en hoog.'],
   vrij: ['Leg een krant of ander druk bedrukt papier neer en zet het object erop.', 'Richt schuin van boven op het object en start de opname.',
@@ -194,7 +194,10 @@ function live() {
       el('img', {id: 'live', alt: ruimte ? t('Camerabeeld met kaart van bovenaf') : t('Camerabeeld'), hidden: true})),
     el('div', {class: 'bediening'},
       el('button', {id: 'opname', class: 'hoofdknop', disabled: true, onclick: opnameKnop}, t('Opname starten')),
-      el('button', {id: 'klaar', disabled: true, onclick: knop('klaar')}, t('Klaar, maak het model')),
+      el('button', {id: 'klaar', disabled: true, onclick: async () => {
+        const n = toestand.opname?.rondes ?? 3;                // alleen bekend bij hoge resolutie
+        if (n >= 3 || await vraag({titel: t('Nog niet alle rondes zijn compleet'), tekst: t('Er zijn {n} van de 3 rondes compleet. Met te weinig beelden komen er gaten in het model.', {n}), knop: t('Toch het model maken')})) knop('klaar')();
+      }}, t('Klaar, maak het model')),
       el('button', {class: 'stil', id: 'opnieuw', disabled: true, onclick: knop('opnieuw')}, t('Opnieuw beginnen')),
       el('button', {class: 'stil', id: 'stoppen', onclick: async () => {
         if (!toestand.opname?.aantal || await vraag({titel: t('Opname weggooien?'), tekst: t('De beelden van deze opname worden verwijderd.'), knop: t('Weggooien')})) knop('stop')();

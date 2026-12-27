@@ -1,10 +1,28 @@
 # Inleiding
 
-Welkom bij de Avans Githubio template.
+Met deze scanner maak je 3D-modellen met een Luxonis OAK-D- of OAK-D Lite-camera. De software is geschreven
+in Python en draait op Linux. Alles werkt vanuit één app, die je bedient in het Nederlands of Engels.
 
-Deze template helpt je bij het opzetten van een persoonlijke Githubio-pagina voor je projecten.
+## Wat kun je scannen?
 
-Met deze template kun je eenvoudig je projectdocumentatie structureren en publiceren op GitHub Pages.
+| Wat | Manier | Resultaat |
+|---|---|---|
+| Klein object, tot ongeveer 17 cm | [Op een draaiplateau](draaiplateau.md) | STL, het meeste detail |
+| Object tot 30 × 30 × 30 cm | [Met markermat](markermat.md) | STL |
+| Object, zonder printer | [Zonder mat](zonder_mat.md) | STL, minder nauwkeurig |
+| Kamer | [Ruimte scannen](ruimte.md) | PLY, STL en plattegrond in PDF |
 
-De template bevat een basisstructuur voor je documentatie, inclusief een overzichtspagina, een index en een licentiepagina. Je kunt deze structuur uitbreiden met extra secties en pagina's naar behoefte.  
+## Wat heb je nodig?
 
+- Een OAK-D of OAK-D Lite met een USB 3-kabel.
+- Een computer met Linux en Python 3.
+- Een printer voor de markermat. De mat vertelt de software waar de camera staat.
+- Voor kleine objecten: een draaiplateau van 260 mm en een statief.
+- Twee lampen met zacht licht.
+
+## Snel beginnen
+
+1. [Installeer de software](installatie.md).
+2. Print de mat voor jouw manier van scannen, plak hem vlak op en [meet hem na](markermat.md#mat-kalibreren).
+3. Bouw [de ideale opstelling](opstelling.md).
+4. Start de app met `python app.py` en volg de stappen op het scherm.

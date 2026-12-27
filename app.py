@@ -225,7 +225,7 @@ class Scanner:
         self.soort, self.map = soort, map_
         self.staat, self.fout, self.info = "verbinden", None, ""
         self.tekst, self.kleur, self.jpeg = "Camera starten", "info", None
-        self.aantal, self.loopt = 0, False
+        self.aantal, self.loopt, self.rondes = 0, False, None
         self.knoppen, self.klaar_met = [], None
         self.nieuw = threading.Condition()
         self.draad = threading.Thread(target=self._draai, daemon=True)
@@ -260,6 +260,7 @@ class Scanner:
                         elif k in ("klaar", "stop"):
                             self.klaar_met = k
                     self.aantal, self.loopt = sessie.aantal, sessie.loopt
+                    self.rondes = getattr(sessie, "rondes", None)
                     if time.time() < melding[0]:
                         tekst, kleur = melding[1], (0, 220, 255)
                     self.tekst, self.kleur = tekst, KLEUR.get(kleur, "info")
@@ -519,7 +520,7 @@ class App:
         s = self.scanner
         return {"opname": s and {"soort": s.soort, "naam": s.map.name, "staat": s.staat, "fout": s.fout,
                                  "info": s.info, "tekst": s.tekst, "kleur": s.kleur, "aantal": s.aantal,
-                                 "loopt": s.loopt, "klaar_met": s.klaar_met},
+                                 "loopt": s.loopt, "rondes": s.rondes, "klaar_met": s.klaar_met},
                 "taak": self.taak and self.taak.json()}
 
 

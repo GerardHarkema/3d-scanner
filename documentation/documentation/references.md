@@ -1,14 +1,25 @@
 # Referenties
 
-Hieronder vind je enkele nuttige bronnen en documentatie die je kunnen helpen bij het gebruik van de Avans Githubio template:
+## Dit project
 
-- [GitHub Pages documentatie](https://docs.github.com/en/pages)
-- [Markdown gids](https://www.markdownguide.org/)
-- [Git documentatie](https://git-scm.com/doc)
-- [Avans Githubio template documentatie](overview.md)
-- [MyST - Markedly Structured Text - Parser](https://myst-parser.readthedocs.io/en/latest/)
-  - Hiermee kun je Markdown-bestanden schrijven die uitgebreidere functionaliteit bieden, zoals het gebruik van LaTeX, tabellen en verwijzingen.
+- [Broncode op GitHub](https://github.com/GerardHarkema/3d-scanner)
+- [Handleiding in één bestand](https://github.com/GerardHarkema/3d-scanner/blob/main/HANDLEIDING.md)
+- [English manual](https://github.com/GerardHarkema/3d-scanner/blob/main/MANUAL.md)
 
-## Voorbeeld
-Deze pagina kun je als bron bekijken voor het gebruik van de Avans Githubio template, door op de gepubliceerd pagina de "Bekijk paginabron" optie te selecteren.
-[Bekijk paginabron](https://avansmechatronica.github.io/githubio_template/_sources/documentation/overview.md.txt)
+## Camera
+
+- [OAK-D](https://docs.luxonis.com/hardware/products/OAK-D) en
+  [OAK-D Lite](https://docs.luxonis.com/hardware/products/OAK-D%20Lite) bij Luxonis
+- [DepthAI v3, de software van de camera](https://docs.luxonis.com/software-v3/depthai/)
+
+## Gebruikte software
+
+- [OpenCV](https://docs.opencv.org/), voor markers en beeldbewerking
+- [NumPy](https://numpy.org/doc/), [SciPy](https://docs.scipy.org/doc/scipy/) en
+  [scikit-image](https://scikit-image.org/docs/stable/), voor het rekenwerk
+- [three.js](https://threejs.org/docs/), voor de 3D-viewer in de app
+
+## Deze documentatie
+
+- [Sphinx](https://www.sphinx-doc.org/) en [MyST](https://myst-parser.readthedocs.io/en/latest/)
+- Gemaakt met de Avans Githubio-template

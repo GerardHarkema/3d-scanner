@@ -181,6 +181,16 @@ class KleurCamera:
             print("Geen fabriekskalibratie van de kleurencamera:", e)
         self.K, self.vervorming = K, d
 
+    def _meet_in_midden(self, b, h):
+        """Belichting en scherpstelling op het plateau: een donkere achtergrond maakt wit anders veel te licht."""
+        vak = int(0.3 * b), int(0.3 * h), int(0.4 * b), int(0.4 * h)
+
+        def vul(c):
+            c.setAutoExposureRegion(*vak)
+            if self.autofocus:
+                c.setAutoFocusRegion(*vak)
+        self._regel(vul)
+
     def _regel(self, vul):
         c = dai.CameraControl()
         vul(c)
@@ -215,4 +225,5 @@ class KleurCamera:
         grijs = cv2.cvtColor(m.getCvFrame(), cv2.COLOR_BGR2GRAY)
         if self.K is None:
             self._lens_uit_kalibratie(grijs.shape[1], grijs.shape[0])
+            self._meet_in_midden(grijs.shape[1], grijs.shape[0])
         return grijs, None, self.K

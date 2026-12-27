@@ -15,11 +15,14 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from scipy.optimize import least_squares
+from scipy.sparse import lil_matrix
 
 import meerbeeld
-from mat import Plato, bepaal_pose, detecteer, laad_schaal, maak_detector
+from mat import Plato, Pose, bepaal_pose, detecteer, laad_schaal, maak_detector
 from scannen import GEEL, GROEN, RINGEN, ROOD, Opname, teken
 
+WEINIG = 80                  # minder beelden dan dit: gaten grof opvullen (volledig is ongeveer 108)
 BREED = 640                  # rekenbreedte voor markers en posities
 DICHTST, VERST = 200, 450    # afstand tot het object in mm
 ONSCHERP = 14.0              # breedte van een markerrand in pixels waarboven het beeld onscherp is
@@ -169,6 +172,11 @@ class Sessie:
     def aantal(self):
         return len(self.opname.poses)
 
+    @property
+    def rondes(self):
+        """Hoeveel van de drie rondes compleet zijn."""
+        return int((self.opname.dekking >= 3).all(1).sum())
+
     def start(self, *_):
         if not self.aantal:
             self.cam.zet_scherpstelling_vast()
@@ -209,6 +217,54 @@ def kalibreer_lens(poses, volle, K, dist, mat, maat):
     return K2, d2.ravel()
 
 
+def vereffen(poses, volle, K, dist, mat):
+    """Bepaalt posities, lens en de ware ligging van elke markerhoek samen.
+
+    Een geplakte mat ligt nooit helemaal vlak: een bobbel van een halve millimeter is al een paar pixels.
+    Elke markerhoek mag daarom iets van zijn plek afwijken, ook in hoogte. Geeft (poses, K, dist,
+    markerfout in pixels, grootste hoogteverschil van een marker in mm).
+    """
+    zien = [(k, i) for k, p in enumerate(poses) for i in p.ids]
+    nummers = sorted({i for _, i in zien})
+    beeld, marker = np.array([k for k, _ in zien]), np.array([nummers.index(i) for _, i in zien])
+    gemeten = np.stack([volle[k][i] for k, i in zien]).astype(float)
+    vlak = np.stack([mat.hoeken(i) for i in nummers])
+    d0 = np.zeros(14)
+    d0[:len(dist)] = dist
+    m = 5 + vlak.size
+
+    def camera(x):
+        d = d0.copy()
+        d[:2] = x[3:5]
+        return np.array([[x[0] * 1000, 0, x[1] * 100], [0, x[0] * 1000, x[2] * 100], [0, 0, 1]]), d
+
+    def rest(x):
+        K2, d = camera(x)
+        los = x[5:m].reshape(vlak.shape)
+        v = x[m:].reshape(-1, 6)
+        R = np.stack([cv2.Rodrigues(r)[0] for r in v[:, :3]])[beeld]
+        P = np.einsum("nij,nkj->nki", R, (vlak + los)[marker]) + v[beeld, None, 3:] * 100
+        uv = cv2.projectPoints(P.reshape(-1, 3), np.zeros(3), np.zeros(3), K2, d)[0].reshape(gemeten.shape)
+        # zonder houvast verschuift de mat als geheel; hoogte mag wat meer afwijken
+        return np.concatenate([(uv - gemeten).ravel(), (los / (1, 1, 2)).ravel()])
+
+    x0 = np.concatenate([[K[0, 0] / 1000, K[0, 2] / 100, K[1, 2] / 100, *d0[:2]], np.zeros(vlak.size)]
+                        + [np.r_[cv2.Rodrigues(p.R)[0].ravel(), p.t / 100] for p in poses])
+    J = lil_matrix((gemeten.size + vlak.size, len(x0)), dtype=np.uint8)
+    J[:gemeten.size, :5] = 1
+    for n, (k, i) in enumerate(zip(beeld, marker)):
+        J[8 * n:8 * n + 8, 5 + 12 * i:17 + 12 * i] = 1
+        J[8 * n:8 * n + 8, m + 6 * k:m + 6 * k + 6] = 1
+    for n in range(vlak.size):
+        J[gemeten.size + n, 5 + n] = 1
+    x = least_squares(rest, x0, jac_sparsity=J, loss="soft_l1", x_scale="jac", max_nfev=60).x
+    fout = np.linalg.norm(rest(x)[:gemeten.size].reshape(gemeten.shape), axis=2).mean(1)
+    K2, d = camera(x)
+    nieuw = [Pose(cv2.Rodrigues(v[:3])[0], v[3:] * 100, float(fout[beeld == k].mean()) * BREED / (2 * K2[0, 2]),
+                  p.ids, p.hoeken) for k, (p, v) in enumerate(zip(poses, x[m:].reshape(-1, 6)))]
+    return nieuw, K2, d, float(np.median(fout)), float(np.ptp(x[5:m].reshape(vlak.shape)[..., 2].mean(1)))
+
+
 def reconstrueer(map_, info, uit, voxel, doos, onderkant, mat):
     """STL uit een opname op hoge resolutie. mat heeft de juiste schaal al."""
     from reconstrueer import Volume, bewaar, kalibreer_mat, voeg_samen
@@ -236,9 +292,12 @@ def reconstrueer(map_, info, uit, voxel, doos, onderkant, mat):
         kalibreer_mat(poses, verklein(K, BREED / maat[0]), mat)
         K, dist = kalibreer_lens(poses, volle, K, dist, mat, maat)
         goed, poses, volle = bepaal()
-    s = maat[0] / BREED
-    print(f"Mat en lens gekalibreerd: markerfout van {voor * s:.1f} naar {np.mean([p.fout for p in poses]) * s:.1f} px, "
+    poses, K, dist, fout, bobbel = vereffen(poses, volle, K, dist, mat)
+    print(f"Mat en lens gekalibreerd: markerfout van {voor * maat[0] / BREED:.1f} naar {fout:.1f} px, "
           f"{len(poses)} beelden bruikbaar")
+    if bobbel > 0.8:
+        print(f"LET OP: de mat ligt niet vlak, het hoogteverschil is ongeveer {bobbel:.1f} mm. Dit is verrekend, "
+              "maar een vlak geplakte mat geeft een beter model.")
     print(f"Brandpunt {K[0, 0]:.0f} px, dat is {100 * (K[0, 0] / f - 1):+.1f} % ten opzichte van de fabriek")
 
     def lees(K2, b, h, melding):
@@ -292,9 +351,19 @@ def reconstrueer(map_, info, uit, voxel, doos, onderkant, mat):
     kaarten, gekozen = meerbeeld.dieptekaarten(midden, poses, Km, om, draait=True)
     if len(kaarten) < 10:
         raise SystemExit("Te weinig verschillende standpunten. Maak rondes op verschillende hoogtes.")
-    kaarten = meerbeeld.verfijn(fijn, poses, Kf, kaarten, gekozen)
+    verfijnd = meerbeeld.verfijn(fijn, poses, Kf, kaarten, gekozen)
     breedte = 2 * max(abs(q) for q in om[:4])
     voxel = voxel or float(np.clip(max(breedte, om[4]) / 300, 0.2, 1))
     vol = Volume(breedte, om[4], voxel, trunc=max(4 * voxel, 1.0))
-    voeg_samen(vol, kaarten, gekozen, Kf, "Samenvoegen")
+    voeg_samen(vol, verfijnd, gekozen, Kf, "Samenvoegen")
+    if len(poses) < WEINIG:
+        # Te weinig beelden: waar verfijnen niet lukte is de middelgrote kaart beter dan een gat.
+        # Bij een volledige scan niet doen, daar maakt het randen juist minder nauwkeurig.
+        print(f"LET OP: maar {len(poses)} bruikbare beelden. Gaten worden grof opgevuld; maak alle rondes compleet "
+              "voor een nauwkeurig model.")
+        ruw = Volume(breedte, om[4], voxel, trunc=vol.trunc)
+        voeg_samen(ruw, kaarten, gekozen, Km, "Gaten opvullen")
+        leeg = vol.aantal < 3
+        for deel in ("som", "gewicht", "aantal"):
+            getattr(vol, deel)[leeg] = getattr(ruw, deel)[leeg]
     return bewaar(vol, onderkant, uit)

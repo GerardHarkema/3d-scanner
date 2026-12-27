@@ -184,16 +184,21 @@ the app, choose **Scan an object** and then **On a turntable**.
    Do not skip this: with this mat the software cannot detect a reduced print by itself.
 3. Cut out both halves and stick them flat on the turntable, with the straight edges touching and the
    centre on the axis. A few millimetres off is fine.
+4. Cut out the pointer below half 1 and stick it on the table, with its tip against the edge of the
+   turntable. The edge has a scale in degrees: small marks for each degree, thick ones every 10 degrees.
 
 **Scanning**
 
 1. Put the object in the middle and fix it in place, for example with adhesive putty. It must not slide.
 2. Put the camera on a tripod or a stack of books, pointing down at an angle at the centre of the
-   turntable: 25 to 35 cm away for high resolution, otherwise about 40 cm. Use plenty of even light and a
+   turntable: 30 to 35 cm away for high resolution, otherwise about 40 cm. Use plenty of even light and a
    plain background.
 3. Choose whether to scan with or without **High resolution** (see below) and make a full round.
 4. Move the camera higher and make another round. Do three: low, at an angle and high. The app tells
    you when a round is complete.
+
+The [setup drawings](documentation/documentation/opstelling.md) (in Dutch) show the camera heights, lighting and
+what a good image looks like.
 
 **High resolution** (on by default)
 
@@ -202,7 +207,7 @@ six times finer than the black-and-white cameras, but the turntable has to stand
 
 - Look at the top before you start: it shows down to how many millimetres the image is sharp. If it says
   *Not sharp*, move the camera slightly further away or add more light.
-- Each time, turn the turntable about 2 cm further (measured at the rim), let go and keep it still. The app
+- Each time, turn the turntable one thick mark (10 degrees, about 2 cm) further, let go and keep it still. The app
   captures the image by itself and ticks. One round is about 36 to 40 images.
 - When you start, the app locks the focus. So keep the same distance for every round.
 - Do make several rounds at different heights. The software also uses them to work out the lens distortion.

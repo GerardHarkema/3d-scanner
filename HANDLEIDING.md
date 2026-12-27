@@ -180,16 +180,22 @@ staat stil. Kies in de app **Object scannen** en dan **Op een draaiplateau**.
    Sla dit niet over: bij deze mat kan de software een verkleinde print niet zelf herkennen.
 3. Knip beide helften uit en plak ze vlak op het plateau, met de rechte kanten tegen elkaar en het
    midden op de draaias. Een paar millimeter ernaast is niet erg.
+4. Knip de wijzer onder helft 1 uit en plak hem op de tafel, met de punt tegen de rand van het plateau.
+   Langs de rand staat een schaal in graden: kleine streepjes per graad, dikke per 10 graden.
 
 **Scannen**
 
 1. Zet het object in het midden en zet het vast, bijvoorbeeld met kneedgum. Het mag niet schuiven.
 2. Zet de camera op een statief of een stapel boeken, schuin omlaag gericht op het midden van het plateau:
-   op 25 tot 35 cm bij hoge resolutie, anders op ongeveer 40 cm. Zorg voor veel, gelijkmatig licht en een
+   op 30 tot 35 cm bij hoge resolutie, anders op ongeveer 40 cm. Zorg voor veel, gelijkmatig licht en een
    rustige achtergrond.
 3. Kies of je met of zonder **Hoge resolutie** scant (zie hieronder) en maak een hele ronde.
 4. Zet de camera hoger en maak weer een ronde. Doe er drie: laag, schuin en hoog. De app zegt
    wanneer een ronde compleet is.
+
+![Zijaanzicht van de ideale opstelling](documentation/images/opstelling_zijaanzicht.svg)
+
+Meer over licht, achtergrond en een goed beeld staat bij [de ideale opstelling](documentation/documentation/opstelling.md).
 
 **Hoge resolutie** (staat standaard aan)
 
@@ -198,7 +204,7 @@ ruim zes keer fijner dan de zwart-witcamera's, maar het plateau moet bij elk bee
 
 - Kijk vóór het starten bovenin: daar staat tot hoeveel millimeter het beeld scherp is. Bij *Onscherp*
   zet je de camera iets verder weg of doe je meer licht aan.
-- Draai het plateau steeds ongeveer 2 cm verder (gemeten aan de rand), laat los en houd het stil. De app
+- Draai het plateau steeds één dik streepje (10 graden, ongeveer 2 cm) verder, laat los en houd het stil. De app
   legt het beeld zelf vast en geeft een tik. Een ronde is ongeveer 36 tot 40 beelden.
 - Bij het starten zet de app de scherpstelling vast. Houd daarom bij elke ronde dezelfde afstand aan.
 - Doe echt meerdere rondes op verschillende hoogtes. Daaruit bepaalt de software ook de lensvervorming.

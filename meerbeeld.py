@@ -13,7 +13,7 @@ import numpy as np
 from scipy import ndimage
 
 MAX_BEELDEN = 150            # zoveel beelden krijgen een eigen dieptekaart
-HOEK = 5, 20                 # hoek (graden) tussen twee vergeleken beelden
+HOEK = 5, 20, 32             # hoek (graden) tussen twee vergeleken beelden: kleinst, grootst, noodgeval
 VENSTER = 7                  # vergeleken vlakje in pixels
 STAP = 0.6                   # verschil tussen twee geteste dieptes in pixels
 BODEM = -8.0                 # laagst geteste hoogte (mm), zodat de mat zelf ook past
@@ -51,7 +51,7 @@ def geleidelijk(C, p1=0.05, p2=0.6):
     return S
 
 
-def kies_buren(i, poses, hoogte, aantal=4):
+def kies_buren(i, poses, hoogte, aantal=4, ver=HOEK[1]):
     """Beelden uit een iets andere richting, liefst naar verschillende kanten."""
     doel = np.array([0, 0, hoogte])
     c = poses[i].camera - doel
@@ -60,7 +60,7 @@ def kies_buren(i, poses, hoogte, aantal=4):
         e = p.camera - doel
         lc, le = np.linalg.norm(c), np.linalg.norm(e)
         hoek = np.degrees(np.arccos(np.clip(c @ e / lc / le, -1, 1)))
-        if j != i and HOEK[0] < hoek < HOEK[1]:
+        if j != i and HOEK[0] < hoek < ver:
             kandidaten.append((abs(hoek - 11) + 20 * abs(np.log(le / lc)) + 4 * p.fout, j,
                                (e - c) / np.linalg.norm(e - c)))
     gekozen = []
@@ -69,6 +69,8 @@ def kies_buren(i, poses, hoogte, aantal=4):
             gekozen.append((j, v))
         if len(gekozen) == aantal:
             break
+    if len(gekozen) < 2 and ver < HOEK[2]:                     # te grote stappen gemaakt: neem ze wat verder weg
+        return kies_buren(i, poses, hoogte, aantal, HOEK[2])
     return [j for j, _ in gekozen]
 
 
