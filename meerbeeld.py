@@ -239,6 +239,95 @@ def dieptekaarten(grijs, poses, K, doos, maximaal=MAX_BEELDEN, melding="Vorm ber
     return schoon, gekozen
 
 
+def verfijn(grijs, poses, K, kaarten, gekozen, band=3.0, stap=0.5, venster=9):
+    """Maakt grove dieptekaarten nauwkeuriger op grotere beelden.
+
+    grijs, poses en K horen bij de grote beelden; kaarten bij de (kleinere) beelden van gekozen. Rond
+    de bekende diepte worden per pixel alleen verschuivingen tot band pixels getest. De vergeleken
+    vlakjes volgen daarbij de grove vorm, dus ook schuine vlakken passen goed op elkaar.
+    """
+    hoog, breed = grijs[0].shape
+    v, u = np.indices((hoog, breed), np.float32)
+    straal = np.stack([(u - K[0, 2]) / K[0, 0], (v - K[1, 2]) / K[1, 1], np.ones_like(u)], -1).astype(np.float32)
+    n = 2 * int(round(band / stap)) + 1
+
+    def vaag(q):
+        return cv2.boxFilter(q, -1, (venster, venster), borderType=cv2.BORDER_REFLECT)
+
+    def een(w):
+        pose, z = w
+        gat = ~np.isfinite(z)
+        if gat.mean() > 0.999:
+            return np.full((hoog, breed), np.nan, np.float32)
+        # gaten krijgen de diepte van de dichtstbijzijnde pixel; ver van een meting blijven ze leeg
+        ver, (a, b) = ndimage.distance_transform_edt(gat, return_indices=True)
+        grof = cv2.resize(cv2.GaussianBlur(z[a, b].astype(np.float32), (0, 0), 0.7), (breed, hoog),
+                          interpolation=cv2.INTER_LINEAR)
+        mag = cv2.resize((ver <= 2).astype(np.uint8), (breed, hoog), interpolation=cv2.INTER_NEAREST) > 0
+        rij, kolom = np.nonzero(mag)
+        r0, r1 = max(rij.min() - venster, 0), rij.max() + venster + 1
+        k0, k1 = max(kolom.min() - venster, 0), kolom.max() + venster + 1
+        d, mag, g = grof[r0:r1, k0:k1], mag[r0:r1, k0:k1], grijs_van(pose)[r0:r1, k0:k1].astype(np.float32)
+        i = nummer(pose)
+        verband = [(grijs[j], poses[j].R @ pose.R.T, poses[j].t - poses[j].R @ pose.R.T @ pose.t)
+                   for j in kies_buren(i, poses, 20.0)]
+        if len(verband) < 2:
+            return np.full((hoog, breed), np.nan, np.float32)
+        basis = np.median([np.linalg.norm(t) for _, _, t in verband])
+        w0, dw = 1 / d, np.float32(stap / (K[0, 0] * basis))               # stap in 1/diepte
+        m1 = vaag(g)
+        s1 = vaag(g * g) - m1 * m1
+        C = np.empty((n, *d.shape), np.float32)
+        lijnen = []
+        for q, R, t in verband:
+            P = straal[r0:r1, k0:k1] @ (K @ R).T.astype(np.float32)
+            lijnen.append((q, P, (K @ t).astype(np.float32)))
+        for k in range(n):
+            w = w0 + (k - n // 2) * dw
+            per_buur = []
+            for q, P, t in lijnen:
+                diep = P[..., 2] + w * t[2]
+                h = cv2.remap(q, (P[..., 0] + w * t[0]) / diep, (P[..., 1] + w * t[1]) / diep,
+                              cv2.INTER_LINEAR).astype(np.float32)
+                m2 = vaag(h)
+                c = 1 - (vaag(g * h) - m1 * m2) / np.sqrt((s1 + 4) * (vaag(h * h) - m2 * m2 + 4))
+                c[h == 0] = 1
+                per_buur.append(c)
+            if len(per_buur) > 2:                              # het object kan een buur bedekken
+                per_buur = np.sort(per_buur, 0)[:2]
+            C[k] = np.minimum(np.mean(per_buur, 0), 1)
+        C = C.transpose(1, 2, 0).copy()
+        S = geleidelijk(C)
+        beste = S.argmin(2)
+        k = np.clip(beste, 1, n - 2)
+        links, midden, rechts = (np.take_along_axis(S, (k + e)[..., None], 2)[..., 0] for e in (-1, 0, 1))
+        fijn = np.clip((links - rechts) / (2 * np.maximum(links + rechts - 2 * midden, 1e-6)), -0.5, 0.5)
+        uit = 1 / (w0 + (k + fijn - n // 2) * dw)
+        slecht = np.take_along_axis(C, beste[..., None], 2)[..., 0] > 0.7
+        uit[slecht | (beste != k) | ~mag] = np.nan
+        vol = np.full((hoog, breed), np.nan, np.float32)
+        vol[r0:r1, k0:k1] = uit
+        return vol
+
+    volgorde = {id(p): i for i, p in enumerate(poses)}
+
+    def nummer(p):
+        return volgorde[id(p)]
+
+    def grijs_van(p):
+        return grijs[nummer(p)]
+
+    fijne = []
+    with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+        for i, z in enumerate(pool.map(een, zip(gekozen, kaarten))):
+            fijne.append(z)
+            print(f"\rVerfijnen {i + 1}/{len(kaarten)}", end="", flush=True)
+        print()
+        plek = np.array([p.camera for p in gekozen])
+        naast = [np.argsort(np.linalg.norm(plek - c, axis=1))[1:9] for c in plek]
+        return list(pool.map(lambda i: bevestigd(i, fijne, gekozen, K, naast[i], 0.002), range(len(fijne))))
+
+
 def zoek_object(kaarten, poses, K, doos, vanaf, minimaal, cel=5.0):
     """Omhullende (x0, y0, x1, y1, hoogte) van wat er in het scanvolume op de mat staat, of None."""
     m, h = int(np.ceil(doos / cel)), int(np.ceil(doos / cel))

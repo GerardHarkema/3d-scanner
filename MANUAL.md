@@ -188,14 +188,31 @@ the app, choose **Scan an object** and then **On a turntable**.
 **Scanning**
 
 1. Put the object in the middle and fix it in place, for example with adhesive putty. It must not slide.
-2. Put the camera on a tripod or a stack of books, about 40 cm away, pointing down at an angle.
-   Use plenty of even light and a plain background.
-3. Start recording and slowly turn the turntable one full turn. Keep your hand out of view.
-4. Move the camera higher and make another turn. Do three: low, at an angle and high. The app tells
+2. Put the camera on a tripod or a stack of books, pointing down at an angle at the centre of the
+   turntable: 25 to 35 cm away for high resolution, otherwise about 40 cm. Use plenty of even light and a
+   plain background.
+3. Choose whether to scan with or without **High resolution** (see below) and make a full round.
+4. Move the camera higher and make another round. Do three: low, at an angle and high. The app tells
    you when a round is complete.
 
-With separate commands: `python scannen.py --plato my_object`, then `python reconstrueer.py my_object`.
-`python cameratest.py --plato` checks the camera above the turntable. For more detail use `--voxel 0.8`.
+**High resolution** (on by default)
+
+The app then uses the colour camera at full resolution, about 12 megapixels on an OAK-D. It sees more than
+six times finer than the black-and-white cameras, but the turntable has to stand still for every image.
+
+- Look at the top before you start: it shows down to how many millimetres the image is sharp. If it says
+  *Not sharp*, move the camera slightly further away or add more light.
+- Each time, turn the turntable about 2 cm further (measured at the rim), let go and keep it still. The app
+  captures the image by itself and ticks. One round is about 36 to 40 images.
+- When you start, the app locks the focus. So keep the same distance for every round.
+- Do make several rounds at different heights. The software also uses them to work out the lens distortion.
+- A scan takes up a few hundred MB, and the calculation takes longer.
+
+Without this option you turn the turntable slowly in one go. That is faster, but coarser.
+
+With separate commands: `python scannen.py --plato --hoog my_object`, then `python reconstrueer.py my_object`.
+`python cameratest.py --hoog` measures how sharp the colour camera is above the turntable. Leave out `--hoog`
+for the normal resolution; the test is then `python cameratest.py --plato`.
 
 The stationary background is filtered out. That works best if the camera really stays still during
 each round.
@@ -244,4 +261,5 @@ work the same way. With `--zonder-imu` you can switch the IMU off to compare.
 
 `pip install open3d`, then `python test_simulatie.py`. This simulates a complete scan and compares the
 STL with the real shape. It takes a few minutes. `python test_simulatie_vrij.py` does the same for the
-variant without a mat, and `python test_simulatie_plato.py` for the turntable.
+variant without a mat, and `python test_simulatie_plato.py` for the turntable
+(add `--hoog` for high resolution).

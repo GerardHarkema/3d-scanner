@@ -47,6 +47,11 @@ class Opname:
                  "mat_schaal": self.mat.schaal}))
         cv2.imwrite(str(self.map / f"{n:04d}_grijs.png"), grijs)
         cv2.imwrite(str(self.map / f"{n:04d}_diepte.png"), diepte)
+        self.tel(pose)
+        return True
+
+    def tel(self, pose):
+        """Onthoudt het standpunt en werkt de dekkingskaart bij."""
         self.poses.append(pose)
         x, y, z = pose.camera
         hoogte = np.degrees(np.arctan2(z, np.hypot(x, y)))
@@ -54,7 +59,6 @@ class Opname:
         for r, (a, b) in enumerate(RINGEN):
             if a <= hoogte < b:
                 self.dekking[r, s] += 1
-        return True
 
 
 def advies(pose, snelheid, dichtbij):
@@ -127,6 +131,36 @@ def teken(grijs, diepte, K, pose, opname, tekst, kleur, loopt, doos, balk=True):
     return im
 
 
+def neem_hoog_op(naam, schaal):
+    from hoog import Sessie
+    from oakd import KleurCamera
+    with KleurCamera() as cam:
+        s = Sessie(naam, cam, schaal)
+        while True:
+            im, tekst, kleur = s.beeld(*cam.lees())
+            cv2.rectangle(im, (0, 0), (640, 30), (0, 0, 0), -1)
+            cv2.putText(im, tekst, (8, 21), cv2.FONT_HERSHEY_SIMPLEX, 0.55, kleur, 1)
+            cv2.putText(im, f"{'OPNAME' if s.loopt else 'PAUZE (spatie = start)'}  {s.aantal} beelden", (8, 468),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, ROOD if s.loopt else WIT, 2)
+            cv2.imshow("Handscanner", im)
+            toets = cv2.waitKey(1) & 0xFF
+            if toets == ord(" "):
+                if s.loopt:
+                    s.loopt = False
+                else:
+                    s.start()
+            elif toets == ord("r"):
+                s.opnieuw()
+            elif toets in (ord("q"), 27):
+                break
+    cv2.destroyAllWindows()
+    if not s.aantal:
+        shutil.rmtree(naam)
+        print("Niets opgenomen.")
+        return
+    print(f"{s.aantal} beelden in {naam}\nMaak nu de STL met:\n  python reconstrueer.py {naam}")
+
+
 def main():
     from oakd import Camera
     ap = argparse.ArgumentParser(description=__doc__)
@@ -135,6 +169,7 @@ def main():
     ap.add_argument("--rijen", type=int, default=3)
     ap.add_argument("--doos", type=float, help="maat van het scanvolume in mm (standaard 300, plateau 200)")
     ap.add_argument("--plato", action="store_true", help="object staat op het draaiplateau, de camera staat stil")
+    ap.add_argument("--hoog", action="store_true", help="met --plato: hoge resolutie, met de kleurencamera")
     ap.add_argument("--dichtbij", action="store_true", help="voor kleine objecten, vanaf 30 cm")
     ap.add_argument("--belichting", type=float, default=6, help="maximale belichting in ms")
     ap.add_argument("--zonder-kalibratie", action="store_true",
@@ -143,11 +178,16 @@ def main():
     if Path(a.naam).exists():
         ap.error(f"map {a.naam} bestaat al, kies een andere naam")
 
+    if a.hoog and not a.plato:
+        ap.error("--hoog werkt alleen samen met --plato")
+
     soort = "plato" if a.plato else "mat"
     doos = a.doos or (200 if a.plato else 300)
     schaal = None if a.zonder_kalibratie else laad_schaal(soort)
     print(f"Mat gekalibreerd: {100 * schaal[0]:.1f} % breed, {100 * schaal[1]:.1f} % hoog" if schaal
           else "Mat niet gekalibreerd (zie matkalibratie.py)")
+    if a.hoog:
+        return neem_hoog_op(a.naam, schaal)
     mat = Plato(schaal=schaal) if a.plato else Mat(a.kolommen, a.rijen, schaal=schaal)
     det = maak_detector(mat)
     opname, loopt, vorige = Opname(a.naam, mat), False, {}

@@ -184,15 +184,31 @@ staat stil. Kies in de app **Object scannen** en dan **Op een draaiplateau**.
 **Scannen**
 
 1. Zet het object in het midden en zet het vast, bijvoorbeeld met kneedgum. Het mag niet schuiven.
-2. Zet de camera op een statief of een stapel boeken, op ongeveer 40 cm, schuin omlaag gericht.
-   Zorg voor veel, gelijkmatig licht en een rustige achtergrond.
-3. Start de opname en draai het plateau langzaam een hele slag rond. Houd je hand uit beeld.
-4. Zet de camera hoger en draai weer een slag. Doe er drie: laag, schuin en hoog. De app zegt
+2. Zet de camera op een statief of een stapel boeken, schuin omlaag gericht op het midden van het plateau:
+   op 25 tot 35 cm bij hoge resolutie, anders op ongeveer 40 cm. Zorg voor veel, gelijkmatig licht en een
+   rustige achtergrond.
+3. Kies of je met of zonder **Hoge resolutie** scant (zie hieronder) en maak een hele ronde.
+4. Zet de camera hoger en maak weer een ronde. Doe er drie: laag, schuin en hoog. De app zegt
    wanneer een ronde compleet is.
 
-Los gaat het met `python scannen.py --plato mijn_object` en daarna `python reconstrueer.py mijn_object`.
-`python cameratest.py --plato` controleert de camera boven het plateau. Voor meer detail neem je
-`--voxel 0.8`.
+**Hoge resolutie** (staat standaard aan)
+
+De app gebruikt dan de kleurencamera op volle resolutie, bij een OAK-D ongeveer 12 megapixel. Die ziet
+ruim zes keer fijner dan de zwart-witcamera's, maar het plateau moet bij elk beeld stilstaan.
+
+- Kijk vóór het starten bovenin: daar staat tot hoeveel millimeter het beeld scherp is. Bij *Onscherp*
+  zet je de camera iets verder weg of doe je meer licht aan.
+- Draai het plateau steeds ongeveer 2 cm verder (gemeten aan de rand), laat los en houd het stil. De app
+  legt het beeld zelf vast en geeft een tik. Een ronde is ongeveer 36 tot 40 beelden.
+- Bij het starten zet de app de scherpstelling vast. Houd daarom bij elke ronde dezelfde afstand aan.
+- Doe echt meerdere rondes op verschillende hoogtes. Daaruit bepaalt de software ook de lensvervorming.
+- Een scan neemt een paar honderd MB in beslag en het rekenen duurt langer.
+
+Zonder het vinkje draai je het plateau langzaam in één keer rond. Dat gaat sneller, maar is grover.
+
+Los gaat het met `python scannen.py --plato --hoog mijn_object` en daarna `python reconstrueer.py mijn_object`.
+`python cameratest.py --hoog` meet hoe scherp de kleurencamera boven het plateau is. Laat `--hoog` weg voor
+de gewone resolutie; de test heet dan `python cameratest.py --plato`.
 
 De stilstaande achtergrond wordt weggefilterd. Dat werkt het best als de camera per ronde echt
 stilstaat.
@@ -242,4 +258,5 @@ werken hetzelfde. Met `--zonder-imu` kun je de IMU uitzetten om te vergelijken.
 
 `pip install open3d` en dan `python test_simulatie.py`. Dit simuleert een complete scan en
 vergelijkt de STL met de echte vorm. Het duurt een paar minuten. `python test_simulatie_vrij.py`
-doet hetzelfde voor de variant zonder mat, en `python test_simulatie_plato.py` voor het draaiplateau.
+doet hetzelfde voor de variant zonder mat, en `python test_simulatie_plato.py` voor het draaiplateau
+(met `--hoog` voor hoge resolutie).

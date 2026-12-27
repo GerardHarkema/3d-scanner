@@ -219,11 +219,31 @@ def bepaal_pose(ids, hoeken, K, mat, min_markers=4):
     if len(ids) < min_markers:
         return None
     obj = np.stack([mat.hoeken(i) for i in ids])
-    ok, rv, tv, _ = cv2.solvePnPRansac(obj.reshape(-1, 3), hoeken.reshape(-1, 2).astype(float),
-                                       K, None, reprojectionError=3.0, iterationsCount=100,
-                                       flags=cv2.SOLVEPNP_SQPNP)
-    if not ok:
+    pose = None
+    for begin in (_begin_ransac, _begin_vlak):                 # de tweede vangt mislukkingen van de eerste op
+        r = begin(obj, hoeken.astype(float), K)
+        pose = pose or r and _verfijn_pose(*r, obj, ids, hoeken, K, min_markers)
+    return pose
+
+
+def _begin_ransac(obj, hoeken, K):
+    ok, rv, tv, _ = cv2.solvePnPRansac(obj.reshape(-1, 3), hoeken.reshape(-1, 2), K, None, reprojectionError=3.0,
+                                       iterationsCount=100, flags=cv2.SOLVEPNP_SQPNP)
+    return (rv, tv) if ok else None
+
+
+def _begin_vlak(obj, hoeken, K):
+    """Via een homografie: alle markers liggen in één vlak."""
+    H, ok = cv2.findHomography(obj.reshape(-1, 3)[:, :2], hoeken.reshape(-1, 2), cv2.RANSAC, 3.0)
+    if H is None or ok.sum() < 12:
         return None
+    ok = ok.ravel() > 0
+    n, rv, tv, _ = cv2.solvePnPGeneric(obj.reshape(-1, 3)[ok], hoeken.reshape(-1, 2)[ok], K, None,
+                                       flags=cv2.SOLVEPNP_IPPE)
+    return (rv[0], tv[0]) if n else None                       # de eerste past het best
+
+
+def _verfijn_pose(rv, tv, obj, ids, hoeken, K, min_markers):
     for _ in range(2):
         p = cv2.projectPoints(obj.reshape(-1, 3), rv, tv, K, None)[0].reshape(-1, 4, 2)
         goed = np.linalg.norm(p - hoeken, axis=2).max(1) < 3.0

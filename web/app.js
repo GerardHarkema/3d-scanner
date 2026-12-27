@@ -92,6 +92,10 @@ const STAPPEN = {
       'Zet de camera stil neer op ongeveer 40 cm, schuin naar beneden gericht. Zorg voor veel, gelijkmatig licht en een rustige achtergrond.',
       'Start de opname en draai het plateau langzaam rond aan de rand. Houd je hand uit beeld en weg van de markers.',
       'Zet na elke ronde de camera op een andere hoogte: laag, schuin en hoog. De app zegt wanneer een ronde compleet is.'],
+  plato_hoog: ['Leg de ronde mat op het plateau, met het midden op de draaias, en zet het object in het midden. Zet het vast met een stukje kneedgum.',
+      'Zet de camera stevig neer op 25 tot 35 cm, gericht op het midden. Kijk bovenin of het beeld scherp is en start dan de opname.',
+      'Draai het plateau ongeveer 2 cm verder, laat los en houd het stil tot de app tikt. Herhaal dit tot de ronde compleet is.',
+      'Zet na elke ronde de camera op een andere hoogte, maar op dezelfde afstand: laag, schuin en hoog.'],
   vrij: ['Leg een krant of ander druk bedrukt papier neer en zet het object erop.', 'Richt schuin van boven op het object en start de opname.',
     'Maak drie hele rondes: laag, schuin en hoog. Eindig waar je begon.'],
   ruimte: ['Doe het licht aan. Hangt er weinig aan de muren, plak er dan wat vellen papier met tekst of kranten op.',
@@ -144,16 +148,20 @@ const kalibreer = veilig(async (soort = 'mat', terug = null) => {
 });
 $('#kalibreer').onclick = () => kalibreer();
 
-function bereidVoor(wat, manier = 'mat', ingevuld = '') {
+function bereidVoor(wat, manier = 'mat', ingevuld = '', hogeResolutie = true) {
   if (opnameBezig()) return live();
   let soort = wat === 'ruimte' ? 'ruimte' : manier;
+  const hoog = el('input', {type: 'checkbox', checked: hogeResolutie, onchange: () => vul()});
+  const hoogRegel = el('label', {class: 'veld'}, el('span', {}, hoog, ' ' + t('Hoge resolutie')),
+    el('small', {}, t('Veel meer detail. Je draait in stapjes en houdt het plateau steeds even stil. Zonder dit vinkje draai je langzaam door.')));
+  const opnamesoort = () => soort === 'plato' && hoog.checked ? 'plato_hoog' : soort;
   const stappen = el('ol', {class: 'stappen'});
   const matregel = el('p', {class: 'zacht'});
-  const vul = () => { stappen.replaceChildren(...STAPPEN[soort].map(s => el('li', {}, t(s)))); vulMat(soort); };
+  const vul = () => { stappen.replaceChildren(...STAPPEN[opnamesoort()].map(s => el('li', {}, t(s)))); hoogRegel.hidden = soort !== 'plato'; vulMat(soort); };
   const vulMat = m => {
     matregel.replaceChildren(); matregel.hidden = !(m in MATTEN);
     if (m in MATTEN) haalMat(m).then(({kalibratie: k}) => m === soort && matregel.replaceChildren(matTekst(k) + ' ',
-      el('button', {type: 'button', class: 'stil', style: 'padding:0', onclick: () => kalibreer(m, () => bereidVoor(wat, m, naam.value))}, k ? t('Opnieuw meten') : t('Nu kalibreren')))).catch(() => {});
+      el('button', {type: 'button', class: 'stil', style: 'padding:0', onclick: () => kalibreer(m, () => bereidVoor(wat, m, naam.value, hoog.checked))}, k ? t('Opnieuw meten') : t('Nu kalibreren')))).catch(() => {});
   };
   const keuze = (v, titel, uitleg, extra) => el('label', {class: 'keuze'},
     el('input', {type: 'radio', name: 'soort', value: v, checked: v === soort, onchange: () => { soort = v; vul(); }}), el('b', {}, titel), el('p', {}, uitleg, extra));
@@ -161,17 +169,17 @@ function bereidVoor(wat, manier = 'mat', ingevuld = '') {
   const knop = el('button', {class: 'hoofdknop'}, t('Camera starten'));
   const f = el('form', {class: 'blad', onsubmit: async e => {
     e.preventDefault(); knop.disabled = true;
-    try { await doe('/api/opname', {soort, naam: naam.value}); await ververs(); live(); }
+    try { await doe('/api/opname', {soort: opnamesoort(), naam: naam.value}); await ververs(); live(); }
     catch (x) { meld(vertaal(x.message)); knop.disabled = false; }
   }},
     el('h1', {}, wat === 'ruimte' ? t('Ruimte scannen') : t('Object scannen')),
     wat === 'ruimte' ? null : el('fieldset', {class: 'keuzes', 'aria-label': t('Manier van scannen')},
-      keuze('mat', t('Met markermat'), t('Het nauwkeurigst.') + ' ', el('a', {href: '/markermat.pdf', target: '_blank'}, t('Mat om te printen'))),
+      keuze('mat', t('Met markermat'), t('Voor objecten tot 30 cm.') + ' ', el('a', {href: '/markermat.pdf', target: '_blank'}, t('Mat om te printen'))),
       keuze('plato', t('Op een draaiplateau'), t('Voor kleine objecten, tot ongeveer 17 cm. De camera staat stil.') + ' ', el('a', {href: '/draaiplateau.pdf', target: '_blank'}, t('Ronde mat om te printen'))),
       keuze('vrij', t('Zonder mat'), t('Handig als je geen printer hebt. Een krant als ondergrond is genoeg.'))),
-    stappen, matregel, el('label', {class: 'veld'}, el('span', {}, t('Naam')), naam, el('small', {}, ' ' + t('Mag leeg blijven.'))), knop);
+    hoogRegel, stappen, matregel, el('label', {class: 'veld'}, el('span', {}, t('Naam')), naam, el('small', {}, ' ' + t('Mag leeg blijven.'))), knop);
   vul();
-  wissel({soort: 'voorbereiden', her: () => bereidVoor(wat, soort, naam.value)}, f);
+  wissel({soort: 'voorbereiden', her: () => bereidVoor(wat, soort, naam.value, hoog.checked)}, f);
   naam.focus();
 }
 
@@ -194,11 +202,21 @@ function live() {
       el('div', {class: 'teller'}, el('b', {id: 'teller'}, t('{n} beelden', {n: 0})), el('br'), el('small', {class: 'zacht', id: 'info'}, ''))));
   werkLiveBij();
 }
+// Een tik bij elk vastgelegd beeld, zodat je bij het draaien niet naar het scherm hoeft te kijken.
+let geluid = null, geteld = 0;
+function tik() {
+  geluid ??= new AudioContext();
+  const o = geluid.createOscillator(), v = geluid.createGain(), nu = geluid.currentTime;
+  o.frequency.value = 880; v.gain.setValueAtTime(.2, nu); v.gain.exponentialRampToValueAtTime(.001, nu + .12);
+  o.connect(v).connect(geluid.destination); o.start(nu); o.stop(nu + .12);
+}
 const opnameKnop = veilig(() => doe('/api/knop', {knop: toestand.opname?.loopt ? 'pauze' : 'start'}));
 function werkLiveBij() {
   const s = toestand.opname;
   if (!s) return start();
   if (s.staat === 'klaar' || s.staat === 'fout') return naOpname(s);
+  if (s.soort === 'plato_hoog' && s.aantal > geteld) tik();
+  geteld = s.aantal;
   const beeld = s.staat === 'beeld', a = $('#advies');
   const advies = vertaal(s.tekst);
   if (a.textContent !== advies) a.textContent = advies;
@@ -214,7 +232,7 @@ function werkLiveBij() {
 function toonFout(s, bewaard) {
   wissel({soort: 'fout', her: () => toonFout(s, bewaard)}, el('div', {class: 'blad'}, el('h1', {}, t('De camera werkt niet mee')), el('p', {}, vertaal(s.fout)),
     bewaard ? el('p', {}, t('De {n} beelden tot dat moment zijn bewaard.', {n: s.aantal})) : null,
-    el('div', {class: 'rij'}, el('button', {class: 'hoofdknop', onclick: () => s.soort === 'ruimte' ? bereidVoor('ruimte') : bereidVoor('object', s.soort)}, t('Opnieuw proberen')),
+    el('div', {class: 'rij'}, el('button', {class: 'hoofdknop', onclick: () => s.soort === 'ruimte' ? bereidVoor('ruimte') : bereidVoor('object', s.soort.replace('_hoog', ''), '', s.soort !== 'plato')}, t('Opnieuw proberen')),
       bewaard ? el('button', {onclick: () => openScan(s.naam)}, t('Naar de opname')) : null)));
 }
 const naOpname = veilig(async s => {
@@ -311,7 +329,7 @@ function toonMaken(w, s, taak) {
     ...waarsch.map(r => el('p', {class: 'waarschuwing'}, vertaal(r))),
     ...(ruimte ? [veld('voxel', t('Detail (mm)'), 20, 8, 60, 1, t('Kleiner geeft meer detail, maar duurt langer.')),
       veld('schaal', t('Schaalcorrectie'), 1, .8, 1.25, .001, t('Meet één wand na. Klopt die niet, vul dan in: nagemeten maat gedeeld door de maat op de plattegrond.'))]
-    : [veld('voxel', t('Detail (mm)'), s.soort in MATTEN ? 1 : 2, .8, 6, .1, t('Kleiner geeft meer detail, maar duurt langer. Neem 2 voor een groot object.')),
+    : [veld('voxel', t('Detail (mm)'), s.hoog ? .4 : s.soort in MATTEN ? 1 : 2, s.hoog ? .2 : .8, 6, .1, t('Kleiner geeft meer detail, maar duurt langer. Neem 2 voor een groot object.')),
       veld('doos', t('Scangebied (mm)'), s.soort === 'plato' ? 200 : 300, 50, 400, 10, t('Kies kleiner voor een klein object.')),
       veld('onderkant', t('Onderkant wegsnijden (mm)'), s.soort in MATTEN ? 2 : 4, 0, 50, .5, t('Verhoog dit als er stukjes ondergrond aan het object vastzitten.')),
       ...(s.soort === 'mat' ? [veld('marker', t('Breedte van een zwarte marker (mm)'), 0, 0, 60, .1, t('Meet er een na met een liniaal, dan klopt de schaal precies. Alleen nodig als de mat niet gekalibreerd is. Hoort 42 te zijn. Bij 0 geldt de kalibratie, of schat de app de maat zelf.'))] : [])]),
@@ -357,10 +375,11 @@ function toonPlan(w, s) {
 function toonBeelden(w, s) {
   const n4 = i => String(i).padStart(4, '0');
   const a = el('img', {alt: t('Camerabeeld')}), b = el('img', {alt: t('Diepte in kleur')}), teller = el('output');
-  const toon = i => { a.src = url(s.naam, n4(i) + '_grijs.png'); b.src = url(s.naam, 'diepte/' + i); teller.textContent = t('{i} van {n}', {i: +i + 1, n: s.beelden}); };
+  const toon = i => { a.src = url(s.naam, n4(i) + '_grijs.png'); if (!s.hoog) b.src = url(s.naam, 'diepte/' + i); teller.textContent = t('{i} van {n}', {i: +i + 1, n: s.beelden}); };
   w.append(el('div', {class: 'beelden'}, a, b), el('div', {class: 'balk'},
     el('label', {style: 'flex:1'}, t('Beeld'), el('input', {type: 'range', style: 'flex:1', min: '0', max: String(Math.max(s.beelden - 1, 0)), value: '0', oninput: e => toon(e.target.value)}), teller),
     el('span', {class: 'zacht'}, t('Rood is dichtbij, blauw ver weg, zwart is niet gemeten.'))));
+  if (s.hoog) { b.remove(); a.parentNode.style.gridTemplateColumns = '1fr'; $('.zacht', w).remove(); }          // hier is geen dieptebeeld van
   toon(0);
 }
 

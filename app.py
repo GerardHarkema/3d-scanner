@@ -102,6 +102,19 @@ class OpPlato(MetMat):
         return advies_plato(pose, snelheid, self.opname, self.loopt)
 
 
+class OpPlatoHoog:
+    """Als OpPlato, maar met de kleurencamera op volle resolutie. Geeft zelf een Sessie uit hoog.py."""
+
+    def __new__(cls, map_, cam):
+        from hoog import Sessie
+        return Sessie(map_, cam, markermat.laad_schaal("plato"))
+
+    @staticmethod
+    def camera():
+        from oakd import KleurCamera
+        return KleurCamera()
+
+
 class ZonderMat:
     """Object op een ondergrond met patroon."""
 
@@ -187,7 +200,7 @@ class Kamer:
         self.s.bewaar()
 
 
-SOORTEN = {"mat": MetMat, "plato": OpPlato, "vrij": ZonderMat, "ruimte": Kamer}
+SOORTEN = {"mat": MetMat, "plato": OpPlato, "plato_hoog": OpPlatoHoog, "vrij": ZonderMat, "ruimte": Kamer}
 
 
 def leg_uit(e):
@@ -196,6 +209,8 @@ def leg_uit(e):
     laag = t.lower()
     if isinstance(e, ImportError):
         return f"Er ontbreekt een onderdeel: {t}. Voer uit: pip install -r requirements.txt"
+    if "geen kleurencamera" in laag:
+        return t
     if "no available devices" in laag or "no device" in laag or "cannot find" in laag:
         return "Geen camera gevonden. Zit de USB-kabel goed vast, en gebruikt geen ander programma de camera?"
     if "permission" in laag or "udev" in laag:
@@ -360,6 +375,11 @@ class App:
             m = re.search(r'"modus":\s*"(\w+)"', fh.read(200))
         return m[1] if m else "mat"
 
+    @staticmethod
+    def is_hoog(map_):
+        with open(map_ / "scan.json") as fh:
+            return '"hoog": true' in fh.read(200)
+
     def scans(self):
         uit = []
         for j in self.map.glob("*/scan.json"):
@@ -382,7 +402,7 @@ class App:
                 soort = self.soort(m)
             except OSError:
                 continue
-            uit.append({"naam": m.name, "soort": soort, "tijd": int(j.stat().st_mtime),
+            uit.append({"naam": m.name, "soort": soort, "hoog": self.is_hoog(m), "tijd": int(j.stat().st_mtime),
                         "beelden": sum(1 for _ in m.glob("[0-9]*_grijs.png")), "bestanden": bestanden})
         return sorted(uit, key=lambda s: -s["tijd"])
 
@@ -428,7 +448,7 @@ class App:
         if taalcode not in taal.talen():
             raise Weiger(400, "Onbekende taal.")
         soort = self.soort(m)
-        grenzen = {"voxel": (8, 60) if soort == "ruimte" else (0.8, 6)}
+        grenzen = {"voxel": (8, 60) if soort == "ruimte" else (0.2 if self.is_hoog(m) else 0.8, 6)}
         grenzen.update({"schaal": (0.8, 1.25)} if soort == "ruimte" else {"doos": (50, 400), "onderkant": (0, 50)})
         if soort in markermat.MATTEN:
             grenzen.update(marker=(0, 60), kalibratie=(0, 1))

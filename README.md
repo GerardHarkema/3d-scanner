@@ -27,6 +27,7 @@ Installeren, de mat printen, de camera testen en scannen staat stap voor stap in
 | `test_simulatie_ruimte.py` | Test de ruimtescanner zonder camera |
 | `ruimte_camera.py`, `ruimte_volgen.py`, `ruimte_plattegrond.py` | Hulpmodules voor de ruimtescanner |
 | `markermat.py` | Maakt de PDF van de markermat om te printen |
+| `hoog.py` | Scannen op hoge resolutie, met de kleurencamera boven het draaiplateau |
 | `draaiplateau.pdf` | Ronde mat voor een draaiplateau (maken: `markermat.py --plato`) |
 | `matkalibratie.py` | Bewaart de nagemeten maten van de geprinte mat |
 | `cameratest.py` | Controleert de camera en de nauwkeurigheid van de diepte |

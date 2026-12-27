@@ -199,6 +199,31 @@ def schrijf_stl(pad, p, vlak):
         fh.write(uit.tobytes())
 
 
+def meld_schaal(mat, plato, marker):
+    """Kiest de schaal van het model en vertelt waar die vandaan komt."""
+    if marker:
+        schaal = marker / mat.marker
+        print(f"Schaal volgens de opgegeven markermaat van {marker:g} mm: {schaal:.3f}")
+    elif mat.schaal:
+        schaal = 1.0                                           # de maten van de mat kloppen al
+        print(f"Schaal volgens de kalibratie van de mat: {100 * mat.schaal[0]:.1f} % breed, "
+              f"{100 * mat.schaal[1]:.1f} % hoog")
+        if printschaal(mat) < 1:
+            print("LET OP: de kalibratie lijkt niet bij deze mat te horen, want de vellen liggen volgens de "
+                  "beelden te ver uit elkaar. Meet de mat opnieuw na.")
+    elif plato:
+        schaal = 1.0
+        print("LET OP: de mat van het draaiplateau is niet gekalibreerd. De maten kloppen alleen als hij op "
+              "100 % geprint is. Meet hem na en reken de scan opnieuw uit met de kalibratie.")
+    else:
+        schaal = printschaal(mat)
+        if schaal < 1:
+            print(f"LET OP: de mat is te klein geprint, op ongeveer {100 * schaal:.0f} %. Dit is verrekend. "
+                  f"Een zwarte marker hoort {mat.marker:.0f} mm breed te zijn en is nu ongeveer "
+                  f"{mat.marker * schaal:.1f} mm. Vul de nagemeten maat in voor een precieze schaal.")
+    return schaal
+
+
 def reconstrueer(map_, uit, voxel=None, doos=None, onderkant=2.0, marker=0.0,
                  methode="beelden", kalibratie=False):
     map_ = Path(map_)
@@ -216,6 +241,12 @@ def reconstrueer(map_, uit, voxel=None, doos=None, onderkant=2.0, marker=0.0,
         if kalibratie and not s:
             raise SystemExit("Er is geen kalibratie van de mat opgeslagen.")
         mat.schaal = tuple(s) if s else None
+    if info.get("hoog"):
+        import hoog
+        schaal = meld_schaal(mat, True, marker)
+        if marker:
+            mat.schaal = schaal, schaal
+        return *hoog.reconstrueer(map_, info, uit, voxel, doos, onderkant, mat), mat
     paden = sorted(map_.glob("*_grijs.png"))
     print(f"{len(paden)} beelden lezen")
     markers, dieptes, grijs = [], [], []
@@ -238,26 +269,7 @@ def reconstrueer(map_, uit, voxel=None, doos=None, onderkant=2.0, marker=0.0,
     print(f"Mat gekalibreerd: markerfout van {voor:.2f} naar {np.mean([p.fout for p in poses]):.2f} px, "
           f"{len(poses)} beelden bruikbaar")
     a, b = corrigeer_diepte(poses, d, mat)
-    if marker:
-        schaal = marker / mat.marker
-        print(f"Schaal volgens de opgegeven markermaat van {marker:g} mm: {schaal:.3f}")
-    elif mat.schaal:
-        schaal = 1.0                                           # de maten van de mat kloppen al
-        print(f"Schaal volgens de kalibratie van de mat: {100 * mat.schaal[0]:.1f} % breed, "
-              f"{100 * mat.schaal[1]:.1f} % hoog")
-        if printschaal(mat) < 1:
-            print("LET OP: de kalibratie lijkt niet bij deze mat te horen, want de vellen liggen volgens de "
-                  "beelden te ver uit elkaar. Meet de mat opnieuw na.")
-    elif plato:
-        schaal = 1.0
-        print("LET OP: de mat van het draaiplateau is niet gekalibreerd. De maten kloppen alleen als hij op "
-              "100 % geprint is. Meet hem na en reken de scan opnieuw uit met de kalibratie.")
-    else:
-        schaal = printschaal(mat)
-        if schaal < 1:
-            print(f"LET OP: de mat is te klein geprint, op ongeveer {100 * schaal:.0f} %. Dit is verrekend. "
-                  f"Een zwarte marker hoort {mat.marker:.0f} mm breed te zijn en is nu ongeveer "
-                  f"{mat.marker * schaal:.1f} mm. Vul de nagemeten maat in voor een precieze schaal.")
+    schaal = meld_schaal(mat, plato, marker)
     for p in poses:
         p.t = p.t * schaal
     a *= schaal

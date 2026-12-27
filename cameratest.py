@@ -6,7 +6,30 @@ import cv2
 import numpy as np
 
 from mat import Mat, Plato, bepaal_pose, detecteer, laad_schaal, maak_detector, marker_dieptes
-from oakd import LINKS, Camera
+from oakd import LINKS, Camera, KleurCamera
+
+
+def test_hoog(mat):
+    """Laat zien of de kleurencamera op deze afstand scherp genoeg is."""
+    from hoog import randbreedte, zoek_markers, zoek_pose
+    with KleurCamera() as cam:
+        print("USB:         ", cam.device.getUsbSpeed().name)
+        for _ in range(25):                                   # belichting en scherpstelling laten instellen
+            grijs, _, K = cam.lees()
+        lens, autofocus = cam.lens, cam.autofocus
+    print(f"Beeld:        {grijs.shape[1]} x {grijs.shape[0]} pixels")
+    print(f"Scherpstelling: {f'automatisch, stand {lens}' if autofocus else 'vast'}")
+    cv2.imwrite("cameratest_hoog.jpg", grijs, [cv2.IMWRITE_JPEG_QUALITY, 95])
+    print("Beeld opgeslagen als cameratest_hoog.jpg")
+    ids, hoeken = zoek_markers(maak_detector(mat), grijs, mat)
+    pose = zoek_pose(ids, hoeken, K, cam.vervorming, mat, grijs.shape[1])[0]
+    rand = randbreedte(grijs, hoeken)
+    if pose is None or rand is None:
+        print("LET OP: de mat is niet herkend. Richt de camera van ongeveer 30 cm op het plateau.")
+        return
+    afstand = np.linalg.norm(pose.camera)
+    print(f"Afstand:      {afstand:.0f} mm, één pixel is {afstand / K[0, 0]:.2f} mm")
+    print(f"Scherp tot:   {rand * afstand / K[0, 0]:.2f} mm (markerranden zijn {rand:.1f} pixels breed)")
 
 
 def main():
@@ -15,7 +38,10 @@ def main():
     ap.add_argument("--rijen", type=int, default=3)
     ap.add_argument("--dichtbij", action="store_true")
     ap.add_argument("--plato", action="store_true", help="test met de ronde mat van het draaiplateau")
+    ap.add_argument("--hoog", action="store_true", help="test de kleurencamera op volle resolutie, boven het plateau")
     a = ap.parse_args()
+    if a.hoog:
+        return test_hoog(Plato(schaal=laad_schaal("plato")))
     mat = Plato(schaal=laad_schaal("plato")) if a.plato else Mat(a.kolommen, a.rijen, schaal=laad_schaal())
     det = maak_detector(mat)
 

@@ -1,11 +1,15 @@
-"""Aansturing van de OAK-D Lite (DepthAI v3).
+"""Aansturing van de OAK-D (Lite) (DepthAI v3).
 
-We gebruiken alleen de twee zwart-witcamera's: die hebben een global shutter en vaste
+Camera gebruikt alleen de twee zwart-witcamera's: die hebben een global shutter en vaste
 focus. Het gerectificeerde linkerbeeld en de dieptekaart delen dezelfde pixels, dus
 markers en diepte passen altijd precies op elkaar. Kleur is voor STL niet nodig.
+
+KleurCamera gebruikt juist alleen de kleurencamera, op volle resolutie, voor een object dat stilstaat.
 """
+import time
 from datetime import timedelta
 
+import cv2
 import depthai as dai
 import numpy as np
 
@@ -13,6 +17,7 @@ from mat import herstel_midden
 
 BREED, HOOG = 640, 480
 LINKS, RECHTS = dai.CameraBoardSocket.CAM_B, dai.CameraBoardSocket.CAM_C
+KLEUR = dai.CameraBoardSocket.CAM_A
 
 
 class Camera:
@@ -113,3 +118,101 @@ class Camera:
         if grijs.shape != d.shape:
             raise RuntimeError(f"Beeld {grijs.shape} en diepte {d.shape} verschillen in maat")
         return np.ascontiguousarray(grijs), np.array(d, np.uint16), herstel_midden(K, d.shape[1])
+
+
+class KleurCamera:
+    """De kleurencamera op volle resolutie. Heeft geen dieptebeeld."""
+
+    wil_imu, imu_rij, R_ic = False, None, None
+
+    def __init__(self, fps=5, max_belichting_ms=20.0):
+        self.fps, self.belichting = fps, max_belichting_ms
+        self.tijd, self.lens, self.vast = 0.0, -1, None
+        self.K, self.vervorming = None, np.zeros(14)
+        self.klaar_na = 0.0
+
+    def __enter__(self):
+        self.pipeline = p = dai.Pipeline()
+        p.__enter__()
+        try:
+            self._start(p)
+        except BaseException:
+            p.__exit__(None, None, None)
+            raise
+        return self
+
+    def __exit__(self, *a):
+        self.pipeline.__exit__(*a)
+
+    def _start(self, p):
+        self.device = p.getDefaultDevice()
+        eig = [f for f in self.device.getConnectedCameraFeatures() if f.socket == KLEUR]
+        if not eig:
+            raise RuntimeError("Deze camera heeft geen kleurencamera, dus scannen op hoge resolutie kan niet.")
+        self.autofocus = eig[0].hasAutofocus
+        cam = p.create(dai.node.Camera).build(KLEUR)
+        c = cam.initialControl
+        # het plateau staat stil, dus liever iets langer belichten dan meer ruis
+        c.setAutoExposureLimit(int(self.belichting * 1000))
+        c.setAntiBandingMode(dai.CameraControl.AntiBandingMode.MAINS_50_HZ)
+        c.setSharpness(0)                                      # kunstmatige randen storen het vergelijken
+        c.setLumaDenoise(1)
+        if self.autofocus:
+            c.setAutoFocusMode(dai.CameraControl.AutoFocusMode.CONTINUOUS_PICTURE)
+        self.rij = cam.requestFullResolutionOutput(type=dai.ImgFrame.Type.NV12, fps=self.fps) \
+            .createOutputQueue(maxSize=1, blocking=False)
+        self.stuur = cam.inputControl.createInputQueue()
+        p.start()
+
+    def _lens_uit_kalibratie(self, b, h):
+        """Fabriekswaarden, alleen als beginpunt: hoog.py bepaalt ze opnieuw uit de markers."""
+        K, d = np.array([[0.73 * b, 0, b / 2 - 0.5], [0, 0.73 * b, h / 2 - 0.5], [0, 0, 1]]), np.zeros(14)
+        try:
+            kal = self.device.readCalibration()
+            q = np.array(kal.getCameraIntrinsics(KLEUR, b, h), float)
+            if 0.6 < q[0, 0] / b < 0.95:
+                K[0, 0] = K[1, 1] = (q[0, 0] + q[1, 1]) / 2
+                if np.abs(q[:2, 2] / (b, h) - 0.5).max() < 0.05:
+                    K[:2, 2] = q[:2, 2]
+                v = np.array(kal.getDistortionCoefficients(KLEUR), float).ravel()[:14]
+                if np.isfinite(v).all():
+                    d[:len(v)] = v
+        except RuntimeError as e:
+            print("Geen fabriekskalibratie van de kleurencamera:", e)
+        self.K, self.vervorming = K, d
+
+    def _regel(self, vul):
+        c = dai.CameraControl()
+        vul(c)
+        self.stuur.send(c)
+        self.klaar_na = time.monotonic() + 1.0                 # de lens heeft even nodig
+
+    def stel_scherp(self):
+        """Laat de camera weer zelf scherpstellen."""
+        self.vast = None
+        if self.autofocus:
+            self._regel(lambda c: c.setAutoFocusMode(dai.CameraControl.AutoFocusMode.CONTINUOUS_PICTURE))
+
+    def zet_scherpstelling_vast(self):
+        if not self.autofocus:
+            return
+        if self.lens > 0:
+            self.vast = self.lens
+            self._regel(lambda c: c.setManualFocus(self.vast))
+        else:                                                  # stand onbekend: laat de lens staan waar hij staat
+            self._regel(lambda c: c.setAutoFocusMode(dai.CameraControl.AutoFocusMode.OFF))
+
+    def scherpstelling_klaar(self):
+        return time.monotonic() > self.klaar_na
+
+    def lees_imu(self):
+        return []
+
+    def lees(self):
+        """Geeft (grijsbeeld uint8, None, K 3x3)."""
+        m = self.rij.get()
+        self.tijd, self.lens = m.getTimestampDevice().total_seconds(), m.getLensPosition()
+        grijs = cv2.cvtColor(m.getCvFrame(), cv2.COLOR_BGR2GRAY)
+        if self.K is None:
+            self._lens_uit_kalibratie(grijs.shape[1], grijs.shape[0])
+        return grijs, None, self.K

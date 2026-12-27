@@ -4,6 +4,8 @@
 Extra nodig: pip install open3d
 De camera staat stil en een huisje draait rond, voor een drukke achtergrond die niet meedraait.
 Ook ingebouwd: de mat is op 92 % geprint, niet precies op de draaias geplakt en de naad is slordig.
+Met --hoog wordt scannen op hoge resolutie getest: beelden van 12 megapixel met lensvervorming, een
+verkeerd opgegeven brandpuntsafstand, en ribbels van 1 mm hoog op het huisje. Dat duurt langer.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -12,6 +14,7 @@ import cv2
 import numpy as np
 import open3d as o3d
 
+import hoog
 import meerbeeld
 from mat import PLATO, Plato, VEL_B, VEL_H, bepaal_pose, detecteer, maak_detector
 from markermat import teken_helft
@@ -24,6 +27,9 @@ K = np.array([[F, 0, 319.5], [0, F, 239.5], [0, 0, 1]])
 SCHAAL = 0.92, 0.915
 AS = np.array([2.0, -1.5, 0])                 # de draaias ligt naast het midden van de mat
 MAAT = np.array([100.0, 70.0, 90.0])
+RIBBELS = False
+VERVORMING = np.zeros(14)
+AFSTAND = 410
 
 
 def huisje():
@@ -34,7 +40,13 @@ def huisje():
     for i in range(5):
         j = (i + 1) % 5
         v += [(i, i + 5, j), (j, i + 5, j + 5)]
-    return o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(p), o3d.utility.Vector3iVector(v))
+    huis = o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(p), o3d.utility.Vector3iVector(v))
+    if RIBBELS:                                               # 2 mm breed en 1 mm hoog, om de 8 mm
+        for i in range(8):
+            for kant in (-y - 1, y - 1):
+                r = o3d.geometry.TriangleMesh.create_box(2, 2, 40)
+                huis += r.translate((-30 + 8 * i, kant, 10))
+    return huis
 
 
 class Wereld:
@@ -42,6 +54,7 @@ class Wereld:
         self.s = o3d.t.geometry.RaycastingScene()
         self.s.add_triangles(o3d.t.geometry.TriangleMesh.from_legacy(huisje()))
         self.ruis = rng.normal(0, 1, (64, 64, 64)).astype(np.float32)
+        self.straal = None
         self.mat = Plato(schaal=SCHAAL)
         self.mat.correctie[1] = 0.6, -0.8, 0.004
         self.vel = [cv2.GaussianBlur(np.array(teken_helft(self.mat, v).resize((1188, 840))), (3, 3), 0)
@@ -49,8 +62,11 @@ class Wereld:
 
     def render(self, R, t, hoek, rng, ss=2):
         """Beeld en ware diepte. R, t: mat -> camera. hoek: stand van het plateau."""
-        u, v = np.meshgrid((np.arange(B * ss) + 0.5) / ss - 0.5, (np.arange(H * ss) + 0.5) / ss - 0.5)
-        r = np.stack([(u - K[0, 2]) / F, (v - K[1, 2]) / F, np.ones_like(u)], -1).reshape(-1, 3) @ R
+        if self.straal is None:
+            u, v = np.meshgrid((np.arange(B * ss) + 0.5) / ss - 0.5, (np.arange(H * ss) + 0.5) / ss - 0.5)
+            q = cv2.undistortPoints(np.stack([u, v], -1).reshape(-1, 1, 2), K, VERVORMING)[:, 0]
+            self.straal = np.column_stack([q, np.ones(len(q))])
+        r = self.straal @ R
         c = -R.T @ t
         a = self.s.cast_rays(o3d.core.Tensor(np.hstack([np.broadcast_to(c, r.shape), r]).astype(np.float32)))
         d, n = a["t_hit"].numpy().astype(float), a["primitive_normals"].numpy()
@@ -70,6 +86,8 @@ class Wereld:
         g[obj] = 115 + 35 * ndi(self.ruis, P[obj] / 2.5) + 45 * np.abs(n[obj]) @ np.abs(licht)
         achter = ~obj & ~op
         g[achter] = 120 + 45 * ndi(self.ruis, ((P[achter] - AS) @ draai(hoek).T) / 7)
+        if RIBBELS:                                            # fijne tekening die pas op hoge resolutie te zien is
+            g[obj] += 25 * ndi(self.ruis, P[obj] / 0.6)
         for i in range(2):
             dx, dy, s = self.mat.correctie[i]
             s += self.mat.velhoek(i)
@@ -94,7 +112,7 @@ def standen(n, rng):
     for i in range(n):
         ronde = 3 * i // n
         el = np.radians([24, 45, 66][ronde])
-        pos = np.array([410 * np.cos(el), 0, 35 + 410 * np.sin(el)])
+        pos = np.array([AFSTAND * np.cos(el), 0, 35 + AFSTAND * np.sin(el)])
         z = np.array([0, 0, 25]) - pos
         z /= np.linalg.norm(z)
         x = np.cross(z, [0, 0, 1])
@@ -125,14 +143,58 @@ def main():
     ap.add_argument("--map", default="simulatie_plato")
     ap.add_argument("--hergebruik", action="store_true", help="gebruik de beelden van de vorige keer")
     ap.add_argument("--zonder-filter", action="store_true", help="laat de stilstaande achtergrond meetellen")
+    ap.add_argument("--hoog", action="store_true", help="test scannen op hoge resolutie")
     a = ap.parse_args()
     test_markers()
+    if a.hoog:
+        zet_hoog()
     if a.zonder_filter:
         meerbeeld.stilstaand = lambda *_: None
     if not a.hergebruik:
-        neem_op(a)
-    p, vlak, _ = reconstrueer(a.map, a.map + ".stl", a.voxel)
+        neem_hoog_op(a) if a.hoog else neem_op(a)
+    p, vlak, _ = reconstrueer(a.map, a.map + ".stl", None if a.hoog else a.voxel)
     vergelijk(p, vlak)
+
+
+def zet_hoog():
+    """Maten van de kleurencamera van een OAK-D."""
+    global B, H, F, K, RIBBELS, VERVORMING, AFSTAND
+    B, H, F = 4056, 3040, 2950.0
+    K = np.array([[F, 0, 2050], [0, F, 1500], [0, 0, 1]])
+    RIBBELS, AFSTAND = True, 330
+    VERVORMING = np.zeros(14)
+    VERVORMING[:5] = 0.03, -0.06, 0.0005, -0.0004, 0.02
+
+
+class NepCamera:
+    vervorming = np.zeros(14)
+
+    def scherpstelling_klaar(self):
+        return True
+
+    def zet_scherpstelling_vast(self):
+        pass
+
+
+def neem_hoog_op(a):
+    """Elke stand komt twee keer voorbij, want de app legt pas vast als het plateau stilstaat."""
+    w, s = Wereld(np.random.default_rng(1)), hoog.Sessie(a.map, NepCamera(), SCHAAL)
+    s.start()
+    fout = K * [[0.975], [0.975], [1]] + [[0, 0, -20], [0, 0, 15], [0, 0, 0]]       # scherpgesteld op een andere afstand
+    s.cam.vervorming = VERVORMING * 0.8
+    alle = list(standen(a.beelden, np.random.default_rng(2)))
+
+    def maak(q):
+        g = w.render(*q[1], np.random.default_rng(q[0]), 1)[0]
+        return cv2.GaussianBlur(g, (0, 0), 1.0)
+    with ThreadPoolExecutor(3) as pool:
+        for n, g in enumerate(pool.map(maak, enumerate(alle))):
+            eerst = s.beeld(g, None, fout)[1]
+            tekst = s.beeld(g, None, fout)[1]
+            assert s.aantal >= n + 1 - 0.05 * a.beelden, f"{n}: {eerst} / {tekst}"
+            assert "even stil" in eerst or "Vastgelegd" in eerst or "compleet" in eerst, eerst
+            print(f"\rNabootsen {n + 1}/{len(alle)}", end="", flush=True)
+    print(f"\nSimulatie: {s.aantal} van {a.beelden} beelden bewaard, laatste advies: {tekst}")
 
 
 def neem_op(a):
@@ -167,7 +229,8 @@ def vergelijk(p, vlak):
     print(f"Fout scan t.o.v. echt object: mediaan {np.median(e):.2f} mm, 90 % binnen {np.percentile(e, 90):.2f} mm, "
           f"maximaal {e.max():.1f} mm")
     print("Maten:", maat.round(1), "echt:", MAAT)
-    assert np.median(e) < 0.8 and np.percentile(e, 90) < 2 and np.abs(maat - MAAT).max() < 4
+    grens = (0.15, 0.5, 2.5) if RIBBELS else (0.8, 2, 4)          # de ribbels steken 1 mm uit
+    assert np.median(e) < grens[0] and np.percentile(e, 90) < grens[1] and np.abs(maat - MAAT).max() < grens[2]
     print("GESLAAGD")
 
 

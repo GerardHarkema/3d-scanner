@@ -17,8 +17,8 @@ PYTHON = {"app.py": None, "mat.py": None, "reconstrueer.py": None, "reconstrueer
           "meerbeeld.py": None, "ruimte_model.py": None, "ruimte_volgen.py": None, "volgen.py": None,
           "tafel.py": None, "ruimte_plattegrond.py": None,
           "scannen.py": ("advies", "advies_plato"), "scannen_vrij.py": ("advies", "begin"),
-          "ruimte_scannen.py": ("advies",)}
-MELDERS = {"print", "SystemExit", "Weiger", "ValueError", "t", "dieptekaarten", "voeg_samen"}
+          "ruimte_scannen.py": ("advies",), "hoog.py": None, "oakd.py": None}
+MELDERS = {"print", "SystemExit", "Weiger", "ValueError", "t", "dieptekaarten", "voeg_samen", "lees", "RuntimeError", "OSError"}
 # app.py: alleen voor wie de app vanuit een terminal start
 TERMINAL = {"open_venster", "maak_snelkoppeling", "main"}
 WAARDE = "\x01"
@@ -45,7 +45,7 @@ def python_teksten():
                 kandidaten = []
                 if isinstance(k, ast.Call) and getattr(k.func, "id", "") in MELDERS:
                     kandidaten = k.args
-                elif isinstance(k, ast.Return) and (alleen or f.name == "leg_uit"):
+                elif isinstance(k, ast.Return) and (alleen or f.name in ("leg_uit", "advies")):
                     kandidaten = [k.value.elts[0]] if isinstance(k.value, ast.Tuple) else [k.value]
                 elif isinstance(k, ast.keyword) and k.arg == "melding" or isinstance(k, ast.Tuple) and len(k.elts) == 2:
                     kandidaten = [k.value] if isinstance(k, ast.keyword) else k.elts[1:]
