@@ -1,5 +1,7 @@
 # 3D-scanner
 
+*[English](#english)*
+
 Scanner in Python voor de OAK-D (Lite), met één app voor alles: `python app.py`.
 
 - **Objecten** tot 30 × 30 × 30 cm, als gesloten STL met maten in mm.
@@ -11,13 +13,15 @@ met de camera omheen. Een klein object kan ook op een draaiplateau van 260 mm. H
 ## Handleiding
 
 Installeren, de mat printen, de camera testen en scannen staat stap voor stap in de
-[handleiding](HANDLEIDING.md).
+[handleiding](HANDLEIDING.md), ook in het [Engels](MANUAL.md).
 
 ## Scripts
 
 | Bestand | Wat het doet |
 |---|---|
 | `app.py`, `web/` | De app: scannen, modellen maken en resultaten bekijken |
+| `web/talen/`, `taal.py` | De talen van de app, zie *Een taal toevoegen* in `HANDLEIDING.md` |
+| `test_talen.py` | Controleert of elke taal compleet is |
 | `ruimte_scannen.py` | Neemt een scan van een kamer op |
 | `ruimte_model.py` | Maakt van een kamerscan een 3D-model en een plattegrond |
 | `test_simulatie_ruimte.py` | Test de ruimtescanner zonder camera |
@@ -41,6 +45,21 @@ Installeren, de mat printen, de camera testen en scannen staat stap voor stap in
 
 Objecten: getest met simulaties en met echte opnames op de markermat.
 Ruimtes: getest met een nagebootste kamer, nog niet met een echte camera.
+
+## English
+
+3D scanner in Python for the OAK-D (Lite), with one app for everything: `python app.py`. The app is
+available in Dutch and English; choose the language at the bottom left.
+
+- **Objects** up to 30 × 30 × 30 cm, as a closed STL with dimensions in mm.
+- **Rooms**, as a 3D model (PLY and STL) and as a floor plan with dimensions (PDF).
+
+An object stands on a printed marker mat and you walk around it with the camera. A small object can also
+go on a 260 mm turntable, or you can scan without a mat on a patterned surface such as a newspaper.
+
+The [English manual](MANUAL.md) explains step by step how to install, print the mat, test the camera
+and scan. Objects have been tested with simulations and real recordings on the marker mat; rooms only
+with a simulated room so far. The licence is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Licentie
 

@@ -11,6 +11,8 @@ from scipy import ndimage
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import polygonize, unary_union
 
+from taal import t
+
 LANGS, HOOG = 100.0, 200.0                                     # vakjes op een wand (mm)
 
 
@@ -295,11 +297,15 @@ def teken_plattegrond(plan, pad, titel):
             bbox=dict(fc="white", ec="none", alpha=0.8, pad=2), zorder=5)
     onder = my - ph * schaal / 2 + 6 * schaal
     links = mx - pb * schaal / 2 + 8 * schaal
-    hoogte = f"plafond {plan.hoogte / 1000:.2f} m" if plan.hoogte else "plafondhoogte niet gemeten"
+    if plan.hoogte:
+        uitleg = t("Maten in meters, plafond {hoogte} m. Schaal 1:{schaal} op A4, printen op 100 %.",
+                   hoogte=f"{plan.hoogte / 1000:.2f}", schaal=schaal)
+    else:
+        uitleg = t("Maten in meters, plafondhoogte niet gemeten. Schaal 1:{schaal} op A4, printen op 100 %.",
+                   schaal=schaal)
     ax.text(links, onder + 9 * schaal, titel, fontsize=11, weight="bold")
-    ax.text(links, onder + 4 * schaal, f"Maten in meters, {hoogte}. Schaal 1:{schaal} op A4, printen op 100 %.",
-            fontsize=8)
-    ax.text(links, onder, "Blauw: opening. Gestippeld: niet als wand gemeten. Grijs: meubels.", fontsize=8)
+    ax.text(links, onder + 4 * schaal, uitleg, fontsize=8)
+    ax.text(links, onder, t("Blauw: opening. Gestippeld: niet als wand gemeten. Grijs: meubels."), fontsize=8)
     rechts = mx + pb * schaal / 2 - 8 * schaal
     ax.plot([rechts - 1000, rechts], [onder + 2 * schaal] * 2, color="black", lw=2)
     ax.text(rechts - 500, onder + 3.5 * schaal, "1 m", ha="center", fontsize=8)

@@ -27,6 +27,7 @@ import cv2
 import numpy as np
 
 import mat as markermat
+import taal
 
 CODE = Path(__file__).resolve().parent
 POORT = 8765
@@ -296,14 +297,14 @@ def camera_info(cam):
 class Taak:
     """Rekent een scan uit in een apart proces, zodat de app vlot blijft."""
 
-    def __init__(self, scan, soort, map_, opties):
+    def __init__(self, scan, soort, map_, opties, taalcode):
         self.scan, self.regels, self.stap, self.deel = scan, [], "Beginnen", None
         self.staat, self.begin, self.eind, self.gestopt = "bezig", time.time(), None, False
         doel = map_ / "model" if soort == "ruimte" else map_ / "model.stl"
         self.proces = subprocess.Popen(
             [sys.executable, "-u", str(CODE / MODEL[soort]), str(map_), "-o", str(doel), *opties],
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=map_.parent,
-            env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+            env={**os.environ, "PYTHONIOENCODING": "utf-8", "SCANNER_TAAL": taalcode})
         threading.Thread(target=self._lees, daemon=True).start()
 
     def _lees(self):
@@ -422,8 +423,10 @@ class App:
             raise Weiger(409, "Er loopt geen opname.")
         self.scanner.knop(naam)
 
-    def reken(self, naam, opties):
+    def reken(self, naam, opties, taalcode="nl"):
         m = self.pad(naam)
+        if taalcode not in taal.talen():
+            raise Weiger(400, "Onbekende taal.")
         soort = self.soort(m)
         grenzen = {"voxel": (8, 60) if soort == "ruimte" else (0.8, 6)}
         grenzen.update({"schaal": (0.8, 1.25)} if soort == "ruimte" else {"doos": (50, 400), "onderkant": (0, 50)})
@@ -443,7 +446,7 @@ class App:
                 raise Weiger(409, "Er wordt al een model gemaakt.")
             if self.scanner and self.scanner.draad.is_alive():
                 raise Weiger(409, "Rond eerst de opname af.")
-            self.taak = Taak(naam, soort, m, args)
+            self.taak = Taak(naam, soort, m, args, taalcode)
 
     def verwijder(self, naam):
         """Verplaatst naar .prullenbak, zodat een vergissing te herstellen is."""
@@ -562,6 +565,8 @@ def maak_handler(app, poort):
                 self._bestand(p)
             elif d == ["api", "status"]:
                 self._stuur(200, app.status())
+            elif d == ["api", "talen"]:
+                self._stuur(200, taal.talen())
             elif d == ["api", "scans"]:
                 self._stuur(200, app.scans())
             elif len(d) == 3 and d[:2] == ["api", "mat"]:
@@ -630,7 +635,7 @@ def maak_handler(app, poort):
                 if app.taak and app.taak.staat == "bezig":
                     app.taak.stop()
             elif len(d) == 4 and d[:2] == ["api", "scan"] and d[3] == "reken":
-                app.reken(d[2], v)
+                app.reken(d[2], v, self.headers.get("X-Taal", "nl"))
             elif len(d) == 4 and d[:2] == ["api", "scan"] and d[3] == "hernoem":
                 uit = app.hernoem(d[2], str(v.get("naam") or ""))
             elif len(d) == 4 and d[:2] == ["api", "scan"] and d[3] == "verwijder":

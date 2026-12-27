@@ -28,6 +28,7 @@ h2 { font-size: 13px; color: var(--zacht); margin: 22px 0 6px; font-weight: 600;
 p { margin: 0 0 12px; max-width: 62ch; }
 .zacht { color: var(--zacht); }
 .hoofdknop { background: var(--accent); border-color: var(--accent); color: var(--op-accent); font-weight: 600; }
+#taal { margin-top: 10px; align-self: center; background: var(--vlak); border: 1px solid var(--rand); border-radius: 8px; padding: 6px 10px; }
 .stil { background: none; border-color: transparent; color: var(--accent); }
 
 aside { border-right: 1px solid var(--rand); padding: 16px; display: flex; flex-direction: column; min-height: 0; height: 100vh; }

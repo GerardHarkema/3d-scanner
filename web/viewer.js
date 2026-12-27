@@ -1,11 +1,12 @@
 // 3D-viewer voor STL en PLY. Maten in mm, z is omhoog.
 import * as T from '/web/lib/three.js';
+import {t, getal} from '/web/taal.js';
 
-const mm = x => x >= 1000 ? (x / 1000).toFixed(2).replace('.', ',') + ' m' : x.toFixed(x < 100 ? 1 : 0).replace('.', ',') + ' mm';
+const mm = x => x >= 1000 ? getal(x / 1000, 2) + ' m' : getal(x, x < 100 ? 1 : 0) + ' mm';
 
 export function leesModel(data, naam) {
   const g = /\.?ply$/i.test(naam) ? new T.PLYLoader().parse(data) : new T.STLLoader().parse(data);
-  if (!g.attributes.position?.count) throw new Error('Dit bestand bevat geen 3D-model.');
+  if (!g.attributes.position?.count) throw new Error(t('Dit bestand bevat geen 3D-model.'));
   return g;
 }
 
@@ -70,11 +71,11 @@ export class Viewer {
   snij(deel) { // 1 = alles, 0 = niets
     this.knip.constant = deel >= 1 ? 1e9 : this.doos.min.z + deel * (this.doos.max.z - this.doos.min.z);
     this.teken();
-    return deel >= 1 ? 'alles' : mm(this.knip.constant - Math.min(this.doos.min.z, 0));
+    return deel >= 1 ? t('alles') : mm(this.knip.constant - Math.min(this.doos.min.z, 0));
   }
   meet(aan) {
     this.meten = aan; this.wisMeting();
-    this.opMaat(aan ? 'Klik twee punten aan op het model' : this.maattekst);
+    this.opMaat(aan ? t('Klik twee punten aan op het model') : this.maattekst);
   }
   wisMeting() { this.punten.clear(); this.prikken = []; this.teken(); }
   prik(e) {
@@ -89,8 +90,8 @@ export class Viewer {
     if (this.prikken.length === 2) {
       const [a, b] = this.prikken, l = new T.Line(new T.BufferGeometry().setFromPoints([a, b]), new T.LineBasicMaterial({color: 0xff7a45, depthTest: false}));
       l.renderOrder = 2; this.punten.add(l);
-      this.opMaat(`Afstand ${mm(a.distanceTo(b))}  (hoogteverschil ${mm(Math.abs(a.z - b.z))})`);
-    } else this.opMaat('Klik het tweede punt aan');
+      this.opMaat(t('Afstand {a}  (hoogteverschil {h})', {a: mm(a.distanceTo(b)), h: mm(Math.abs(a.z - b.z))}));
+    } else this.opMaat(t('Klik het tweede punt aan'));
     this.teken();
   }
   pas() {

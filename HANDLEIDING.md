@@ -1,5 +1,7 @@
 # 3D-scanner met OAK-D (Lite)
 
+*[English manual](MANUAL.md)*
+
 Scant objecten tot 30 × 30 × 30 cm en hele kamers.
 
 ## De app
@@ -21,6 +23,13 @@ op het scherm. Na **Klaar, maak het model** rekent de app het model uit en laat 
 - Met de **spatiebalk** start en pauzeer je de opname.
 - Verwijderde scans staan nog in de map `.prullenbak`.
 - `python app.py --snelkoppeling` zet de app in het programmamenu van Linux.
+- Linksonder kies je de taal: Nederlands of Engels. De app onthoudt je keuze.
+
+**Een taal toevoegen.** Kopieer `web/talen/en.json` naar bijvoorbeeld `web/talen/de.json`. Zet bij `naam`
+de naam van de taal, bij `opmaak` de code voor datums en getallen (`de-DE`), en vertaal steeds de tekst
+rechts van de dubbele punt. Woorden tussen accolades, zoals `{n}`, laat je staan. De taal verschijnt
+vanzelf in de app. `python test_talen.py` meldt welke teksten nog ontbreken; die staan zolang in het
+Nederlands.
 
 De app draait alleen op je eigen computer en is niet bereikbaar vanaf het netwerk.
 

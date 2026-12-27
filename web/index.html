@@ -9,21 +9,22 @@
 </head>
 <body>
 <aside>
-  <button class="merk" id="naar-start"><img src="/web/icoon.svg" alt="" width="34" height="34"><span>3D-scanner</span></button>
+  <button class="merk" id="naar-start"><img src="/web/icoon.svg" alt="" width="34" height="34"><span data-t>3D-scanner</span></button>
   <nav class="nieuw">
-    <button data-nieuw="object"><b>Object scannen</b><small>Tot 30 cm, geeft een STL</small></button>
-    <button data-nieuw="ruimte"><b>Ruimte scannen</b><small>3D-model en plattegrond</small></button>
+    <button data-nieuw="object"><b data-t>Object scannen</b><small data-t>Tot 30 cm, geeft een STL</small></button>
+    <button data-nieuw="ruimte"><b data-t>Ruimte scannen</b><small data-t>3D-model en plattegrond</small></button>
   </nav>
-  <h2>Mijn scans</h2>
+  <h2 data-t>Mijn scans</h2>
   <ul id="scans"></ul>
-  <button class="stil" id="kalibreer">Mat kalibreren</button>
-  <button class="stil" id="open-los">STL of PLY openen…</button>
+  <button class="stil" id="kalibreer" data-t>Mat kalibreren</button>
+  <button class="stil" id="open-los" data-t>STL of PLY openen…</button>
+  <select id="taal" aria-label="Taal"></select>
   <input type="file" id="los" accept=".stl,.ply" hidden>
 </aside>
 <main id="hoofd" tabindex="-1"></main>
 <div id="melding" role="status" aria-live="polite"></div>
 <dialog id="vraag"><form method="dialog"><h3></h3><p></p><label hidden><span></span><input maxlength="60"></label>
-  <menu><button value="nee" formnovalidate>Annuleren</button><button value="ja" class="hoofdknop"></button></menu></form></dialog>
+  <menu><button value="nee" formnovalidate data-t>Annuleren</button><button value="ja" class="hoofdknop"></button></menu></form></dialog>
 <script type="module" src="/web/app.js"></script>
 </body>
 </html>
