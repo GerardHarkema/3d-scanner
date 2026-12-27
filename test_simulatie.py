@@ -12,9 +12,10 @@ import cv2
 import numpy as np
 import open3d as o3d
 
-from mat import MARKER, Mat, PER_VEL, VEL_B, VEL_H, bepaal_pose, detecteer, maak_detector
+from mat import (MEET_B, MEET_H, Mat, PER_VEL, VEL_B, VEL_H, bepaal_pose, detecteer,
+                 maak_detector, schaal_uit_maten)
 from markermat import teken_vel
-from reconstrueer import reconstrueer
+from reconstrueer import kalibreer_mat, printschaal, reconstrueer
 from scannen import GROEN, Opname, advies, teken
 
 B, H, F, BASIS = 640, 480, 432.0, 75.0        # OAK-D Lite: 73 graden beeldhoek, 75 mm basis
@@ -110,7 +111,47 @@ def standpunten(n, rng):
         yield R, -R @ pos
 
 
+def test_printschaal():
+    """Een verkleinde mat moet herkend worden, gewone kieren tussen de vellen niet."""
+    mat = Mat()
+    midden = np.array([mat.velmidden(v) for v in range(6)])
+    mat.correctie[:, :2] = midden * (1 / 0.92 - 1) + np.random.default_rng(0).normal(0, 1, (6, 2))
+    assert abs(printschaal(mat) - 0.92) < 0.006
+    for kier in (0, 2, 5, 15):
+        mat.correctie[:, :2] = midden / (VEL_B, VEL_H) * kier
+        assert printschaal(mat) == 1
+
+
+def test_kalibratie():
+    """Met nagemeten maten moet de camerapositie kloppen, ook als breedte en hoogte verschillen."""
+    s = schaal_uit_maten(MEET_B * 0.95, MEET_H * 0.965)
+    echt, gekal, ids = Mat(schaal=s), Mat(schaal=s), np.arange(6 * PER_VEL)
+    echt.correctie[1:, :2] = np.random.default_rng(0).normal(0, 1, (5, 2))
+    ware = list(standpunten(40, np.random.default_rng(2)))
+
+    def meet(R, t):
+        P = np.stack([echt.hoeken(i) for i in ids]) @ R.T + t
+        return ((P @ K.T)[..., :2] / P[..., 2:]).astype(np.float32)
+
+    beelden = [meet(R, t) for R, t in ware]
+    kalibreer_mat([bepaal_pose(ids, h, K, gekal) for h in beelden], K, gekal)
+    poses = [bepaal_pose(ids, h, K, gekal) for h in beelden]
+    # onderlinge afstanden, want welk vel vastligt is vrij
+    a = np.array([p.camera for p in poses])
+    b = np.array([-R.T @ t for R, t in ware])
+    verschil = np.linalg.norm(a - a[0], axis=1) - np.linalg.norm(b - b[0], axis=1)
+    assert np.abs(verschil).max() < 0.5, verschil
+    for fout in ((25.8, 15), (258, 140), (float("nan"), 150)):
+        try:
+            schaal_uit_maten(*fout)
+        except ValueError:
+            continue
+        raise AssertionError(fout)
+
+
 def main():
+    test_printschaal()
+    test_kalibratie()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--beelden", type=int, default=150)
     ap.add_argument("--voxel", type=float, default=2.0)

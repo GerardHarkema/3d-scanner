@@ -13,7 +13,9 @@ from scipy.optimize import least_squares
 from scipy.sparse import lil_matrix
 from skimage.measure import marching_cubes
 
-from mat import Mat, PER_VEL, bepaal_pose, detecteer, maak_detector, marker_dieptes
+import meerbeeld
+from mat import (MATTEN, VEL_B, VEL_H, bepaal_pose, detecteer,
+                 herstel_midden, laad_schaal, maak_detector, marker_dieptes)
 
 
 def kalibreer_mat(poses, K, mat, max_beelden=40):
@@ -21,20 +23,21 @@ def kalibreer_mat(poses, K, mat, max_beelden=40):
     if mat.vellen == 1:
         return
     poses = [poses[i] for i in np.linspace(0, len(poses) - 1, min(len(poses), max_beelden)).astype(int)]
-    vellen = np.concatenate([p.ids // PER_VEL for p in poses])
+    vellen = np.concatenate([p.ids // mat.per_vel for p in poses])
     telling = np.bincount(vellen, minlength=mat.vellen)
     vast = int(np.argmax(telling))
     vrij = [v for v in range(mat.vellen) if v != vast and telling[v] >= 10]
     beeld = np.concatenate([np.full(len(p.ids), i) for i, p in enumerate(poses)])
-    lokaal = np.concatenate([[mat.hoeken_op_vel(i % PER_VEL) for i in p.ids] for p in poses])
+    lokaal = np.concatenate([[mat.hoeken_geprint(i % mat.per_vel) for i in p.ids] for p in poses])
     midden = np.array([mat.velmidden(v) for v in vellen])[:, None]
+    draai = np.array([mat.velhoek(v) for v in vellen])
     gemeten = np.concatenate([p.hoeken for p in poses])
     nv = 3 * len(vrij)
 
     def rest(x):
         c = np.zeros((mat.vellen, 3))
         c[vrij] = x[:nv].reshape(-1, 3) * (1, 1, 0.01)
-        cx, sx = np.cos(c[vellen, 2])[:, None], np.sin(c[vellen, 2])[:, None]
+        cx, sx = np.cos(c[vellen, 2] + draai)[:, None], np.sin(c[vellen, 2] + draai)[:, None]
         X = np.stack([cx * lokaal[..., 0] - sx * lokaal[..., 1],
                       sx * lokaal[..., 0] + cx * lokaal[..., 1]], -1) + midden + c[vellen, None, :2]
         v = x[nv:].reshape(-1, 6)
@@ -54,6 +57,30 @@ def kalibreer_mat(poses, K, mat, max_beelden=40):
         J[8 * n:8 * n + 8, i:i + 6] = 1
     r = least_squares(rest, x0, jac_sparsity=J, loss="soft_l1", f_scale=0.5, x_scale="jac", max_nfev=30)
     mat.correctie[vrij] = r.x[:nv].reshape(-1, 3) * (1, 1, 0.01)
+
+
+def printschaal(mat):
+    """Hoeveel kleiner de mat geprint is dan bedoeld (1 = goed).
+
+    De vellen liggen met de randen tegen elkaar. Is de mat verkleind geprint, dan lijken alle
+    vellen in beide richtingen naar verhouding even ver uit elkaar te liggen. Bij gewone kieren
+    is dat niet zo.
+    """
+    breed, hoog = [], []
+    for v in range(mat.vellen):
+        r, k = divmod(v, mat.kolommen)
+        gemeten = mat.velmidden(v) + mat.correctie[v, :2]
+        if k:
+            breed.append((gemeten[0] - mat.velmidden(v - 1)[0] - mat.correctie[v - 1, 0]) / VEL_B)
+        if r:
+            o = v - mat.kolommen
+            hoog.append((mat.velmidden(o)[1] + mat.correctie[o, 1] - gemeten[1]) / VEL_H)
+    if not breed or not hoog:
+        return 1.0
+    b, h = np.median(breed), np.median(hoog)
+    if min(b, h) < 1.04 or abs(b - h) > 0.015:
+        return 1.0
+    return float(2 / (b + h))
 
 
 def corrigeer_diepte(poses, dieptes, mat):
@@ -172,48 +199,124 @@ def schrijf_stl(pad, p, vlak):
         fh.write(uit.tobytes())
 
 
-def reconstrueer(map_, uit, voxel=2.0, doos=300.0, onderkant=4.0):
+def reconstrueer(map_, uit, voxel=None, doos=None, onderkant=2.0, marker=0.0,
+                 methode="beelden", kalibratie=False):
     map_ = Path(map_)
     info = json.loads((map_ / "scan.json").read_text())
+    if info.get("modus") == "ruimte":
+        raise SystemExit(f"Dit is een kamerscan. Gebruik: python ruimte_model.py {map_}")
     if info.get("modus") == "vrij":
         raise SystemExit(f"Dit is een scan zonder mat. Gebruik: python reconstrueer_vrij.py {map_}")
-    K, mat, det = np.array(info["K"]), Mat(info["kolommen"], info["rijen"]), maak_detector()
+    plato = info.get("modus") == "plato"
+    doos = doos or (200.0 if plato else 300.0)
+    K, mat = herstel_midden(info["K"]), MATTEN["plato" if plato else "mat"](info["kolommen"], info["rijen"])
+    det = maak_detector(mat)
+    if not marker:                                             # een opgegeven markermaat gaat voor
+        s = laad_schaal(mat.soort) if kalibratie else info.get("mat_schaal")
+        if kalibratie and not s:
+            raise SystemExit("Er is geen kalibratie van de mat opgeslagen.")
+        mat.schaal = tuple(s) if s else None
     paden = sorted(map_.glob("*_grijs.png"))
     print(f"{len(paden)} beelden lezen")
-    markers, dieptes = [], []
+    markers, dieptes, grijs = [], [], []
     for p in paden:
-        markers.append(detecteer(det, cv2.imread(str(p), cv2.IMREAD_GRAYSCALE), mat))
+        grijs.append(cv2.imread(str(p), cv2.IMREAD_GRAYSCALE))
+        markers.append(detecteer(det, grijs[-1], mat))
         dieptes.append(cv2.imread(str(p).replace("_grijs", "_diepte"), cv2.IMREAD_UNCHANGED))
 
     def bepaal():
         r = [bepaal_pose(*m, K, mat) for m in markers]
         goed = [i for i, q in enumerate(r) if q is not None]
-        return [r[i] for i in goed], [dieptes[i] for i in goed]
+        return [r[i] for i in goed], [dieptes[i] for i in goed], [grijs[i] for i in goed]
 
-    poses, d = bepaal()
+    poses, d, g = bepaal()
     if len(poses) < 10:
         raise SystemExit("Te weinig beelden waarin de mat herkend is (minimaal 10).")
     voor = np.mean([p.fout for p in poses])
     kalibreer_mat(poses, K, mat)
-    poses, d = bepaal()
+    poses, d, g = bepaal()
     print(f"Mat gekalibreerd: markerfout van {voor:.2f} naar {np.mean([p.fout for p in poses]):.2f} px, "
           f"{len(poses)} beelden bruikbaar")
     a, b = corrigeer_diepte(poses, d, mat)
-    return *maak_stl(poses, d, K, a, b, uit, voxel, doos, onderkant), mat
+    if marker:
+        schaal = marker / mat.marker
+        print(f"Schaal volgens de opgegeven markermaat van {marker:g} mm: {schaal:.3f}")
+    elif mat.schaal:
+        schaal = 1.0                                           # de maten van de mat kloppen al
+        print(f"Schaal volgens de kalibratie van de mat: {100 * mat.schaal[0]:.1f} % breed, "
+              f"{100 * mat.schaal[1]:.1f} % hoog")
+        if printschaal(mat) < 1:
+            print("LET OP: de kalibratie lijkt niet bij deze mat te horen, want de vellen liggen volgens de "
+                  "beelden te ver uit elkaar. Meet de mat opnieuw na.")
+    elif plato:
+        schaal = 1.0
+        print("LET OP: de mat van het draaiplateau is niet gekalibreerd. De maten kloppen alleen als hij op "
+              "100 % geprint is. Meet hem na en reken de scan opnieuw uit met de kalibratie.")
+    else:
+        schaal = printschaal(mat)
+        if schaal < 1:
+            print(f"LET OP: de mat is te klein geprint, op ongeveer {100 * schaal:.0f} %. Dit is verrekend. "
+                  f"Een zwarte marker hoort {mat.marker:.0f} mm breed te zijn en is nu ongeveer "
+                  f"{mat.marker * schaal:.1f} mm. Vul de nagemeten maat in voor een precieze schaal.")
+    for p in poses:
+        p.t = p.t * schaal
+    a *= schaal
+    if methode == "beelden":
+        r = maak_stl_beelden(poses, g, K, uit, voxel, doos, onderkant, plato)
+        if r is not None:
+            return *r, mat
+        print("LET OP: te weinig verschillende standpunten, daarom is alleen de diepte van de "
+              "camera zelf gebruikt. Dat is minder nauwkeurig.")
+    return *maak_stl(poses, d, K, a, b, uit, voxel or 2.0, doos, max(onderkant, 4.0)), mat
+
+
+def voeg_samen(vol, kaarten, poses, K, melding):
+    n = min(8, os.cpu_count() or 1)
+    plakken = [range(i, len(vol.z), n) for i in range(n)]
+    with ThreadPoolExecutor(n) as pool:
+        for i, (z, p) in enumerate(zip(kaarten, poses)):
+            list(pool.map(lambda s: vol.voeg_toe(z, K, p.R, p.t, s), plakken))
+            print(f"\r{melding} {i + 1}/{len(poses)}", end="", flush=True)
+    print()
+
+
+def maak_stl_beelden(poses, grijs, K, uit, voxel, doos, onderkant, draait=False):
+    """Vorm uit de beelden zelf, of None als er te weinig verschillende standpunten zijn."""
+    # eerst grof: waar staat het object en hoe groot is het?
+    half = K * [[0.5], [0.5], [1]]
+    half[:2, 2] -= 0.25
+    klein = [cv2.resize(q, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA) for q in grijs]
+    kaarten, gekozen = meerbeeld.dieptekaarten(klein, poses, half, (-doos / 2, -doos / 2, doos / 2, doos / 2, doos),
+                                               60, "Object zoeken", draait)
+    if len(kaarten) < 10:
+        return None
+    om = meerbeeld.zoek_object(kaarten, gekozen, half, doos, 8, 3)
+    if om is None:
+        return None
+    x0, y0, x1, y1, top = om
+    print(f"Object gevonden: ongeveer {x1 - x0:.0f} x {y1 - y0:.0f} x {top:.0f} mm")
+    marge = 12
+    om = max(x0 - marge, -doos / 2), max(y0 - marge, -doos / 2), min(x1 + marge, doos / 2), \
+        min(y1 + marge, doos / 2), min(top + marge, doos)
+    breedte = 2 * max(abs(q) for q in om[:4])
+    voxel = voxel or float(np.clip(max(breedte, om[4]) / 170, 1, 2))
+    kaarten, gekozen = meerbeeld.dieptekaarten(grijs, poses, K, om, draait=draait)
+    if len(kaarten) < 10:
+        return None
+    vol = Volume(breedte, om[4], voxel, trunc=4 * voxel)
+    voeg_samen(vol, kaarten, gekozen, K, "Samenvoegen")
+    return bewaar(vol, onderkant, uit)
 
 
 def maak_stl(poses, d, K, a, b, uit, voxel, doos, onderkant):
     """Voegt de dieptekaarten samen en schrijft de STL. De tafel ligt op z = 0."""
     marge = 20
     vol = Volume(doos + 2 * marge, doos + marge, voxel, trunc=max(4 * voxel, 8.0))
-    n = min(8, os.cpu_count() or 1)
-    plakken = [range(i, len(vol.z), n) for i in range(n)]
-    with ThreadPoolExecutor(n) as pool:
-        for i, (p, dz) in enumerate(zip(poses, d)):
-            z = schone_diepte(dz, a, b)
-            list(pool.map(lambda s: vol.voeg_toe(z, K, p.R, p.t, s), plakken))
-            print(f"\rSamenvoegen {i + 1}/{len(poses)}", end="", flush=True)
-    print()
+    voeg_samen(vol, (schone_diepte(q, a, b) for q in d), poses, K, "Samenvoegen")
+    return bewaar(vol, onderkant, uit)
+
+
+def bewaar(vol, onderkant, uit):
     mesh = naar_mesh(vol.veld(onderkant), vol)
     if mesh is None:
         raise SystemExit("Geen object gevonden. Stond het in het midden van het scanvolume?")
@@ -229,8 +332,15 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("map", help="map van de opname")
     ap.add_argument("-o", "--uit", help="naam van de STL")
-    ap.add_argument("--voxel", type=float, default=2.0, help="resolutie in mm (kleiner = langzamer)")
-    ap.add_argument("--doos", type=float, default=300, help="maat van het scanvolume in mm")
-    ap.add_argument("--onderkant", type=float, default=4, help="hoogte die van de tafel wordt weggesneden")
+    ap.add_argument("--voxel", type=float, help="resolutie in mm (standaard 1 tot 2, naar de grootte)")
+    ap.add_argument("--doos", type=float, help="maat van het scanvolume in mm (standaard 300, plateau 200)")
+    ap.add_argument("--onderkant", type=float, default=2, help="hoogte die van de tafel wordt weggesneden")
+    ap.add_argument("--marker", type=float, default=0,
+                    help="nagemeten breedte van een zwarte marker in mm (0 = zelf bepalen)")
+    ap.add_argument("--kalibratie", type=int, choices=(0, 1), default=0,
+                    help="1 = de nu opgeslagen kalibratie van de mat, 0 = die van tijdens de opname")
+    ap.add_argument("--methode", choices=("beelden", "camera"), default="beelden",
+                    help="camera = alleen de diepte van de camera zelf (sneller, minder nauwkeurig)")
     x = ap.parse_args()
-    reconstrueer(x.map, x.uit or x.map.rstrip("/") + ".stl", x.voxel, x.doos, x.onderkant)
+    reconstrueer(x.map, x.uit or x.map.rstrip("/") + ".stl", x.voxel, x.doos, x.onderkant,
+                 x.marker, x.methode, bool(x.kalibratie))

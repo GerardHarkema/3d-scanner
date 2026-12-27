@@ -9,7 +9,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from mat import Mat, bepaal_pose, detecteer, maak_detector
+from mat import Mat, Plato, bepaal_pose, detecteer, laad_schaal, maak_detector
 
 SECTOREN = 12
 RINGEN = [(10, 35), (35, 58), (58, 91)]        # kijkhoek boven de tafel, in graden
@@ -43,7 +43,8 @@ class Opname:
         n = len(self.poses)
         if n == 0:
             (self.map / "scan.json").write_text(json.dumps(
-                {"K": K.tolist(), "kolommen": self.mat.kolommen, "rijen": self.mat.rijen}))
+                {**({"modus": "plato"} if self.mat.soort == "plato" else {}), "K": K.tolist(), "kolommen": self.mat.kolommen, "rijen": self.mat.rijen,
+                 "mat_schaal": self.mat.schaal}))
         cv2.imwrite(str(self.map / f"{n:04d}_grijs.png"), grijs)
         cv2.imwrite(str(self.map / f"{n:04d}_diepte.png"), diepte)
         self.poses.append(pose)
@@ -69,7 +70,28 @@ def advies(pose, snelheid, dichtbij):
     return f"Goed ({afstand / 10:.0f} cm)", GROEN
 
 
-def teken(grijs, diepte, K, pose, opname, tekst, kleur, loopt, doos):
+def advies_plato(pose, snelheid, opname, loopt):
+    """Zelfde voor een draaiplateau: dichterbij, en met een seintje als een ronde klaar is."""
+    if pose is None:
+        return "Plateau niet herkend: breng de markers in beeld", ROOD
+    x, y, z = pose.camera
+    afstand = np.linalg.norm(pose.camera - (0, 0, 40))
+    if afstand < 280:
+        return f"Te dichtbij ({afstand / 10:.0f} cm): zet de camera verder weg", ROOD
+    if afstand > 600:
+        return f"Te ver weg ({afstand / 10:.0f} cm): zet de camera dichterbij", GEEL
+    if snelheid > 12:
+        return "Draai langzamer", GEEL
+    hoogte = np.degrees(np.arctan2(z, np.hypot(x, y)))
+    vol = (opname.dekking >= 3).all(1)
+    if loopt and vol.all():
+        return "Alle rondes zijn compleet", GROEN
+    if loopt and any(v and a <= hoogte < b for v, (a, b) in zip(vol, RINGEN)):
+        return "Ronde compleet: zet de camera op een andere hoogte", GROEN
+    return f"Goed ({afstand / 10:.0f} cm)", GROEN
+
+
+def teken(grijs, diepte, K, pose, opname, tekst, kleur, loopt, doos, balk=True):
     im = cv2.cvtColor(grijs, cv2.COLOR_GRAY2BGR)
     im[diepte == 0] = im[diepte == 0] // 2 + np.array([60, 0, 0], np.uint8)   # geen diepte: blauw
     if pose is not None:
@@ -96,6 +118,8 @@ def teken(grijs, diepte, K, pose, opname, tekst, kleur, loopt, doos):
         e = np.degrees(np.arctan2(z, np.hypot(x, y)))
         a, l = np.arctan2(y, x), straal * (90 - e) / 80
         cv2.circle(im, (int(m[0] + l * np.cos(a)), int(m[1] - l * np.sin(a))), 5, WIT, -1)
+    if not balk:                                              # de app toont de tekst zelf
+        return im
     cv2.rectangle(im, (0, 0), (640, 30), (0, 0, 0), -1)
     cv2.putText(im, tekst, (8, 21), cv2.FONT_HERSHEY_SIMPLEX, 0.6, kleur, 2)
     status = f"{'OPNAME' if loopt else 'PAUZE (spatie = start)'}  {len(opname.poses)} beelden"
@@ -109,16 +133,25 @@ def main():
     ap.add_argument("naam", nargs="?", default=time.strftime("scan_%Y%m%d_%H%M%S"))
     ap.add_argument("--kolommen", type=int, default=2)
     ap.add_argument("--rijen", type=int, default=3)
-    ap.add_argument("--doos", type=float, default=300, help="maat van het scanvolume in mm")
+    ap.add_argument("--doos", type=float, help="maat van het scanvolume in mm (standaard 300, plateau 200)")
+    ap.add_argument("--plato", action="store_true", help="object staat op het draaiplateau, de camera staat stil")
     ap.add_argument("--dichtbij", action="store_true", help="voor kleine objecten, vanaf 30 cm")
     ap.add_argument("--belichting", type=float, default=6, help="maximale belichting in ms")
+    ap.add_argument("--zonder-kalibratie", action="store_true",
+                    help="gebruik de opgeslagen kalibratie van de mat niet, bijvoorbeeld bij een andere mat")
     a = ap.parse_args()
     if Path(a.naam).exists():
         ap.error(f"map {a.naam} bestaat al, kies een andere naam")
 
-    mat, det = Mat(a.kolommen, a.rijen), maak_detector()
+    soort = "plato" if a.plato else "mat"
+    doos = a.doos or (200 if a.plato else 300)
+    schaal = None if a.zonder_kalibratie else laad_schaal(soort)
+    print(f"Mat gekalibreerd: {100 * schaal[0]:.1f} % breed, {100 * schaal[1]:.1f} % hoog" if schaal
+          else "Mat niet gekalibreerd (zie matkalibratie.py)")
+    mat = Plato(schaal=schaal) if a.plato else Mat(a.kolommen, a.rijen, schaal=schaal)
+    det = maak_detector(mat)
     opname, loopt, vorige = Opname(a.naam, mat), False, {}
-    with Camera(dichtbij=a.dichtbij, max_belichting_ms=a.belichting) as cam:
+    with Camera(dichtbij=a.dichtbij or a.plato, max_belichting_ms=a.belichting) as cam:
         while True:
             grijs, diepte, K = cam.lees()
             ids, hoeken = detecteer(det, grijs, mat)
@@ -127,10 +160,11 @@ def main():
             samen = [np.linalg.norm(nu[i] - vorige[i]) for i in nu if i in vorige]
             snelheid = float(np.median(samen)) if samen else 99.0      # px per beeld
             vorige = nu
-            tekst, kleur = advies(pose, snelheid, a.dichtbij)
+            tekst, kleur = advies_plato(pose, snelheid, opname, loopt) if a.plato \
+                else advies(pose, snelheid, a.dichtbij)
             if loopt and kleur == GROEN:
                 opname.voeg_toe(grijs, diepte, K, pose)
-            cv2.imshow("Handscanner", teken(grijs, diepte, K, pose, opname, tekst, kleur, loopt, a.doos))
+            cv2.imshow("Handscanner", teken(grijs, diepte, K, pose, opname, tekst, kleur, loopt, doos))
             toets = cv2.waitKey(1) & 0xFF
             if toets == ord(" "):
                 loopt = not loopt

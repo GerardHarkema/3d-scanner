@@ -7,7 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from mat import Pose
+from mat import Pose, herstel_midden
 from reconstrueer import maak_stl
 from tafel import assen, kijkpunt, punten, verplaats, vind_object, vind_tafel
 from volgen import (BASIS, Imu, Kenmerken, grootste_groep, maak_sporen, optimaliseer,
@@ -55,9 +55,11 @@ def bepaal_standpunten(grijs, dieptes, tijden, poses, K, imu):
 def reconstrueer_vrij(map_, uit, voxel=2.0, doos=300.0, onderkant=4.0, met_imu=True):
     map_ = Path(map_)
     info = json.loads((map_ / "scan.json").read_text())
+    if info.get("modus") == "ruimte":
+        raise SystemExit(f"Dit is een kamerscan. Gebruik: python ruimte_model.py {map_}")
     if info.get("modus") != "vrij":
         raise SystemExit(f"Dit is een scan met markermat. Gebruik: python reconstrueer.py {map_}")
-    K = np.array(info["K"])
+    K = herstel_midden(info["K"])
     beelden = info["beelden"]
     print(f"{len(beelden)} beelden lezen")
     grijs = [cv2.imread(str(map_ / f"{i:04d}_grijs.png"), cv2.IMREAD_GRAYSCALE) for i in range(len(beelden))]

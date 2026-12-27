@@ -2,9 +2,19 @@
 simulatie/
 __pycache__/
 
+# nagemeten maten van de eigen mat
+mat_kalibratie.json
+plato_kalibratie.json
+
 # opnamen van scannen.py
 scan_*/
 # opnamen met een eigen naam
 *_grijs.png
 *_diepte.png
 scan.json
+
+# verwijderde scans uit de app
+.prullenbak/
+# uitvoer van test_simulatie_ruimte.py
+simulatie_ruimte*
+simulatie_plato*

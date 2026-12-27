@@ -1,4 +1,58 @@
-# Handscanner met OAK-D Lite
+# 3D-scanner met OAK-D (Lite)
+
+Scant objecten tot 30 × 30 × 30 cm en hele kamers.
+
+## De app
+
+```bash
+source .venv/bin/activate
+pip install -r requirements.txt      # alleen de eerste keer en na een update
+python app.py
+```
+
+De app opent in een eigen venster. Kies **Object scannen** of **Ruimte scannen** en volg de stappen
+op het scherm. Na **Klaar, maak het model** rekent de app het model uit en laat het zien.
+
+- Links staan al je scans. Bij elke scan zie je het 3D-model, de opgenomen beelden en bij een
+  kamer ook de plattegrond.
+- In de 3D-viewer kun je draaien (slepen), zoomen (scrollen), schuiven (rechts slepen), een afstand
+  meten en het model op een hoogte afsnijden.
+- Andere STL- en PLY-bestanden open je met de knop linksonder of door ze in het venster te slepen.
+- Met de **spatiebalk** start en pauzeer je de opname.
+- Verwijderde scans staan nog in de map `.prullenbak`.
+- `python app.py --snelkoppeling` zet de app in het programmamenu van Linux.
+
+De app draait alleen op je eigen computer en is niet bereikbaar vanaf het netwerk.
+
+Werkt de camera nog niet, doe dan eerst [Installeren](#1-installeren-linux). Alles hieronder kan ook
+zonder de app, met losse opdrachten.
+
+## Een ruimte scannen
+
+```bash
+python ruimte_scannen.py woonkamer
+python ruimte_model.py woonkamer
+```
+
+Je krijgt `woonkamer.ply` (met camerabeeld), `woonkamer.stl` en `woonkamer_plattegrond.pdf` met maten,
+op schaal te printen. In de app staan ze in de map van de scan.
+
+1. Doe het licht aan. Kale wanden geven geen diepte, want de camera heeft geen infraroodprojector.
+   Plak er dus wat kranten of vellen met tekst op.
+2. Ga in het midden staan, op 1 tot 3 m van de wanden. Dichterbij dan 65 cm meet de camera niet.
+3. Loop en draai rustig drie keer rond: recht vooruit, schuin omhoog (plafond in beeld) en schuin
+   omlaag (vloer in beeld). Eindig waar je begon.
+4. Zie je "Spoor kwijt", richt dan weer op iets dat al gescand is.
+
+**Plattegrond.** Een zwarte lijn is een gemeten wand, blauw is een opening zoals een open deur, en
+gestippeld is niet als wand gemeten. Een hoge kast tegen de wand telt als wand.
+
+**Schaal.** Meet één wand na. Wijkt die af, vul dan bij *Opnieuw berekenen* de schaalcorrectie in:
+nagemeten maat gedeeld door de maat op de plattegrond (los: `--schaal 1.012`).
+
+`python test_simulatie_ruimte.py` test dit zonder camera, met een nagebootste kamer.
+
+# Objecten scannen met losse opdrachten
 
 Scant objecten tot 30 × 30 × 30 cm en maakt er een gesloten STL van, met maten in mm.
 Het object staat op een geprinte markermat en jij loopt er met de camera omheen. De markers
@@ -31,6 +85,7 @@ Sluit de camera daarna opnieuw aan, het liefst op een USB 3-poort met een USB 3-
 
 1. Print `markermat.pdf`: 6 vellen A4, liggend, op **100 %** (dus niet "passend maken").
 2. Meet de liniaal op een vel. Die moet precies 100 mm zijn, want de mat bepaalt de schaal.
+   Wijkt hij af, dan kun je de mat ook gewoon [kalibreren](#mat-kalibreren).
 3. Plak de vellen met de papierranden tegen elkaar op een vlakke plaat: 2 naast elkaar en
    3 boven elkaar (59 × 63 cm). Op elk vel staat waar het hoort. Een kier of scheefstand van
    een paar millimeter meet de software zelf op, maar de mat moet wel echt vlak zijn.
@@ -38,6 +93,28 @@ Sluit de camera daarna opnieuw aan, het liefst op een USB 3-poort met een USB 3-
 Voor kleine objecten is een kleinere mat genoeg. Maak die met
 `python markermat.py --kolommen 1 --rijen 2 -o klein.pdf` en geef `--kolommen 1 --rijen 2`
 ook mee bij `cameratest.py` en `scannen.py`.
+
+### Mat kalibreren
+
+Een printer maakt de mat vaak net iets te klein of te groot. Meet daarom één keer een vel na, van
+zwarte rand tot zwarte rand:
+
+- **A, breedte:** van de linkerrand van de eerste marker tot de rechterrand van de vijfde (hoort 258 mm te zijn).
+- **B, hoogte:** van de bovenrand van de bovenste marker tot de onderrand van de onderste (hoort 150 mm te zijn).
+
+Vul de maten in de app in bij **Mat kalibreren**, of geef ze zo op:
+
+```bash
+python matkalibratie.py 256.5 149     # breedte en hoogte in mm
+python matkalibratie.py               # laat de opgeslagen kalibratie zien
+python matkalibratie.py --wis
+```
+
+De maten staan in `mat_kalibratie.json` en gelden voor alle nieuwe scans. Elke scan onthoudt de
+kalibratie van dat moment, dus een nieuwe mat verandert je oude scans niet. Is een scan gemaakt
+vóór het kalibreren, op dezelfde mat, reken hem dan opnieuw uit met *Huidige kalibratie van de mat
+gebruiken* (los: `--kalibratie 1`). Scan je met een andere mat, gebruik dan
+`scannen.py --zonder-kalibratie` of kalibreer opnieuw.
 
 ## 3. Camera testen
 
@@ -68,11 +145,48 @@ Blauw in beeld betekent dat daar geen diepte gemeten wordt. Zorg voor veel licht
 python reconstrueer.py mijn_object
 ```
 
-Dit geeft `mijn_object.stl`. Handige opties:
+Dit geeft `mijn_object.stl`. De vorm wordt berekend door beelden uit verschillende richtingen met
+elkaar te vergelijken. Beweeg daarom echt om het object heen, op verschillende hoogtes, en houd
+het hele object in beeld. Egale vlakken zonder tekening en diepe schaduw blijven lastig.
+Handige opties:
 
-- `--voxel 1.5`: fijner, maar langzamer. Kleiner dan 1,5 heeft met deze camera weinig zin.
+- `--marker 38.5`: nagemeten breedte van een zwarte marker, als de mat niet gekalibreerd is.
+- `--kalibratie 1`: de nu opgeslagen kalibratie van de mat, in plaats van die van tijdens de opname.
+- `--voxel 1.5`: detail in mm. Standaard 1 voor kleine tot 2 voor grote objecten.
+- `--methode camera`: alleen de diepte van de camera zelf. Sneller, maar veel grover.
 - `--doos 150`: kleiner scanvolume voor een klein object.
 - `--onderkant 6`: snijdt meer weg boven de tafel, als er stukjes mat aan het object zitten.
+
+## Klein object op een draaiplateau
+
+Voor objecten tot ongeveer 17 cm, op een plateau van 260 mm dat je met de hand draait. De camera
+staat stil. Kies in de app **Object scannen** en dan **Op een draaiplateau**.
+
+**Mat maken (eenmalig)**
+
+1. Print `draaiplateau.pdf`: 2 vellen A4, liggend, op **100 %**.
+2. Meet één helft na en vul de maten in bij **Mat kalibreren**, tabblad **Draaiplateau**. A is de afstand
+   tussen de twee streepjes A (hoort 250 mm te zijn), B loopt van de rechte kant tot streepje B
+   (hoort 122 mm te zijn). Los: `python matkalibratie.py --plato 249.5 121.5`.
+   Sla dit niet over: bij deze mat kan de software een verkleinde print niet zelf herkennen.
+3. Knip beide helften uit en plak ze vlak op het plateau, met de rechte kanten tegen elkaar en het
+   midden op de draaias. Een paar millimeter ernaast is niet erg.
+
+**Scannen**
+
+1. Zet het object in het midden en zet het vast, bijvoorbeeld met kneedgum. Het mag niet schuiven.
+2. Zet de camera op een statief of een stapel boeken, op ongeveer 40 cm, schuin omlaag gericht.
+   Zorg voor veel, gelijkmatig licht en een rustige achtergrond.
+3. Start de opname en draai het plateau langzaam een hele slag rond. Houd je hand uit beeld.
+4. Zet de camera hoger en draai weer een slag. Doe er drie: laag, schuin en hoog. De app zegt
+   wanneer een ronde compleet is.
+
+Los gaat het met `python scannen.py --plato mijn_object` en daarna `python reconstrueer.py mijn_object`.
+`python cameratest.py --plato` controleert de camera boven het plateau. Voor meer detail neem je
+`--voxel 0.8`.
+
+De stilstaande achtergrond wordt weggefilterd. Dat werkt het best als de camera per ronde echt
+stilstaat.
 
 ## Scannen zonder markermat
 
@@ -119,4 +233,4 @@ werken hetzelfde. Met `--zonder-imu` kun je de IMU uitzetten om te vergelijken.
 
 `pip install open3d` en dan `python test_simulatie.py`. Dit simuleert een complete scan en
 vergelijkt de STL met de echte vorm. Het duurt een paar minuten. `python test_simulatie_vrij.py`
-doet hetzelfde voor de variant zonder mat.
+doet hetzelfde voor de variant zonder mat, en `python test_simulatie_plato.py` voor het draaiplateau.

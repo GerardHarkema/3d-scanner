@@ -9,6 +9,8 @@ from datetime import timedelta
 import depthai as dai
 import numpy as np
 
+from mat import herstel_midden
+
 BREED, HOOG = 640, 480
 LINKS, RECHTS = dai.CameraBoardSocket.CAM_B, dai.CameraBoardSocket.CAM_C
 
@@ -110,4 +112,4 @@ class Camera:
         d = diepte.getFrame()
         if grijs.shape != d.shape:
             raise RuntimeError(f"Beeld {grijs.shape} en diepte {d.shape} verschillen in maat")
-        return np.ascontiguousarray(grijs), np.array(d, np.uint16), K
+        return np.ascontiguousarray(grijs), np.array(d, np.uint16), herstel_midden(K, d.shape[1])

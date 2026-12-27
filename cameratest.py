@@ -5,7 +5,7 @@ import argparse
 import cv2
 import numpy as np
 
-from mat import Mat, bepaal_pose, detecteer, maak_detector, marker_dieptes
+from mat import Mat, Plato, bepaal_pose, detecteer, laad_schaal, maak_detector, marker_dieptes
 from oakd import LINKS, Camera
 
 
@@ -14,10 +14,12 @@ def main():
     ap.add_argument("--kolommen", type=int, default=2)
     ap.add_argument("--rijen", type=int, default=3)
     ap.add_argument("--dichtbij", action="store_true")
+    ap.add_argument("--plato", action="store_true", help="test met de ronde mat van het draaiplateau")
     a = ap.parse_args()
-    mat, det = Mat(a.kolommen, a.rijen), maak_detector()
+    mat = Plato(schaal=laad_schaal("plato")) if a.plato else Mat(a.kolommen, a.rijen, schaal=laad_schaal())
+    det = maak_detector(mat)
 
-    with Camera(dichtbij=a.dichtbij) as cam:
+    with Camera(dichtbij=a.dichtbij or a.plato) as cam:
         dev = cam.device
         print("Camera:   ", dev.getDeviceName(), "/", dev.getProductName())
         print("USB:      ", dev.getUsbSpeed().name)
@@ -51,7 +53,7 @@ def main():
     print(f"Dieptefout: gemiddeld {np.median(fout):+.1f} mm, spreiding {np.std(fout):.1f} mm")
     rel = abs(np.median(fout)) / np.median(paren[:, 0])
     if rel > 0.04:
-        print("LET OP: afwijking boven 4 %. Controleer of de liniaal op de mat precies 100 mm is.")
+        print("LET OP: afwijking boven 4 %. Meet de mat na met: python matkalibratie.py")
     else:
         print("OK: een kleine vaste afwijking wordt bij het reconstrueren automatisch gecorrigeerd.")
 
