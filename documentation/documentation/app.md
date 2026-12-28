@@ -32,6 +32,10 @@ Leave the black window open while you use the app. You can also make a
 The app opens in its own window or in your browser. It only runs on your own computer and cannot be reached from
 the network. The app starts in Dutch the first time: choose **English** at the bottom left.
 
+If a tab or window of the app is still open from last time, the app uses that one instead of opening a new one. The
+page reconnects by itself. A web page cannot bring itself to the front, so look for the tab with a dot (●) before
+its name.
+
 ## Making a scan
 
 1. Choose **Scan an object** or **Scan a room**, and then how you want to scan.

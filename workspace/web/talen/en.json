@@ -18,7 +18,7 @@
     "Object zonder mat": "Object without mat",
     "Ruimte": "Room",
     "Laden is mislukt.": "Loading failed.",
-    "De app reageert niet. Start hem opnieuw met python app.py.": "The app is not responding. Restart it with python app.py.",
+    "De app reageert niet. Start hem opnieuw, dan maakt dit tabblad vanzelf weer verbinding.": "The app is not responding. Restart it and this tab will reconnect by itself.",
     "De app draait weer.": "The app is running again.",
     "Nog geen scans.": "No scans yet.",
     "Model maken…": "Building model…",

@@ -20,7 +20,7 @@ PYTHON = {"app.py": None, "mat.py": None, "reconstrueer.py": None, "reconstrueer
           "ruimte_scannen.py": ("advies",), "hoog.py": None, "oakd.py": None}
 MELDERS = {"print", "SystemExit", "Weiger", "ValueError", "t", "dieptekaarten", "voeg_samen", "lees", "RuntimeError", "OSError"}
 # app.py: alleen voor wie de app vanuit een terminal start
-TERMINAL = {"open_venster", "maak_snelkoppeling", "main"}
+TERMINAL = {"open_venster", "meld_tabblad", "maak_snelkoppeling", "main"}
 WAARDE = "\x01"
 # geen tekst voor in de app, of (de laatste) in twee vormen vertaald
 NIET = ("attachment;", "Te veel vellen", WAARDE + "_plattegrond.pdf en .png")

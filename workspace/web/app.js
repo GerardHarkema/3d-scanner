@@ -31,7 +31,7 @@ async function haal(pad) {
 }
 async function doe(pad, inhoud = {}) {
   const r = await fetch(pad, {method: 'POST', headers: {'X-Scanner': '1', 'X-Taal': taal(), 'Content-Type': 'application/json'}, body: JSON.stringify(inhoud)})
-    .catch(() => { throw new Error(t('De app reageert niet. Start hem opnieuw met python app.py.')); });
+    .catch(() => { throw new Error(t('De app reageert niet. Start hem opnieuw, dan maakt dit tabblad vanzelf weer verbinding.')); });
   const d = await r.json();
   if (!r.ok) throw new Error(d.fout);
   return d;
@@ -402,13 +402,26 @@ addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classLi
 addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('sleep'); openLos(e.dataTransfer.files[0]); });
 
 // ---------------------------------------------------------------- bijhouden
-async function ververs() { toestand = await (await haal('/api/status')).json(); }
-let weg = false;
+async function ververs() { toestand = await (await haal('/api/status?tab')).json(); }
+/** Meldt dat de app (opnieuw) gestart is, met een stip in de titel zolang dit tabblad niet in beeld is. */
+function roep() {
+  meld(t('De app draait weer.'));
+  if (document.hidden) document.title = '● ' + t('3D-scanner');
+}
+addEventListener('visibilitychange', () => { if (!document.hidden) document.title = t('3D-scanner'); });
+const klok = new Worker('/web/klok.js');
+klok.onmessage = () => lus();
+let weg = false, start_id, geroepen;
 async function lus() {
   try {
     const vorig = toestand.taak?.staat, vorigeScan = toestand.taak?.scan;
     await ververs();
-    if (weg) { weg = false; meld(t('De app draait weer.')); }
+    start_id ??= toestand.start; geroepen ??= toestand.geroepen;
+    if (toestand.start !== start_id) {                         // de app is opnieuw gestart: laad de actuele versie
+      sessionStorage.setItem('herstart', scherm.soort === 'scan' ? scherm.naam : '');
+      return location.reload();
+    }
+    if (weg || toestand.geroepen !== geroepen) { weg = false; geroepen = toestand.geroepen; roep(); }
     if (scherm.soort === 'live') werkLiveBij();
     const taak = toestand.taak;
     if (taak && vorig === 'bezig' && taak.staat !== 'bezig' && vorigeScan === taak.scan) {
@@ -419,8 +432,8 @@ async function lus() {
         if (taak.staat === 'klaar' && let_op) meld(vertaal(let_op));
       } else if (taak.staat !== 'gestopt') meld(taak.staat === 'klaar' ? t('{scan}: het model is klaar.', {scan: kort(taak.scan)}) : t('{scan}: het model maken is mislukt.', {scan: kort(taak.scan)}));
     } else if (scherm.tab === 'bezig') werkTaakBij();
-  } catch { if (!weg) { weg = true; meld(t('De app reageert niet. Start hem opnieuw met python app.py.')); } }
-  setTimeout(lus, scherm.soort === 'live' ? 250 : 1000);
+  } catch { if (!weg) { weg = true; meld(t('De app reageert niet. Start hem opnieuw, dan maakt dit tabblad vanzelf weer verbinding.')); clearTimeout(meldtijd); } }
+  klok.postMessage(weg ? 500 : scherm.soort === 'live' ? 250 : 1000);
 }
 $('#naar-start').onclick = () => opnameBezig() ? live() : start();
 document.querySelectorAll('[data-nieuw]').forEach(b => b.onclick = () => bereidVoor(b.dataset.nieuw));
@@ -436,5 +449,11 @@ start();
 await ververs().catch(() => {});
 await laadScans().catch(() => {});
 if (opnameBezig()) live();
+const herstart = sessionStorage.getItem('herstart');           // de scan die open stond, of leeg
+if (herstart !== null) {
+  sessionStorage.removeItem('herstart');
+  if (scans.some(s => s.naam === herstart)) openScan(herstart);
+  roep();
+}
 setInterval(() => laadScans().catch(() => {}), 5000);
 lus();

@@ -13,6 +13,10 @@ zie [Installeren](#1-installeren).
 De app opent in een eigen venster. Kies **Object scannen** of **Ruimte scannen** en volg de stappen
 op het scherm. Na **Klaar, maak het model** rekent de app het model uit en laat het zien.
 
+Staat er nog een tabblad of venster van de app open van de vorige keer, dan gebruikt de app dat en opent hij geen nieuw.
+De pagina maakt vanzelf weer verbinding. Een webpagina kan zichzelf niet naar voren halen: zoek het tabblad met een
+stip (●) voor de naam.
+
 - Links staan al je scans. Bij elke scan zie je het 3D-model, de opgenomen beelden en bij een
   kamer ook de plattegrond.
 - In de 3D-viewer kun je draaien (slepen), zoomen (scrollen), schuiven (rechts slepen), een afstand

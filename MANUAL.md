@@ -17,6 +17,10 @@ The app opens in its own window. Choose **English** in the language list at the 
 remembers your choice. Then choose **Scan an object** or **Scan a room** and follow the steps on the
 screen. After **Done, build the model** the app calculates the model and shows it.
 
+If a tab or window of the app is still open from last time, the app uses that one instead of opening a new one. The
+page reconnects by itself. A web page cannot bring itself to the front, so look for the tab with a dot (●) before
+its name.
+
 - All your scans are listed on the left. For each scan you can see the 3D model, the recorded images
   and, for a room, the floor plan.
 - In the 3D viewer you can rotate (drag), zoom (scroll), pan (right-drag), measure a distance and cut

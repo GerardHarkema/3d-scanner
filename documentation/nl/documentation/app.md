@@ -32,6 +32,10 @@ Laat het zwarte venster open staan zolang je de app gebruikt. Zo maak je een
 De app opent in een eigen venster of in je browser. Hij draait alleen op je eigen computer en is niet
 bereikbaar vanaf het netwerk.
 
+Staat er nog een tabblad of venster van de app open van de vorige keer, dan gebruikt de app dat en opent hij geen nieuw.
+De pagina maakt vanzelf weer verbinding. Een webpagina kan zichzelf niet naar voren halen: zoek het tabblad met een
+stip (●) voor de naam.
+
 ## Een scan maken
 
 1. Kies **Object scannen** of **Ruimte scannen** en daarna de manier van scannen.

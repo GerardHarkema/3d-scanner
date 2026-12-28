@@ -359,6 +359,13 @@ class App:
         self.scanner, self.taak = None, None
         self.slot = threading.RLock()
         self.gezien = time.monotonic()
+        self.start, self.geroepen = str(time.time_ns()), 0     # hieraan ziet een tabblad dat de app opnieuw gestart is
+        self.tab = threading.Event()                           # een open tabblad vraagt steeds de stand op
+
+    def tab_open(self):
+        """Staat er een tabblad of venster van de app open? Dat meldt zich ongeveer elke seconde."""
+        self.tab.clear()
+        return self.tab.wait(2)
 
     # ---- scans op schijf
 
@@ -521,7 +528,7 @@ class App:
         return {"opname": s and {"soort": s.soort, "naam": s.map.name, "staat": s.staat, "fout": s.fout,
                                  "info": s.info, "tekst": s.tekst, "kleur": s.kleur, "aantal": s.aantal,
                                  "loopt": s.loopt, "rondes": s.rondes, "klaar_met": s.klaar_met},
-                "taak": self.taak and self.taak.json()}
+                "taak": self.taak and self.taak.json(), "start": self.start, "geroepen": self.geroepen}
 
 
 class Weiger(Exception):
@@ -585,6 +592,8 @@ def maak_handler(app, poort):
                     raise Weiger(404, "Niet gevonden.")
                 self._bestand(p)
             elif d == ["api", "status"]:
+                if urlparse(self.path).query == "tab":
+                    app.tab.set()
                 self._stuur(200, app.status())
             elif d == ["api", "talen"]:
                 self._stuur(200, taal.talen())
@@ -648,6 +657,9 @@ def maak_handler(app, poort):
             uit = None
             if d == ["api", "opname"]:
                 app.begin_opname(v.get("soort"), str(v.get("naam") or ""))
+            elif d == ["api", "roep"]:
+                uit = {"tab": app.tab_open()}
+                app.geroepen += uit["tab"]
             elif d == ["api", "knop"]:
                 app.knop(v.get("knop"))
             elif len(d) == 3 and d[:2] == ["api", "mat"]:
@@ -701,6 +713,24 @@ def maak_snelkoppeling():
     print(f"3D-scanner staat nu in het programmamenu ({doel})")
 
 
+def meld_tabblad():
+    """Een webpagina kan zichzelf niet naar voren halen, dus zeg waar de app te vinden is."""
+    tekst = "De app staat nog open in je browser. Ga naar het tabblad of venster met een stip voor de naam."
+    print(tekst)
+    # gestart uit het programmamenu: dan is er geen terminal om het in te lezen
+    if not (sys.stdout and sys.stdout.isatty()) and shutil.which("notify-send"):
+        subprocess.run(["notify-send", "3D-scanner", tekst], check=False)
+
+
+def roep_tabblad(url):
+    """Vraagt een app die al draait of er een tabblad open staat, en laat dat zich melden."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url + "api/roep", b"{}", {"X-Scanner": "1"}), timeout=5) as r:
+            return json.load(r)["tab"]
+    except (OSError, ValueError):
+        return False
+
+
 def draait_al(url):
     try:
         with urllib.request.urlopen(url + "api/status", timeout=1) as r:
@@ -726,7 +756,9 @@ def main():
     url = f"http://127.0.0.1:{a.poort}/"
     if draait_al(url):
         print("De app draait al.")
-        return None if a.geen_venster else open_venster(url)
+        if not a.geen_venster:
+            meld_tabblad() if roep_tabblad(url) else open_venster(url)
+        return
     app = App(a.map)
     try:
         server = ThreadingHTTPServer(("127.0.0.1", a.poort), maak_handler(app, a.poort))
@@ -736,7 +768,7 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     print(f"3D-scanner draait op {url}\nSluit het venster of druk op Ctrl+C om te stoppen.")
     if not a.geen_venster:
-        open_venster(url)
+        meld_tabblad() if app.tab_open() else open_venster(url)
     try:
         while True:                                            # stopt vanzelf als het venster dicht is
             time.sleep(2)
