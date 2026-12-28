@@ -34,8 +34,7 @@ Dat klopt. De camera ziet de onderkant niet, dus die wordt vlak dichtgemaakt.
 ## Windows
 
 **Werkt de scanner op Windows?**
-De software en alle pakketten zijn er geschikt voor, maar hij is alleen op Linux getest. Begin na
-[het installeren](installatie.md) daarom met de cameratest.
+Ja, op 64-bit Windows. Zie [Installatie](installatie.md).
 
 **De scan mislukt of er worden geen beelden bewaard.**
 Gebruik geen accenten of andere bijzondere tekens in de map van de scanner en in de naam van een scan.

@@ -22,22 +22,16 @@ Je hebt Python 3.10 tot en met 3.14 nodig. Kies je systeem:
    sudo udevadm control --reload-rules && sudo udevadm trigger
    ```
 
-3. Maak een Python-omgeving en installeer de pakketten:
+3. Sluit de camera opnieuw aan, op een USB 3-poort.
+4. Start de app:
 
    ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install -r workspace/requirements.txt
+   ./start.sh
    ```
-
-4. Sluit de camera opnieuw aan, op een USB 3-poort.
 :::
 
 :::{tab-item} Windows
 :sync: windows
-
-**Nog niet op een echte Windows-computer getest.** Alle pakketten zijn er voor 64-bit Windows, maar de
-scanner zelf is alleen op Linux gebruikt.
 
 1. Installeer de [Python install manager](https://www.python.org/downloads/windows/). Open daarna de
    **Opdrachtprompt** (zoek in het startmenu op `cmd`) en installeer Python 3.13:
@@ -47,25 +41,55 @@ scanner zelf is alleen op Linux gebruikt.
    ```
 
 2. Open [de code op GitHub](https://github.com/Mechatorium/OAK-D-3D-scanner), kies **Code** en **Download ZIP**, en
-   pak het bestand uit. Kies een korte map zonder accenten of andere bijzondere tekens, zoals `C:\3d-scanner`.
-   In die map moet de map `workspace` direct te zien zijn.
+   pak het bestand uit. Hernoem de uitgepakte map `OAK-D-3D-scanner-main` naar `OAK-D-3D-scanner` en zet hem op een
+   korte plek zonder accenten of andere bijzondere tekens, zoals `C:\OAK-D-3D-scanner`. In die map moeten
+   `start.bat` en de map `workspace` direct te zien zijn.
+3. Sluit de camera aan op een USB 3-poort. De udev-regel van Linux is op Windows niet nodig.
+4. Dubbelklik op `start.bat`. Waarschuwt Windows voor een onbekende uitgever, kies dan **Meer informatie** en
+   **Toch uitvoeren**.
+:::
+::::
 
-3. Maak een Python-omgeving en installeer de pakketten:
+Het startscript maakt zo nodig een Python-omgeving in de map `.venv`, installeert de pakketten en opent de app.
+De eerste keer duurt dat een paar minuten en is internet nodig. Daarna start de app meteen. Na een update installeert
+het script de pakketten alleen opnieuw als de lijst is veranderd.
 
-   ```bat
-   cd /d C:\3d-scanner
-   py -V:3.13 -m venv .venv
-   .venv\Scripts\activate
-   pip install -r workspace\requirements.txt
-   ```
+(handmatig-installeren)=
+## Handmatig installeren
 
-4. Sluit de camera aan op een USB 3-poort. De udev-regel van Linux is op Windows niet nodig.
+Deze stappen heb je nodig voor de cameratest en de andere losse opdrachten. Heb je het startscript al gebruikt,
+dan bestaat `.venv` al en kun je de regels met `venv .venv` en `pip install` overslaan. Open een terminal in de map
+`OAK-D-3D-scanner`:
+
+::::{tab-set}
+:sync-group: systeem
+
+:::{tab-item} Linux
+:sync: linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r workspace/requirements.txt
+cd workspace
+```
+:::
+
+:::{tab-item} Windows
+:sync: windows
+
+```bat
+py -V:3.13 -m venv .venv
+.venv\Scripts\activate
+pip install -r workspace\requirements.txt
+cd workspace
+```
 :::
 ::::
 
 ## Camerasoftware van Luxonis
 
-De stap met `pip install` hierboven installeert ook de camerasoftware, DepthAI v3. Voor de scanner hoef je
+Het startscript en de stap met `pip install` hierboven installeren ook de camerasoftware, DepthAI v3. Voor de scanner hoef je
 verder niets te installeren. Luxonis, de maker van de camera, heeft zelf ook uitleg (in het Engels):
 
 - [DepthAI v3 installeren](https://docs.luxonis.com/software-v3/depthai/) op Linux en Windows.
@@ -78,10 +102,10 @@ Gebruik de pagina's over DepthAI **v3**. Oudere pagina's van Luxonis gaan over v
 
 ## Camera testen
 
-Zet eerst de Python-omgeving aan, zoals bij het installeren, en ga naar de map met de software.
+Zet eerst de Python-omgeving aan en ga naar de map `workspace`, zoals bij
+[Handmatig installeren](#handmatig-installeren).
 
 ```bash
-cd workspace
 python cameratest.py            # met de markermat in beeld, van ongeveer 50 cm
 python cameratest.py --hoog     # kleurencamera boven het draaiplateau, van ongeveer 30 cm
 ```
@@ -107,7 +131,7 @@ python test_simulatie_ruimte.py          # kamer
 ## Snelkoppeling op Windows
 
 1. Klik met rechts op het bureaublad en kies **Nieuw** en **Snelkoppeling**.
-2. Vul als locatie in: `C:\3d-scanner\.venv\Scripts\python.exe C:\3d-scanner\workspace\app.py`
+2. Vul als locatie in: `C:\OAK-D-3D-scanner\start.bat`
 3. Geef hem de naam *3D-scanner*.
 
-De optie `--snelkoppeling` van `app.py` werkt alleen op Linux.
+De optie `--snelkoppeling` van `start.sh` werkt alleen op Linux.

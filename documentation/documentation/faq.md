@@ -33,8 +33,7 @@ That is correct. The camera cannot see the bottom, so it is closed with a flat s
 ## Windows
 
 **Does the scanner work on Windows?**
-The software and all packages are suitable for it, but it has only been tested on Linux. So after
-[installing](installatie.md), start with the camera test.
+Yes, on 64-bit Windows. See [Installation](installatie.md).
 
 **The scan fails or no images are saved.**
 Do not use accents or other special characters in the scanner's folder or in the name of a scan.

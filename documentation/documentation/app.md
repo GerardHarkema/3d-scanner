@@ -1,6 +1,6 @@
 # The app
 
-Open a terminal in the scanner's folder and start the app:
+Open a terminal in the `OAK-D-3D-scanner` folder and start the app:
 
 ::::{tab-set}
 :sync-group: systeem
@@ -9,21 +9,19 @@ Open a terminal in the scanner's folder and start the app:
 :sync: linux
 
 ```bash
-source .venv/bin/activate
-cd workspace
-python app.py
+./start.sh
 ```
 
-`python app.py --snelkoppeling` adds the app to the application menu.
+`./start.sh --snelkoppeling` adds the app to the application menu.
 :::
 
 :::{tab-item} Windows
 :sync: windows
 
+Double-click `start.bat`, or type this in the Command Prompt:
+
 ```bat
-.venv\Scripts\activate
-cd workspace
-python app.py
+start.bat
 ```
 
 Leave the black window open while you use the app. You can also make a

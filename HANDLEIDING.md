@@ -6,12 +6,9 @@ Scant objecten tot 30 × 30 × 30 cm en hele kamers.
 
 ## De app
 
-```bash
-source .venv/bin/activate
-pip install -r workspace/requirements.txt   # alleen de eerste keer en na een update
-cd workspace
-python app.py
-```
+Voer in de map `OAK-D-3D-scanner` op Linux `./start.sh` uit, of dubbelklik op Windows op `start.bat`. De eerste keer maakt
+het script een Python-omgeving en installeert het de pakketten. Geef op Linux eerst je gebruiker toegang tot de camera,
+zie [Installeren](#1-installeren).
 
 De app opent in een eigen venster. Kies **Object scannen** of **Ruimte scannen** en volg de stappen
 op het scherm. Na **Klaar, maak het model** rekent de app het model uit en laat het zien.
@@ -23,10 +20,10 @@ op het scherm. Na **Klaar, maak het model** rekent de app het model uit en laat 
 - Andere STL- en PLY-bestanden open je met de knop linksonder of door ze in het venster te slepen.
 - Met de **spatiebalk** start en pauzeer je de opname.
 - Verwijderde scans staan nog in de map `.prullenbak`.
-- `python app.py --snelkoppeling` zet de app in het programmamenu van Linux.
+- `./start.sh --snelkoppeling` zet de app in het programmamenu van Linux.
 - Linksonder kies je de taal: Nederlands of Engels. De app onthoudt je keuze.
 
-**Een taal toevoegen.** Kopieer `web/talen/en.json` naar bijvoorbeeld `web/talen/de.json`. Zet bij `naam`
+**Een taal toevoegen.** Kopieer `workspace/web/talen/en.json` naar bijvoorbeeld `workspace/web/talen/de.json`. Zet bij `naam`
 de naam van de taal, bij `opmaak` de code voor datums en getallen (`de-DE`), en vertaal steeds de tekst
 rechts van de dubbele punt. Woorden tussen accolades, zoals `{n}`, laat je staan. De taal verschijnt
 vanzelf in de app. `python test_talen.py` meldt welke teksten nog ontbreken; die staan zolang in het
@@ -83,34 +80,47 @@ Gebruik de mat als de maten moeten kloppen.
 
 ## 1. Installeren
 
-**Linux**
+**Linux.** Haal de code op, geef je gebruiker toegang tot de camera en sluit de camera opnieuw aan, het liefst op een
+USB 3-poort met een USB 3-kabel:
+
+```bash
+git clone https://github.com/Mechatorium/OAK-D-3D-scanner.git
+cd OAK-D-3D-scanner
+```
 
 ```bash
 echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="03e7", MODE="0666"' | sudo tee /etc/udev/rules.d/80-movidius.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r workspace/requirements.txt
 ```
 
-Sluit de camera daarna opnieuw aan, het liefst op een USB 3-poort met een USB 3-kabel.
+**Windows.** Installeer Python 3.13. Download de code als ZIP-bestand en pak het uit. Hernoem de map naar
+`OAK-D-3D-scanner` en zet hem op een korte plek zonder accenten, zoals `C:\OAK-D-3D-scanner`. Een udev-regel is niet nodig.
 
-**Windows** (nog niet op een echte Windows-computer getest)
+Start de app daarna met `./start.sh` of `start.bat`. Alle stappen staan in de
+[documentatie](documentation/nl/documentation/installatie.md).
 
-Installeer eerst Python 3.13 en pak de code uit in een korte map zonder accenten, zoals `C:\3d-scanner`. Typ dan
-in de Opdrachtprompt:
+Voor de losse opdrachten hieronder zet je zelf de Python-omgeving aan, in de map `OAK-D-3D-scanner`. Heb je het
+startscript al gebruikt, dan kun je de regels met `venv .venv` en `pip install` overslaan. Op Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r workspace/requirements.txt
+cd workspace
+```
+
+Op Windows:
 
 ```bat
-cd /d C:\3d-scanner
 py -V:3.13 -m venv .venv
 .venv\Scripts\activate
 pip install -r workspace\requirements.txt
+cd workspace
 ```
-
-Een udev-regel is niet nodig. Alle stappen staan in de [documentatie](documentation/nl/documentation/installatie.md).
 
 ### Camerasoftware van Luxonis
 
-De stap met `pip install` hierboven installeert ook de camerasoftware, DepthAI v3. Voor de scanner hoef je
+Het startscript en de stap met `pip install` hierboven installeren ook de camerasoftware, DepthAI v3. Voor de scanner hoef je
 verder niets te installeren. Luxonis, de maker van de camera, heeft zelf ook uitleg (in het Engels):
 
 - [DepthAI v3 installeren](https://docs.luxonis.com/software-v3/depthai/) op Linux en Windows.

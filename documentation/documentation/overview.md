@@ -1,7 +1,7 @@
 # Introduction
 
 This scanner makes 3D models with a Luxonis OAK-D or OAK-D Lite camera. The software is written in Python and
-was built and tested on Linux. It can also be installed on [Windows](installatie.md). You do everything from a
+works on [Linux and Windows](installatie.md). You do everything from a
 single app, in Dutch or English.
 
 ## What can you scan?
@@ -26,4 +26,4 @@ single app, in Dutch or English.
 1. [Install the software](installatie.md).
 2. Print the mat for your way of scanning, stick it down flat and [measure it](#calibrate-mat).
 3. Build [the ideal setup](opstelling.md).
-4. Start the app with `python app.py` in the `workspace` folder and follow the steps on the screen.
+4. Start the app with `./start.sh` (Linux) or `start.bat` (Windows) and follow the steps on the screen.

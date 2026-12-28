@@ -22,24 +22,28 @@ The camera software is installed along with the scanner. Luxonis also has its ow
 [installing DepthAI v3](https://docs.luxonis.com/software-v3/depthai/) and
 [connecting the camera over USB](https://docs.luxonis.com/hardware/platform/deploy/usb-deployment-guide).
 
-Once everything is installed, start the app like this:
+On Linux, get the code and start the app like this:
 
 ```bash
-source .venv/bin/activate
-cd workspace
-python app.py
+git clone https://github.com/Mechatorium/OAK-D-3D-scanner.git
+cd OAK-D-3D-scanner
+./start.sh
 ```
+
+On Windows, double-click `start.bat`. The first time, the start script creates a Python environment and installs all
+packages. Linux also needs [access to the camera](https://mechatorium.github.io/OAK-D-3D-scanner/documentation/installatie.html) once.
 
 ## Status
 
 - **Objects:** tested with simulations and with real recordings, on the marker mat and on the turntable.
 - **Rooms:** tested with a simulated room, not yet with a real camera.
-- **Linux:** built and tested here. **Windows:** can be installed, but not yet tested.
+- **Systems:** works on Linux and Windows.
 
 ## Folders
 
-| Folder | Contents |
+| Folder or file | Contents |
 |---|---|
+| `start.sh`, `start.bat` | Start the app on Linux and Windows, and install it first if needed |
 | `workspace/` | All software, the printable mats and your own scans |
 | `documentation/` | The source of the documentation site, in English and Dutch |
 
@@ -99,18 +103,22 @@ De camerasoftware wordt samen met de scanner geïnstalleerd. Luxonis heeft zelf 
 [DepthAI v3 installeren](https://docs.luxonis.com/software-v3/depthai/) en
 [de camera aansluiten via USB](https://docs.luxonis.com/hardware/platform/deploy/usb-deployment-guide).
 
-Is alles geïnstalleerd, dan start je de app zo:
+Op Linux haal je de code op en start je de app zo:
 
 ```bash
-source .venv/bin/activate
-cd workspace
-python app.py
+git clone https://github.com/Mechatorium/OAK-D-3D-scanner.git
+cd OAK-D-3D-scanner
+./start.sh
 ```
+
+Op Windows dubbelklik je op `start.bat`. De eerste keer maakt het startscript een Python-omgeving en installeert het alle
+pakketten. Op Linux moet je ook één keer [toegang geven tot de camera](https://mechatorium.github.io/OAK-D-3D-scanner/nl/documentation/installatie.html).
 
 ### Mappen
 
-| Map | Inhoud |
+| Map of bestand | Inhoud |
 |---|---|
+| `start.sh`, `start.bat` | Starten de app op Linux en Windows, en installeren hem eerst als dat nodig is |
 | `workspace/` | Alle software, de matten om te printen en je eigen scans |
 | `documentation/` | De bron van de documentatiesite |
 
@@ -118,7 +126,7 @@ python app.py
 
 - **Objecten:** getest met simulaties en met echte opnames, op de markermat en op het draaiplateau.
 - **Ruimtes:** getest met een nagebootste kamer, nog niet met een echte camera.
-- **Linux:** hier gemaakt en getest. **Windows:** te installeren, maar nog niet getest.
+- **Systemen:** werkt op Linux en Windows.
 
 ### Licentie
 

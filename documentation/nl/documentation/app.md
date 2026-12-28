@@ -1,6 +1,6 @@
 # De app
 
-Open een terminal in de map van de scanner en start de app:
+Open een terminal in de map `OAK-D-3D-scanner` en start de app:
 
 ::::{tab-set}
 :sync-group: systeem
@@ -9,21 +9,19 @@ Open een terminal in de map van de scanner en start de app:
 :sync: linux
 
 ```bash
-source .venv/bin/activate
-cd workspace
-python app.py
+./start.sh
 ```
 
-Met `python app.py --snelkoppeling` komt de app in het programmamenu.
+Met `./start.sh --snelkoppeling` komt de app in het programmamenu.
 :::
 
 :::{tab-item} Windows
 :sync: windows
 
+Dubbelklik op `start.bat`, of typ dit in de Opdrachtprompt:
+
 ```bat
-.venv\Scripts\activate
-cd workspace
-python app.py
+start.bat
 ```
 
 Laat het zwarte venster open staan zolang je de app gebruikt. Zo maak je een

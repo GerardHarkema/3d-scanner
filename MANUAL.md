@@ -9,12 +9,9 @@ print their messages in Dutch. This manual explains what they mean.
 
 ## The app
 
-```bash
-source .venv/bin/activate
-pip install -r workspace/requirements.txt   # only the first time and after an update
-cd workspace
-python app.py
-```
+In the `OAK-D-3D-scanner` folder, run `./start.sh` on Linux or double-click `start.bat` on Windows. The first time, the
+script creates a Python environment and installs the packages. On Linux, first give your user access to the camera,
+see [Installing](#1-installing).
 
 The app opens in its own window. Choose **English** in the language list at the bottom left. The app
 remembers your choice. Then choose **Scan an object** or **Scan a room** and follow the steps on the
@@ -27,9 +24,9 @@ screen. After **Done, build the model** the app calculates the model and shows i
 - Open other STL and PLY files with the button at the bottom left, or by dragging them into the window.
 - The **space bar** starts and pauses the recording.
 - Deleted scans are kept in the `.prullenbak` folder (the bin).
-- `python app.py --snelkoppeling` adds the app to the Linux application menu.
+- `./start.sh --snelkoppeling` adds the app to the Linux application menu.
 
-**Adding a language.** Copy `web/talen/en.json` to, for example, `web/talen/de.json`. Set `naam` to the
+**Adding a language.** Copy `workspace/web/talen/en.json` to, for example, `workspace/web/talen/de.json`. Set `naam` to the
 name of the language and `opmaak` to the code for dates and numbers (`de-DE`), then translate the text
 to the right of each colon. Leave words in braces, such as `{n}`, as they are. The language appears in
 the app automatically. `python test_talen.py` reports which texts are still missing; until then those
@@ -87,34 +84,47 @@ Use the mat if the dimensions have to be right.
 
 ## 1. Installing
 
-**Linux**
+**Linux.** Get the code, give your user access to the camera and reconnect the camera, preferably to a USB 3 port with
+a USB 3 cable:
+
+```bash
+git clone https://github.com/Mechatorium/OAK-D-3D-scanner.git
+cd OAK-D-3D-scanner
+```
 
 ```bash
 echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="03e7", MODE="0666"' | sudo tee /etc/udev/rules.d/80-movidius.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r workspace/requirements.txt
 ```
 
-Then reconnect the camera, preferably to a USB 3 port with a USB 3 cable.
+**Windows.** Install Python 3.13. Download the code as a ZIP file and extract it. Rename the folder to `OAK-D-3D-scanner`
+and put it in a short location without accents, such as `C:\OAK-D-3D-scanner`. You do not need a udev rule.
 
-**Windows** (not yet tested on a real Windows computer)
+Then start the app with `./start.sh` or `start.bat`. All steps are in the
+[documentation](documentation/documentation/installatie.md).
 
-First install Python 3.13 and extract the code to a short folder without accents, such as `C:\3d-scanner`. Then type
-in the Command Prompt:
+For the separate commands below, activate the Python environment in the `OAK-D-3D-scanner` folder yourself. If you have
+already used the start script, you can skip the lines with `venv .venv` and `pip install`. On Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r workspace/requirements.txt
+cd workspace
+```
+
+On Windows:
 
 ```bat
-cd /d C:\3d-scanner
 py -V:3.13 -m venv .venv
 .venv\Scripts\activate
 pip install -r workspace\requirements.txt
+cd workspace
 ```
-
-You do not need a udev rule. All steps are in the [documentation](documentation/documentation/installatie.md).
 
 ### Camera software from Luxonis
 
-The `pip install` step above also installs the camera software, DepthAI v3. You do not have to install
+The start script and the `pip install` step above also install the camera software, DepthAI v3. You do not have to install
 anything else for the scanner. Luxonis, the maker of the camera, has its own instructions (in English):
 
 - [Installing DepthAI v3](https://docs.luxonis.com/software-v3/depthai/) on Linux and Windows.
