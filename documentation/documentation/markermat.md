@@ -17,6 +17,7 @@ python markermat.py --kolommen 1 --rijen 2 -o klein.pdf
 
 Scan daarna met losse opdrachten en geef `--kolommen 1 --rijen 2` ook mee aan `scannen.py`.
 
+(mat-kalibreren)=
 ## Mat kalibreren
 
 Een printer maakt de mat vaak iets te klein of te groot, en dan kloppen de maten van je scan niet. Meet één

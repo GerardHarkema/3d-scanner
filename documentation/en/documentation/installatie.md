@@ -1,0 +1,98 @@
+# Installation
+
+You need Python 3.10 to 3.14. Choose your system:
+
+::::{tab-set}
+:sync-group: systeem
+
+:::{tab-item} Linux
+:sync: linux
+
+1. Get the code:
+
+   ```bash
+   git clone https://github.com/Mechatorium/OAK-D-3D-scanner.git
+   cd OAK-D-3D-scanner
+   ```
+
+2. Give your user access to the camera. You only do this once:
+
+   ```bash
+   echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="03e7", MODE="0666"' | sudo tee /etc/udev/rules.d/80-movidius.rules
+   sudo udevadm control --reload-rules && sudo udevadm trigger
+   ```
+
+3. Create a Python environment and install the packages:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+4. Reconnect the camera, to a USB 3 port.
+:::
+
+:::{tab-item} Windows
+:sync: windows
+
+**Not yet tested on a real Windows computer.** All packages are available for 64-bit Windows, but the scanner
+itself has only been used on Linux.
+
+1. Install the [Python install manager](https://www.python.org/downloads/windows/). Then open the
+   **Command Prompt** (search for `cmd` in the Start menu) and install Python 3.13:
+
+   ```bat
+   py install 3.13
+   ```
+
+2. Open [the code on GitHub](https://github.com/Mechatorium/OAK-D-3D-scanner), choose **Code** and **Download ZIP**,
+   and extract the file. Use a short folder without accents or other special characters, such as
+   `C:\3d-scanner`. You should see `app.py` directly inside that folder.
+
+3. Create a Python environment and install the packages:
+
+   ```bat
+   cd /d C:\3d-scanner
+   py -V:3.13 -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+4. Connect the camera to a USB 3 port. Windows does not need the udev rule that Linux uses.
+:::
+::::
+
+## Testing the camera
+
+First activate the Python environment, as you did during installation.
+
+```bash
+python cameratest.py            # with the marker mat in view, from about 50 cm
+python cameratest.py --hoog     # colour camera above the turntable, from about 30 cm
+```
+
+The first test shows whether the mat is recognised and how far off the measured depth is. The second measures
+how sharp the colour camera is and saves a photo as `cameratest_hoog.jpg`.
+
+## Testing without a camera
+
+These tests simulate a complete scan and compare the model with the true shape.
+
+```bash
+pip install open3d                       # only needed for these tests
+python test_simulatie_plato.py --hoog    # turntable, high resolution
+python test_simulatie_plato.py           # turntable, normal resolution
+python test_simulatie.py                 # marker mat
+python test_simulatie_vrij.py            # without a mat
+python test_simulatie_ruimte.py          # room
+```
+
+(windows-shortcut)=
+## Shortcut on Windows
+
+1. Right-click the desktop and choose **New** and **Shortcut**.
+2. Enter this location: `C:\3d-scanner\.venv\Scripts\python.exe C:\3d-scanner\app.py`
+3. Name it *3D-scanner*.
+
+The `--snelkoppeling` option of `app.py` only works on Linux.

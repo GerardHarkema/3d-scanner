@@ -717,6 +717,8 @@ def main():
     ap.add_argument("--snelkoppeling", action="store_true", help="zet de app in het programmamenu")
     a = ap.parse_args()
     if a.snelkoppeling:
+        if os.name == "nt":
+            ap.error("--snelkoppeling werkt alleen op Linux. In de documentatie staat hoe het op Windows moet.")
         return maak_snelkoppeling()
     mist = [n for n in ("depthai", "scipy", "skimage", "shapely", "matplotlib") if find_spec(n) is None]
     if mist:

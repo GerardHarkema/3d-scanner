@@ -36,7 +36,7 @@ are shown in Dutch.
 
 The app runs only on your own computer and cannot be reached from the network.
 
-If the camera does not work yet, start with [Installing](#1-installing-linux). Everything below can
+If the camera does not work yet, start with [Installing](#1-installing). Everything below can
 also be done without the app, using separate commands.
 
 ## Scanning a room
@@ -83,7 +83,9 @@ There is also a variant [without marker mat, with IMU](#scanning-without-a-marke
 
 Use the mat if the dimensions have to be right.
 
-## 1. Installing (Linux)
+## 1. Installing
+
+**Linux**
 
 ```bash
 echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="03e7", MODE="0666"' | sudo tee /etc/udev/rules.d/80-movidius.rules
@@ -93,6 +95,20 @@ pip install -r requirements.txt
 ```
 
 Then reconnect the camera, preferably to a USB 3 port with a USB 3 cable.
+
+**Windows** (not yet tested on a real Windows computer)
+
+First install Python 3.13 and extract the code to a short folder without accents, such as `C:\3d-scanner`. Then type
+in the Command Prompt:
+
+```bat
+cd /d C:\3d-scanner
+py -V:3.13 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+You do not need a udev rule. All steps are in the [documentation](documentation/en/documentation/installatie.md).
 
 ## 2. Making the mat
 
@@ -197,7 +213,7 @@ the app, choose **Scan an object** and then **On a turntable**.
 4. Move the camera higher and make another round. Do three: low, at an angle and high. The app tells
    you when a round is complete.
 
-The [setup drawings](documentation/documentation/opstelling.md) (in Dutch) show the camera heights, lighting and
+The [setup drawings](documentation/en/documentation/opstelling.md) show the camera heights, lighting and
 what a good image looks like.
 
 **High resolution** (on by default)

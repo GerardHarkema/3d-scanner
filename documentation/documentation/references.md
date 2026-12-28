@@ -2,9 +2,9 @@
 
 ## Dit project
 
-- [Broncode op GitHub](https://github.com/GerardHarkema/3d-scanner)
-- [Handleiding in één bestand](https://github.com/GerardHarkema/3d-scanner/blob/main/HANDLEIDING.md)
-- [English manual](https://github.com/GerardHarkema/3d-scanner/blob/main/MANUAL.md)
+- [Broncode op GitHub](https://github.com/Mechatorium/OAK-D-3D-scanner)
+- [Handleiding in één bestand](https://github.com/Mechatorium/OAK-D-3D-scanner/blob/main/HANDLEIDING.md)
+- [English manual](https://github.com/Mechatorium/OAK-D-3D-scanner/blob/main/MANUAL.md)
 
 ## Camera
 

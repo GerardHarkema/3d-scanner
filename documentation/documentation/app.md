@@ -1,12 +1,36 @@
 # De app
 
+Open een terminal in de map van de scanner en start de app:
+
+::::{tab-set}
+:sync-group: systeem
+
+:::{tab-item} Linux
+:sync: linux
+
 ```bash
 source .venv/bin/activate
 python app.py
 ```
 
-De app opent in een eigen venster. Hij draait alleen op je eigen computer en is niet bereikbaar vanaf het
-netwerk. Met `python app.py --snelkoppeling` komt hij in het programmamenu van Linux.
+Met `python app.py --snelkoppeling` komt de app in het programmamenu.
+:::
+
+:::{tab-item} Windows
+:sync: windows
+
+```bat
+.venv\Scripts\activate
+python app.py
+```
+
+Laat het zwarte venster open staan zolang je de app gebruikt. Zo maak je een
+[snelkoppeling op het bureaublad](#windows-snelkoppeling).
+:::
+::::
+
+De app opent in een eigen venster of in je browser. Hij draait alleen op je eigen computer en is niet
+bereikbaar vanaf het netwerk.
 
 ## Een scan maken
 

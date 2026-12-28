@@ -33,7 +33,7 @@ Nederlands.
 
 De app draait alleen op je eigen computer en is niet bereikbaar vanaf het netwerk.
 
-Werkt de camera nog niet, doe dan eerst [Installeren](#1-installeren-linux). Alles hieronder kan ook
+Werkt de camera nog niet, doe dan eerst [Installeren](#1-installeren). Alles hieronder kan ook
 zonder de app, met losse opdrachten.
 
 ## Een ruimte scannen
@@ -79,7 +79,9 @@ Er is ook een variant [zonder markermat, met IMU](#scannen-zonder-markermat).
 
 Gebruik de mat als de maten moeten kloppen.
 
-## 1. Installeren (Linux)
+## 1. Installeren
+
+**Linux**
 
 ```bash
 echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="03e7", MODE="0666"' | sudo tee /etc/udev/rules.d/80-movidius.rules
@@ -89,6 +91,20 @@ pip install -r requirements.txt
 ```
 
 Sluit de camera daarna opnieuw aan, het liefst op een USB 3-poort met een USB 3-kabel.
+
+**Windows** (nog niet op een echte Windows-computer getest)
+
+Installeer eerst Python 3.13 en pak de code uit in een korte map zonder accenten, zoals `C:\3d-scanner`. Typ dan
+in de Opdrachtprompt:
+
+```bat
+cd /d C:\3d-scanner
+py -V:3.13 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Een udev-regel is niet nodig. Alle stappen staan in de [documentatie](documentation/documentation/installatie.md).
 
 ## 2. Mat maken
 

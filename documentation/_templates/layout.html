@@ -1,0 +1,96 @@
+{#- Taalkeuze in de zijbalk. Nederlands staat in de hoofdmap, Engels met dezelfde bestandsnamen in en/. #}
+{%- set zoekpagina = pagename == 'search' %}
+{%- set engels = pagename.startswith('en/') %}
+{%- set basis = pagename[3:] if engels else pagename %}
+{%- set talen = [('nl', 'Nederlands', ''), ('en', 'English', 'en/')] %}
+{%- set project = 'OAK-D 3D-scanner' %}
+{%- if engels %}
+  {%- set language = 'en' %}
+  {%- set root_doc = 'en/index' %}
+  {%- set master_doc = 'en/index' %}
+  {%- set docstitle = 'OAK-D 3D-scanner documentation' %}
+  {#- de teksten van het thema zijn van zichzelf Engels #}
+  {%- macro _(tekst) %}{{ tekst }}{% endmacro %}
+  {%- macro gettext(tekst) %}{{ (tekst % kwargs if kwargs else tekst)|safe }}{% endmacro %}
+{%- else %}
+  {%- set docstitle = 'OAK-D 3D-scanner documentatie' %}
+{%- endif %}
+{#- vorige en volgende blijven binnen dezelfde taal #}
+{%- if next and not engels and 'en/' in next.link %}{% set next = None %}{% endif %}
+{%- if prev and engels and prev.link.startswith('../../') %}{% set prev = None %}{% endif %}
+{%- extends "!layout.html" %}
+
+{%- block extrahead %}
+{{ super() }}
+<style>
+  .taalkeuze { display: flex; justify-content: center; gap: 6px; margin: 12px 0 2px; }
+  .wy-side-nav-search .taalkeuze a { margin: 0; padding: 4px 12px; border: 1px solid #ffffff99; border-radius: 4px;
+    color: #fff; font-size: 90%; font-weight: normal; }
+  .wy-side-nav-search .taalkeuze a:hover { background: #ffffff26; }
+  .wy-side-nav-search .taalkeuze a[aria-current] { background: #fff; color: #1f2a30; font-weight: bold; }
+</style>
+{%- for code, naam, map in talen if hasdoc(map + basis) and not zoekpagina %}
+<link rel="alternate" hreflang="{{ code }}" href="{{ pathto(map + basis) }}" />
+{%- endfor %}
+{%- endblock %}
+
+{%- block sidebartitle %}
+{{ super() }}
+<div class="taalkeuze" role="group" aria-label="Taal / Language">
+  {%- for code, naam, map in talen %}
+  {%- set doel = map + basis if hasdoc(map + basis) else map + 'index' %}
+  <a lang="{{ code }}" data-taal="{{ code }}" href="{{ pathto('search') if zoekpagina else pathto(doel) }}"
+     {%- if (code == 'en') == engels %} aria-current="true"{% endif %}>{{ naam }}</a>
+  {%- endfor %}
+</div>
+{%- if engels %}<input type="hidden" name="taal" value="en" form="rtd-search-form" />{% endif %}
+{%- endblock %}
+
+{#- index.rst heeft per taal een eigen inhoudsopgave; toon alleen die van deze taal #}
+{%- block menu %}
+{%- set delen = toctree(maxdepth=theme_navigation_depth|int, collapse=theme_collapse_navigation|tobool,
+                        includehidden=True, titles_only=theme_titles_only|tobool)|string %}
+{%- set delen = delen.split('<p class="caption"') %}
+{%- for code, naam, map in talen %}
+{%- if zoekpagina or (code == 'en') == engels %}
+<div data-menu="{{ code }}"{% if zoekpagina and code != 'nl' %} hidden{% endif %}>{{ ('<p class="caption"' + delen[loop.index])|safe }}</div>
+{%- endif %}
+{%- endfor %}
+{%- endblock %}
+
+{%- block footer %}
+{%- if zoekpagina %}
+<script>
+  // één zoekpagina voor alle talen: toon alleen treffers en teksten in de gekozen taal
+  (function () {
+    const adres = new URLSearchParams(location.search);
+    const engels = adres.get('taal') === 'en';
+    document.querySelectorAll('[data-taal]').forEach(a => {
+      if (a.dataset.taal === 'en') adres.set('taal', 'en'); else adres.delete('taal');
+      a.href = '?' + adres;
+      a.toggleAttribute('aria-current', (a.dataset.taal === 'en') === engels);
+    });
+    const zoek = Search._performSearch;
+    Search._performSearch = (...a) => zoek(...a).filter(r => r[0].startsWith('en/') === engels);
+    if (!engels) {
+      // In de Nederlandse vertaling van Sphinx is deze zin leeg en klopt de keuze van het meervoud niet
+      Documentation.PLURAL_EXPR = n => n === 1 ? 0 : 1;
+      Documentation.TRANSLATIONS['Search finished, found one page matching the search query.'] =
+        ['Zoeken voltooid: 1 resultaat.', 'Zoeken voltooid: ${resultCount} resultaten.'];
+      return;
+    }
+    document.documentElement.lang = 'en';
+    document.title = 'Search — OAK-D 3D-scanner documentation';
+    Documentation.TRANSLATIONS = {};
+    document.querySelectorAll('[data-menu]').forEach(m => { m.hidden = m.dataset.menu !== 'en'; });
+    document.querySelectorAll('.wy-side-nav-search > a, .wy-nav-top a, .wy-breadcrumbs a').forEach(a => { a.href = 'en/index.html'; });
+    document.querySelector('.wy-breadcrumbs .active').textContent = 'Search';
+    const veld = document.querySelector('#rtd-search-form [name=q]');
+    veld.placeholder = 'Search docs';
+    veld.setAttribute('aria-label', 'Search docs');
+    veld.insertAdjacentHTML('afterend', '<input type="hidden" name="taal" value="en">');
+  })();
+</script>
+{%- endif %}
+{{ super() }}
+{%- endblock %}
