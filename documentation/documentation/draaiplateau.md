@@ -45,6 +45,8 @@ keer rond, drie keer op een andere hoogte. Dit gaat sneller, maar is veel grover
 
 ## Met losse opdrachten
 
+Geef de opdrachten in de map `workspace`, met de Python-omgeving aan.
+
 ```bash
 python matkalibratie.py --plato 249.5 121.5     # nagemeten maten A en B
 python scannen.py --plato --hoog mijn_object    # spatie = start, r = opnieuw, q = klaar

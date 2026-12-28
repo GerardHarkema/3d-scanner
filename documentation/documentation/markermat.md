@@ -12,6 +12,7 @@ Voor objecten tot 30 × 30 × 30 cm. Het object staat op een geprinte mat en jij
 Voor kleine objecten kun je een kleinere mat maken:
 
 ```bash
+cd workspace
 python markermat.py --kolommen 1 --rijen 2 -o klein.pdf
 ```
 
@@ -37,6 +38,8 @@ onthoudt de kalibratie van dat moment. Print je een nieuwe mat, meet dan opnieuw
 4. Houd steeds het hele object en een deel van de mat in beeld.
 
 ## Met losse opdrachten
+
+Geef de opdrachten in de map `workspace`, met de Python-omgeving aan.
 
 ```bash
 python scannen.py mijn_object

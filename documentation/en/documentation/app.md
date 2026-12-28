@@ -10,6 +10,7 @@ Open a terminal in the scanner's folder and start the app:
 
 ```bash
 source .venv/bin/activate
+cd workspace
 python app.py
 ```
 
@@ -21,6 +22,7 @@ python app.py
 
 ```bat
 .venv\Scripts\activate
+cd workspace
 python app.py
 ```
 
@@ -60,7 +62,7 @@ Open other STL and PLY files by dragging them into the window.
 
 Choose Dutch or English at the bottom left. To add a language:
 
-1. Copy `web/talen/en.json` to, for example, `web/talen/de.json`.
+1. In the `workspace` folder, copy `web/talen/en.json` to, for example, `web/talen/de.json`.
 2. Change `naam` (the name of the language) and `opmaak` (the format code, such as `de-DE`), and translate the
    text to the right of each colon. Keep words in braces, such as `{n}`.
 3. Check it with `python test_talen.py`.

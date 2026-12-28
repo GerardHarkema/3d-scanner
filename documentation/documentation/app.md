@@ -10,6 +10,7 @@ Open een terminal in de map van de scanner en start de app:
 
 ```bash
 source .venv/bin/activate
+cd workspace
 python app.py
 ```
 
@@ -21,6 +22,7 @@ Met `python app.py --snelkoppeling` komt de app in het programmamenu.
 
 ```bat
 .venv\Scripts\activate
+cd workspace
 python app.py
 ```
 
@@ -60,7 +62,7 @@ Andere STL- en PLY-bestanden open je door ze in het venster te slepen.
 
 Linksonder kies je Nederlands of Engels. Een taal toevoegen doe je zo:
 
-1. Kopieer `web/talen/en.json` naar bijvoorbeeld `web/talen/de.json`.
+1. Kopieer in de map `workspace` het bestand `web/talen/en.json` naar bijvoorbeeld `web/talen/de.json`.
 2. Pas `naam` en `opmaak` aan en vertaal de tekst rechts van elke dubbele punt. Laat woorden tussen
    accolades staan, zoals `{n}`.
 3. Controleer het met `python test_talen.py`.

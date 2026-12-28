@@ -22,6 +22,8 @@ length divided by the length on the floor plan.
 
 ## With separate commands
 
+Run the commands in the `workspace` folder, with the Python environment activated.
+
 ```bash
 python ruimte_scannen.py living_room
 python ruimte_model.py living_room

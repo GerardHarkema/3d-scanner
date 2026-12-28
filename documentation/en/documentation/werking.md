@@ -36,6 +36,8 @@ Measured with simulated scans, so under ideal conditions. A real object will tur
 
 ## Files
 
+All software is in the `workspace` folder.
+
 | File | What it does |
 |---|---|
 | `app.py`, `web/` | The app |

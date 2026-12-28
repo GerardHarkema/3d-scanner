@@ -47,7 +47,7 @@ van Microsoft en start de computer opnieuw op.
 ## Overig
 
 **Waar staan mijn scans?**
-In de map van de app, elk in een eigen map die met `scan_` begint. Verwijderde scans staan in `.prullenbak`.
+In de map `workspace`, elk in een eigen map die met `scan_` begint. Verwijderde scans staan in `.prullenbak`.
 
 **Kan ik een andere camera gebruiken, zoals een RealSense?**
 Nu niet. De aansturing in `oakd.py` is gemaakt voor camera's van Luxonis.

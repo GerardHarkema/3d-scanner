@@ -8,7 +8,8 @@ Scant objecten tot 30 × 30 × 30 cm en hele kamers.
 
 ```bash
 source .venv/bin/activate
-pip install -r requirements.txt      # alleen de eerste keer en na een update
+pip install -r workspace/requirements.txt   # alleen de eerste keer en na een update
+cd workspace
 python app.py
 ```
 
@@ -34,7 +35,8 @@ Nederlands.
 De app draait alleen op je eigen computer en is niet bereikbaar vanaf het netwerk.
 
 Werkt de camera nog niet, doe dan eerst [Installeren](#1-installeren). Alles hieronder kan ook
-zonder de app, met losse opdrachten.
+zonder de app, met losse opdrachten. Geef die in de map `workspace`,
+met de Python-omgeving aan.
 
 ## Een ruimte scannen
 
@@ -87,7 +89,7 @@ Gebruik de mat als de maten moeten kloppen.
 echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="03e7", MODE="0666"' | sudo tee /etc/udev/rules.d/80-movidius.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r workspace/requirements.txt
 ```
 
 Sluit de camera daarna opnieuw aan, het liefst op een USB 3-poort met een USB 3-kabel.
@@ -101,7 +103,7 @@ in de Opdrachtprompt:
 cd /d C:\3d-scanner
 py -V:3.13 -m venv .venv
 .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r workspace\requirements.txt
 ```
 
 Een udev-regel is niet nodig. Alle stappen staan in de [documentatie](documentation/documentation/installatie.md).

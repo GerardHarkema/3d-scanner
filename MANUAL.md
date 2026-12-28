@@ -11,7 +11,8 @@ print their messages in Dutch. This manual explains what they mean.
 
 ```bash
 source .venv/bin/activate
-pip install -r requirements.txt      # only the first time and after an update
+pip install -r workspace/requirements.txt   # only the first time and after an update
+cd workspace
 python app.py
 ```
 
@@ -37,7 +38,8 @@ are shown in Dutch.
 The app runs only on your own computer and cannot be reached from the network.
 
 If the camera does not work yet, start with [Installing](#1-installing). Everything below can
-also be done without the app, using separate commands.
+also be done without the app, using separate commands. Run those in the
+`workspace` folder, with the Python environment activated.
 
 ## Scanning a room
 
@@ -91,7 +93,7 @@ Use the mat if the dimensions have to be right.
 echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="03e7", MODE="0666"' | sudo tee /etc/udev/rules.d/80-movidius.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r workspace/requirements.txt
 ```
 
 Then reconnect the camera, preferably to a USB 3 port with a USB 3 cable.
@@ -105,7 +107,7 @@ in the Command Prompt:
 cd /d C:\3d-scanner
 py -V:3.13 -m venv .venv
 .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r workspace\requirements.txt
 ```
 
 You do not need a udev rule. All steps are in the [documentation](documentation/en/documentation/installatie.md).

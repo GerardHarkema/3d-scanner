@@ -2,7 +2,9 @@
 
 *[English](#english)*
 
-Scanner in Python voor de OAK-D (Lite), met één app voor alles: `python app.py`.
+**📖 Documentatie: [mechatorium.github.io/OAK-D-3D-scanner](https://mechatorium.github.io/OAK-D-3D-scanner/)**
+
+Scanner in Python voor de OAK-D (Lite), met één app voor alles.
 
 - **Objecten** tot 30 × 30 × 30 cm, als gesloten STL met maten in mm.
 - **Ruimtes**, als 3D-model (PLY en STL) en als plattegrond met maten (PDF).
@@ -13,10 +15,25 @@ met de camera omheen. Een klein object kan ook op een draaiplateau van 260 mm. H
 ## Handleiding
 
 Installeren, de mat printen, de camera testen en scannen staat stap voor stap in de
-[handleiding](HANDLEIDING.md), ook in het [Engels](MANUAL.md). De documentatie als website komt op
-[mechatorium.github.io/OAK-D-3D-scanner](https://mechatorium.github.io/OAK-D-3D-scanner/), gemaakt uit de map `documentation`.
+[documentatie](https://mechatorium.github.io/OAK-D-3D-scanner/), in het Nederlands en Engels.
+Dezelfde uitleg staat ook in één bestand: de [handleiding](HANDLEIDING.md) en de [English manual](MANUAL.md).
 
-## Scripts
+Is alles geïnstalleerd, dan start je de app zo:
+
+```bash
+source .venv/bin/activate
+cd workspace
+python app.py
+```
+
+## Mappen
+
+| Map | Inhoud |
+|---|---|
+| `workspace/` | Alle software, de matten om te printen en je eigen scans |
+| `documentation/` | De bron van de documentatiesite |
+
+## Scripts in `workspace`
 
 | Bestand | Wat het doet |
 |---|---|
@@ -50,7 +67,7 @@ Ruimtes: getest met een nagebootste kamer, nog niet met een echte camera.
 
 ## English
 
-3D scanner in Python for the OAK-D (Lite), with one app for everything: `python app.py`. The app is
+3D scanner in Python for the OAK-D (Lite), with one app for everything. The app is
 available in Dutch and English; choose the language at the bottom left.
 
 - **Objects** up to 30 × 30 × 30 cm, as a closed STL with dimensions in mm.
@@ -59,13 +76,27 @@ available in Dutch and English; choose the language at the bottom left.
 An object stands on a printed marker mat and you walk around it with the camera. A small object can also
 go on a 260 mm turntable, or you can scan without a mat on a patterned surface such as a newspaper.
 
+**📖 Documentation: [mechatorium.github.io/OAK-D-3D-scanner](https://mechatorium.github.io/OAK-D-3D-scanner/en/)**
+
+All software is in the `workspace` folder. Start the app there with `python app.py`.
+
 The [English manual](MANUAL.md) explains step by step how to install, print the mat, test the camera
 and scan. Objects have been tested with simulations and real recordings on the marker mat; rooms only
 with a simulated room so far. The licence is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+If this scanner is useful to you, you can buy me a coffee:
+
+<a href="https://buymeacoffee.com/gerardanneb"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="45"></a>
+
+## Steun dit project
+
+Heb je iets aan deze scanner? Trakteer me dan op een kop koffie.
+
+<a href="https://buymeacoffee.com/gerardanneb"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="45"></a>
+
 ## Licentie
 
-De 3D-viewer gebruikt [three.js](https://threejs.org) (MIT, zie `web/lib/three-LICENSE.txt`).
+De 3D-viewer gebruikt [three.js](https://threejs.org) (MIT, zie `workspace/web/lib/three-LICENSE.txt`).
 
 © 2026 Gerard Harkema
 

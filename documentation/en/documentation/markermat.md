@@ -12,6 +12,7 @@ For objects up to 30 × 30 × 30 cm. The object stands on a printed mat and you 
 You can make a smaller mat for small objects:
 
 ```bash
+cd workspace
 python markermat.py --kolommen 1 --rijen 2 -o small.pdf
 ```
 
@@ -37,6 +38,8 @@ remembers the calibration of that moment. If you print a new mat, measure again.
 4. Always keep the whole object and part of the mat in view.
 
 ## With separate commands
+
+Run the commands in the `workspace` folder, with the Python environment activated.
 
 ```bash
 python scannen.py my_object

@@ -13,6 +13,8 @@ An OAK-D Lite without an IMU also works, but is more sensitive to fast movements
 
 ## With separate commands
 
+Run the commands in the `workspace` folder, with the Python environment activated.
+
 ```bash
 python scannen_vrij.py my_object
 python reconstrueer_vrij.py my_object

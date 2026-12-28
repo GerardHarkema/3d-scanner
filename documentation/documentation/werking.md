@@ -35,6 +35,8 @@ Gemeten met nagebootste scans, dus onder ideale omstandigheden. Een echt object 
 
 ## Bestanden
 
+Alle software staat in de map `workspace`.
+
 | Bestand | Wat het doet |
 |---|---|
 | `app.py`, `web/` | De app |

@@ -46,7 +46,7 @@ from Microsoft and restart the computer.
 ## Other
 
 **Where are my scans?**
-In the app's folder, each in its own folder starting with `scan_`. Deleted scans are in `.prullenbak`.
+In the `workspace` folder, each in its own folder starting with `scan_`. Deleted scans are in `.prullenbak`.
 
 **Can I use another camera, such as a RealSense?**
 Not now. The code in `oakd.py` is made for Luxonis cameras.

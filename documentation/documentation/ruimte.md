@@ -21,6 +21,8 @@ nagemeten maat gedeeld door de maat op de plattegrond.
 
 ## Met losse opdrachten
 
+Geef de opdrachten in de map `workspace`, met de Python-omgeving aan.
+
 ```bash
 python ruimte_scannen.py woonkamer
 python ruimte_model.py woonkamer

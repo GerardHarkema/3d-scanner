@@ -13,6 +13,8 @@ Een OAK-D Lite zonder IMU werkt ook, maar is gevoeliger voor snelle bewegingen.
 
 ## Met losse opdrachten
 
+Geef de opdrachten in de map `workspace`, met de Python-omgeving aan.
+
 ```bash
 python scannen_vrij.py mijn_object
 python reconstrueer_vrij.py mijn_object

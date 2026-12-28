@@ -26,4 +26,4 @@ single app, in Dutch or English.
 1. [Install the software](installatie.md).
 2. Print the mat for your way of scanning, stick it down flat and [measure it](#calibrate-mat).
 3. Build [the ideal setup](opstelling.md).
-4. Start the app with `python app.py` and follow the steps on the screen.
+4. Start the app with `python app.py` in the `workspace` folder and follow the steps on the screen.

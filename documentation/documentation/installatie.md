@@ -27,7 +27,7 @@ Je hebt Python 3.10 tot en met 3.14 nodig. Kies je systeem:
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
-   pip install -r requirements.txt
+   pip install -r workspace/requirements.txt
    ```
 
 4. Sluit de camera opnieuw aan, op een USB 3-poort.
@@ -48,7 +48,7 @@ scanner zelf is alleen op Linux gebruikt.
 
 2. Open [de code op GitHub](https://github.com/Mechatorium/OAK-D-3D-scanner), kies **Code** en **Download ZIP**, en
    pak het bestand uit. Kies een korte map zonder accenten of andere bijzondere tekens, zoals `C:\3d-scanner`.
-   In die map moet `app.py` direct te zien zijn.
+   In die map moet de map `workspace` direct te zien zijn.
 
 3. Maak een Python-omgeving en installeer de pakketten:
 
@@ -56,7 +56,7 @@ scanner zelf is alleen op Linux gebruikt.
    cd /d C:\3d-scanner
    py -V:3.13 -m venv .venv
    .venv\Scripts\activate
-   pip install -r requirements.txt
+   pip install -r workspace\requirements.txt
    ```
 
 4. Sluit de camera aan op een USB 3-poort. De udev-regel van Linux is op Windows niet nodig.
@@ -65,9 +65,10 @@ scanner zelf is alleen op Linux gebruikt.
 
 ## Camera testen
 
-Zet eerst de Python-omgeving aan, zoals bij het installeren.
+Zet eerst de Python-omgeving aan, zoals bij het installeren, en ga naar de map met de software.
 
 ```bash
+cd workspace
 python cameratest.py            # met de markermat in beeld, van ongeveer 50 cm
 python cameratest.py --hoog     # kleurencamera boven het draaiplateau, van ongeveer 30 cm
 ```
@@ -77,7 +78,8 @@ scherp de kleurencamera is en bewaart een foto als `cameratest_hoog.jpg`.
 
 ## Testen zonder camera
 
-Deze tests bootsen een complete scan na en vergelijken het model met de echte vorm.
+Deze tests bootsen een complete scan na en vergelijken het model met de echte vorm. Geef ze ook in de map
+`workspace`.
 
 ```bash
 pip install open3d                       # alleen nodig voor deze tests
@@ -92,7 +94,7 @@ python test_simulatie_ruimte.py          # kamer
 ## Snelkoppeling op Windows
 
 1. Klik met rechts op het bureaublad en kies **Nieuw** en **Snelkoppeling**.
-2. Vul als locatie in: `C:\3d-scanner\.venv\Scripts\python.exe C:\3d-scanner\app.py`
+2. Vul als locatie in: `C:\3d-scanner\.venv\Scripts\python.exe C:\3d-scanner\workspace\app.py`
 3. Geef hem de naam *3D-scanner*.
 
 De optie `--snelkoppeling` van `app.py` werkt alleen op Linux.

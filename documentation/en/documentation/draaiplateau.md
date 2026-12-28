@@ -45,6 +45,8 @@ one go, three times at different heights. This is faster, but much coarser.
 
 ## With separate commands
 
+Run the commands in the `workspace` folder, with the Python environment activated.
+
 ```bash
 python matkalibratie.py --plato 249.5 121.5     # measured values of A and B
 python scannen.py --plato --hoog my_object      # space = start, r = again, q = done
