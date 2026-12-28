@@ -1,53 +1,52 @@
-# Veelgestelde vragen (FAQ)
+# Frequently asked questions (FAQ)
 
-## De camera
+## The camera
 
-**De app vindt geen camera.**
-Controleer de kabel, stel op Linux de [udev-regel](installatie.md) in en sluit andere programma's die de camera gebruiken.
+**The app cannot find a camera.**
+Check the cable, set up the [udev rule](installatie.md) on Linux and close other programs that use the camera.
 
-**De app meldt USB 2.**
-Gebruik een USB 3-kabel in een USB 3-poort. Op USB 2 komen de grote beelden trager binnen.
+**The app reports USB 2.**
+Use a USB 3 cable in a USB 3 port. The large images arrive more slowly over USB 2.
 
-**De app blijft *Onscherp* melden.**
-Zet de camera op 30 tot 35 cm, zorg voor meer zacht licht en begin opnieuw. De camera stelt dan opnieuw scherp.
+**The app keeps saying *Not sharp*.**
+Put the camera at 30 to 35 cm, add more soft light and start again. The camera then refocuses.
 
-## Het model
+## The model
 
-**Er zitten gaten of verticale strepen in het model.**
-Daar is geen oppervlak gemeten. Maak kleinere stappen (2 cm aan de rand), maak alle drie de rondes compleet en
-voorkom overbelichting. Zie [de ideale opstelling](opstelling.md).
+**There are holes or vertical stripes in the model.**
+No surface was measured there. Take smaller steps (2 cm at the edge), complete all three rounds and avoid
+overexposure. See [the ideal setup](opstelling.md).
 
-**De maten kloppen niet.**
-[Kalibreer de mat](#mat-kalibreren) en reken de scan opnieuw uit met
-*Huidige kalibratie van de mat gebruiken*.
+**The dimensions are wrong.**
+[Calibrate the mat](#calibrate-mat) and recalculate the scan with *Use the current mat calibration*.
 
-**De app meldt dat de mat niet vlak ligt.**
-Het papier bobbelt. De software verrekent dat, maar plak de mat voor een beter resultaat opnieuw, over het hele
-oppervlak.
+**The app says that the mat is not flat.**
+The paper has bumps. The software corrects for this, but for a better result stick the mat down again, over its
+whole surface.
 
-**Er zit een stuk van de mat aan het object vast.**
-Verhoog bij **Opnieuw berekenen** de waarde bij *Onderkant wegsnijden*.
+**Part of the mat is attached to the object.**
+Under **Recalculate**, increase the value of *Trim bottom*.
 
-**De onderkant is vlak.**
-Dat klopt. De camera ziet de onderkant niet, dus die wordt vlak dichtgemaakt.
+**The bottom is flat.**
+That is correct. The camera cannot see the bottom, so it is closed with a flat surface.
 
 ## Windows
 
-**Werkt de scanner op Windows?**
-De software en alle pakketten zijn er geschikt voor, maar hij is alleen op Linux getest. Begin na
-[het installeren](installatie.md) daarom met de cameratest.
+**Does the scanner work on Windows?**
+The software and all packages are suitable for it, but it has only been tested on Linux. So after
+[installing](installatie.md), start with the camera test.
 
-**De scan mislukt of er worden geen beelden bewaard.**
-Gebruik geen accenten of andere bijzondere tekens in de map van de scanner en in de naam van een scan.
+**The scan fails or no images are saved.**
+Do not use accents or other special characters in the scanner's folder or in the name of a scan.
 
-**Python meldt *DLL load failed*.**
-Installeer de nieuwste [Visual C++ Redistributable (X64)](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
-van Microsoft en start de computer opnieuw op.
+**Python reports *DLL load failed*.**
+Install the latest [Visual C++ Redistributable (X64)](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+from Microsoft and restart the computer.
 
-## Overig
+## Other
 
-**Waar staan mijn scans?**
-In de map `workspace`, elk in een eigen map die met `scan_` begint. Verwijderde scans staan in `.prullenbak`.
+**Where are my scans?**
+In the `workspace` folder, each in its own folder starting with `scan_`. Deleted scans are in `.prullenbak`.
 
-**Kan ik een andere camera gebruiken, zoals een RealSense?**
-Nu niet. De aansturing in `oakd.py` is gemaakt voor camera's van Luxonis.
+**Can I use another camera, such as a RealSense?**
+Not now. The code in `oakd.py` is made for Luxonis cameras.

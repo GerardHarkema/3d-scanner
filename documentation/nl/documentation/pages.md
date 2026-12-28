@@ -70,7 +70,7 @@ Om je documentatie op GitHub Pages te publiceren, volg je deze stappen:
 
 1. Ga naar de instellingen van je GitHub-repository.
 2. Scroll naar beneden naar het gedeelte "Pages".
-![GitHub Pages instellingen](../images/github_settings.png)
+![GitHub Pages instellingen](../../images/github_settings.png)
 3. Selecteer de bron voor je GitHub Pages-site (meestal de `main`-branch en de map `gh-pages`).
 4. Klik op "Opslaan" om de instellingen te bevestigen.
 
@@ -86,5 +86,5 @@ Bij het gebruik van deze template zijn er enkele valkuilen waar je op moet lette
 - Houd rekening met de structuur van je project, zodat de documentatie correct wordt gegenereerd.
 - Monitor de status van je `git push` in het action logboek om te controleren of de documentatie correct wordt gepubliceerd.
 
-![GitHub Actions status](../images/github_actions.png)
+![GitHub Actions status](../../images/github_actions.png)
 

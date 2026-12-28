@@ -1,17 +1,17 @@
 OAK-D 3D-scanner
 =======================================
 
-**Scan objecten en ruimtes met een OAK-D-camera en één app.**
+**Scan objects and rooms with an OAK-D camera and a single app.**
 
-Je krijgt een gesloten STL met maten in millimeters, of een 3D-model en plattegrond van een kamer.
+You get a watertight STL with dimensions in millimetres, or a 3D model and floor plan of a room.
 
-.. image:: images/app_model.png
-   :alt: De app met het 3D-model van een gescand huisje
+.. image:: images/en/app_model.png
+   :alt: The app showing the 3D model of a scanned house
    :width: 100%
 
 .. toctree::
    :maxdepth: 1
-   :caption: Inhoudsopgave:
+   :caption: Contents:
 
    documentation/overview.md
    documentation/installatie.md
@@ -27,23 +27,25 @@ Je krijgt een gesloten STL met maten in millimeters, of een 3D-model en plattegr
 
 .. toctree::
    :maxdepth: 1
-   :caption: Contents:
+   :caption: Inhoudsopgave:
    :hidden:
 
-   en/documentation/overview.md
-   en/documentation/installatie.md
-   en/documentation/app.md
-   en/documentation/opstelling.md
-   en/documentation/draaiplateau.md
-   en/documentation/markermat.md
-   en/documentation/zonder_mat.md
-   en/documentation/ruimte.md
-   en/documentation/werking.md
-   en/documentation/faq.md
-   en/documentation/references.md
+   nl/documentation/overview.md
+   nl/documentation/installatie.md
+   nl/documentation/app.md
+   nl/documentation/opstelling.md
+   nl/documentation/draaiplateau.md
+   nl/documentation/markermat.md
+   nl/documentation/zonder_mat.md
+   nl/documentation/ruimte.md
+   nl/documentation/werking.md
+   nl/documentation/faq.md
+   nl/documentation/references.md
 
 
-Licentie
+Licence
 ========
 
-`Creative Commons Naamsvermelding 4.0 (CC BY 4.0) <https://creativecommons.org/licenses/by/4.0/deed.nl>`_
+The software is available under the
+`MIT licence <https://github.com/Mechatorium/OAK-D-3D-scanner/blob/main/LICENSE>`_, this documentation under
+`Creative Commons Attribution 4.0 (CC BY 4.0) <https://creativecommons.org/licenses/by/4.0/>`_.

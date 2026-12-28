@@ -1,28 +1,29 @@
-# Inleiding
+# Introduction
 
-Met deze scanner maak je 3D-modellen met een Luxonis OAK-D- of OAK-D Lite-camera. De software is geschreven
-in Python en is gemaakt en getest op Linux. Hij is ook op [Windows](installatie.md) te installeren. Alles werkt vanuit één app, die je bedient in het Nederlands of Engels.
+This scanner makes 3D models with a Luxonis OAK-D or OAK-D Lite camera. The software is written in Python and
+was built and tested on Linux. It can also be installed on [Windows](installatie.md). You do everything from a
+single app, in Dutch or English.
 
-## Wat kun je scannen?
+## What can you scan?
 
-| Wat | Manier | Resultaat |
+| What | Method | Result |
 |---|---|---|
-| Klein object, tot ongeveer 17 cm | [Op een draaiplateau](draaiplateau.md) | STL, het meeste detail |
-| Object tot 30 × 30 × 30 cm | [Met markermat](markermat.md) | STL |
-| Object, zonder printer | [Zonder mat](zonder_mat.md) | STL, minder nauwkeurig |
-| Kamer | [Ruimte scannen](ruimte.md) | PLY, STL en plattegrond in PDF |
+| Small object, up to about 17 cm | [On a turntable](draaiplateau.md) | STL, the most detail |
+| Object up to 30 × 30 × 30 cm | [With a marker mat](markermat.md) | STL |
+| Object, no printer needed | [Without a mat](zonder_mat.md) | STL, less accurate |
+| Room | [Scan a room](ruimte.md) | PLY, STL and a floor plan in PDF |
 
-## Wat heb je nodig?
+## What do you need?
 
-- Een OAK-D of OAK-D Lite met een USB 3-kabel.
-- Een computer met Linux of Windows (64-bit) en Python 3.10 tot en met 3.14.
-- Een printer voor de markermat. De mat vertelt de software waar de camera staat.
-- Voor kleine objecten: een draaiplateau van 260 mm en een statief.
-- Twee lampen met zacht licht.
+- An OAK-D or OAK-D Lite with a USB 3 cable.
+- A computer with Linux or Windows (64-bit) and Python 3.10 to 3.14.
+- A printer for the marker mat. The mat tells the software where the camera is.
+- For small objects: a 260 mm turntable and a tripod.
+- Two lamps with soft light.
 
-## Snel beginnen
+## Quick start
 
-1. [Installeer de software](installatie.md).
-2. Print de mat voor jouw manier van scannen, plak hem vlak op en [meet hem na](#mat-kalibreren).
-3. Bouw [de ideale opstelling](opstelling.md).
-4. Start de app met `python app.py` in de map `workspace` en volg de stappen op het scherm.
+1. [Install the software](installatie.md).
+2. Print the mat for your way of scanning, stick it down flat and [measure it](#calibrate-mat).
+3. Build [the ideal setup](opstelling.md).
+4. Start the app with `python app.py` in the `workspace` folder and follow the steps on the screen.

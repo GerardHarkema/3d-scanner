@@ -106,7 +106,20 @@ py -V:3.13 -m venv .venv
 pip install -r workspace\requirements.txt
 ```
 
-Een udev-regel is niet nodig. Alle stappen staan in de [documentatie](documentation/documentation/installatie.md).
+Een udev-regel is niet nodig. Alle stappen staan in de [documentatie](documentation/nl/documentation/installatie.md).
+
+### Camerasoftware van Luxonis
+
+De stap met `pip install` hierboven installeert ook de camerasoftware, DepthAI v3. Voor de scanner hoef je
+verder niets te installeren. Luxonis, de maker van de camera, heeft zelf ook uitleg (in het Engels):
+
+- [DepthAI v3 installeren](https://docs.luxonis.com/software-v3/depthai/) op Linux en Windows.
+- [De camera aansluiten via USB](https://docs.luxonis.com/hardware/platform/deploy/usb-deployment-guide): toegang op Linux, de juiste kabel, en wat je doet als
+  de camera niet wordt gevonden of wegvalt.
+- [OAK Viewer](https://docs.luxonis.com/software-v3/depthai/tools/oak-viewer): een optioneel programma voor Linux en Windows om het camerabeeld te bekijken
+  en te controleren of de camera werkt. Sluit het af voordat je de scanner start.
+
+Gebruik de pagina's over DepthAI **v3**. Oudere pagina's van Luxonis gaan over v2, en dat werkt niet met deze scanner.
 
 ## 2. Mat maken
 
@@ -213,7 +226,7 @@ staat stil. Kies in de app **Object scannen** en dan **Op een draaiplateau**.
 
 ![Zijaanzicht van de ideale opstelling](documentation/images/opstelling_zijaanzicht.svg)
 
-Meer over licht, achtergrond en een goed beeld staat bij [de ideale opstelling](documentation/documentation/opstelling.md).
+Meer over licht, achtergrond en een goed beeld staat bij [de ideale opstelling](documentation/nl/documentation/opstelling.md).
 
 **Hoge resolutie** (staat standaard aan)
 

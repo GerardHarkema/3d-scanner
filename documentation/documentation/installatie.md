@@ -1,6 +1,6 @@
-# Installatie
+# Installation
 
-Je hebt Python 3.10 tot en met 3.14 nodig. Kies je systeem:
+You need Python 3.10 to 3.14. Choose your system:
 
 ::::{tab-set}
 :sync-group: systeem
@@ -8,21 +8,21 @@ Je hebt Python 3.10 tot en met 3.14 nodig. Kies je systeem:
 :::{tab-item} Linux
 :sync: linux
 
-1. Haal de code op:
+1. Get the code:
 
    ```bash
    git clone https://github.com/Mechatorium/OAK-D-3D-scanner.git
    cd OAK-D-3D-scanner
    ```
 
-2. Geef je gebruiker toegang tot de camera. Dit is één keer nodig:
+2. Give your user access to the camera. You only do this once:
 
    ```bash
    echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="03e7", MODE="0666"' | sudo tee /etc/udev/rules.d/80-movidius.rules
    sudo udevadm control --reload-rules && sudo udevadm trigger
    ```
 
-3. Maak een Python-omgeving en installeer de pakketten:
+3. Create a Python environment and install the packages:
 
    ```bash
    python3 -m venv .venv
@@ -30,27 +30,27 @@ Je hebt Python 3.10 tot en met 3.14 nodig. Kies je systeem:
    pip install -r workspace/requirements.txt
    ```
 
-4. Sluit de camera opnieuw aan, op een USB 3-poort.
+4. Reconnect the camera, to a USB 3 port.
 :::
 
 :::{tab-item} Windows
 :sync: windows
 
-**Nog niet op een echte Windows-computer getest.** Alle pakketten zijn er voor 64-bit Windows, maar de
-scanner zelf is alleen op Linux gebruikt.
+**Not yet tested on a real Windows computer.** All packages are available for 64-bit Windows, but the scanner
+itself has only been used on Linux.
 
-1. Installeer de [Python install manager](https://www.python.org/downloads/windows/). Open daarna de
-   **Opdrachtprompt** (zoek in het startmenu op `cmd`) en installeer Python 3.13:
+1. Install the [Python install manager](https://www.python.org/downloads/windows/). Then open the
+   **Command Prompt** (search for `cmd` in the Start menu) and install Python 3.13:
 
    ```bat
    py install 3.13
    ```
 
-2. Open [de code op GitHub](https://github.com/Mechatorium/OAK-D-3D-scanner), kies **Code** en **Download ZIP**, en
-   pak het bestand uit. Kies een korte map zonder accenten of andere bijzondere tekens, zoals `C:\3d-scanner`.
-   In die map moet de map `workspace` direct te zien zijn.
+2. Open [the code on GitHub](https://github.com/Mechatorium/OAK-D-3D-scanner), choose **Code** and **Download ZIP**,
+   and extract the file. Use a short folder without accents or other special characters, such as
+   `C:\3d-scanner`. You should see the `workspace` folder directly inside it.
 
-3. Maak een Python-omgeving en installeer de pakketten:
+3. Create a Python environment and install the packages:
 
    ```bat
    cd /d C:\3d-scanner
@@ -59,42 +59,55 @@ scanner zelf is alleen op Linux gebruikt.
    pip install -r workspace\requirements.txt
    ```
 
-4. Sluit de camera aan op een USB 3-poort. De udev-regel van Linux is op Windows niet nodig.
+4. Connect the camera to a USB 3 port. Windows does not need the udev rule that Linux uses.
 :::
 ::::
 
-## Camera testen
+## Camera software from Luxonis
 
-Zet eerst de Python-omgeving aan, zoals bij het installeren, en ga naar de map met de software.
+The `pip install` step above also installs the camera software, DepthAI v3. You do not have to install
+anything else for the scanner. Luxonis, the maker of the camera, has its own instructions (in English):
+
+- [Installing DepthAI v3](https://docs.luxonis.com/software-v3/depthai/) on Linux and Windows.
+- [Connecting the camera over USB](https://docs.luxonis.com/hardware/platform/deploy/usb-deployment-guide): access on Linux, choosing a cable, and what to do if
+  the camera is not found or drops out.
+- [OAK Viewer](https://docs.luxonis.com/software-v3/depthai/tools/oak-viewer): an optional program for Linux and Windows to view the camera image and
+  check that the camera works. Close it before you start the scanner.
+
+Use the DepthAI **v3** pages. Older Luxonis pages describe v2, which does not work with this scanner.
+
+## Testing the camera
+
+First activate the Python environment, as you did during installation, and go to the software folder.
 
 ```bash
 cd workspace
-python cameratest.py            # met de markermat in beeld, van ongeveer 50 cm
-python cameratest.py --hoog     # kleurencamera boven het draaiplateau, van ongeveer 30 cm
+python cameratest.py            # with the marker mat in view, from about 50 cm
+python cameratest.py --hoog     # colour camera above the turntable, from about 30 cm
 ```
 
-De eerste test laat zien of de mat herkend wordt en hoeveel de gemeten diepte afwijkt. De tweede meet hoe
-scherp de kleurencamera is en bewaart een foto als `cameratest_hoog.jpg`.
+The first test shows whether the mat is recognised and how far off the measured depth is. The second measures
+how sharp the colour camera is and saves a photo as `cameratest_hoog.jpg`.
 
-## Testen zonder camera
+## Testing without a camera
 
-Deze tests bootsen een complete scan na en vergelijken het model met de echte vorm. Geef ze ook in de map
-`workspace`.
+These tests simulate a complete scan and compare the model with the true shape. Run them in the
+`workspace` folder too.
 
 ```bash
-pip install open3d                       # alleen nodig voor deze tests
-python test_simulatie_plato.py --hoog    # draaiplateau, hoge resolutie
-python test_simulatie_plato.py           # draaiplateau, gewone resolutie
-python test_simulatie.py                 # markermat
-python test_simulatie_vrij.py            # zonder mat
-python test_simulatie_ruimte.py          # kamer
+pip install open3d                       # only needed for these tests
+python test_simulatie_plato.py --hoog    # turntable, high resolution
+python test_simulatie_plato.py           # turntable, normal resolution
+python test_simulatie.py                 # marker mat
+python test_simulatie_vrij.py            # without a mat
+python test_simulatie_ruimte.py          # room
 ```
 
-(windows-snelkoppeling)=
-## Snelkoppeling op Windows
+(windows-shortcut)=
+## Shortcut on Windows
 
-1. Klik met rechts op het bureaublad en kies **Nieuw** en **Snelkoppeling**.
-2. Vul als locatie in: `C:\3d-scanner\.venv\Scripts\python.exe C:\3d-scanner\workspace\app.py`
-3. Geef hem de naam *3D-scanner*.
+1. Right-click the desktop and choose **New** and **Shortcut**.
+2. Enter this location: `C:\3d-scanner\.venv\Scripts\python.exe C:\3d-scanner\workspace\app.py`
+3. Name it *3D-scanner*.
 
-De optie `--snelkoppeling` van `app.py` werkt alleen op Linux.
+The `--snelkoppeling` option of `app.py` only works on Linux.

@@ -1,29 +1,30 @@
-# Een ruimte scannen
+# Scanning a room
 
-Je krijgt een 3D-model van de kamer en een plattegrond met maten, op schaal te printen.
+You get a 3D model of the room and a floor plan with dimensions, which you can print to scale.
 
 :::{note}
-De ruimtescanner is getest met een nagebootste kamer. Meet bij een echte kamer altijd een paar maten na.
+The room scanner has been tested with a simulated room. In a real room, always check a few dimensions.
 :::
 
-1. Doe het licht aan. Hang op kale wanden wat kranten of vellen met tekst, anders meet de camera daar niets.
-2. Kies **Ruimte scannen**. Ga in het midden staan, op 1 tot 3 m van de wanden, en richt op een hoek met spullen.
-3. Loop en draai rustig drie keer rond: recht vooruit, schuin omhoog en schuin omlaag.
-4. Eindig waar je begon. Verplaats onderweg niets.
+1. Turn on the lights. Hang newspapers or sheets of text on bare walls, otherwise the camera measures nothing
+   there.
+2. Choose **Scan a room**. Stand in the middle, 1 to 3 m from the walls, and aim at a corner with things in it.
+3. Walk and turn calmly around three times: straight ahead, angled up and angled down.
+4. End where you started. Do not move anything along the way.
 
-![Plattegrond van een nagebootste kamer](../images/plattegrond.png)
+![Floor plan of a simulated room](../images/en/plattegrond.png)
 
-Op de plattegrond is een zwarte lijn een gemeten wand. Blauw is een opening, zoals een deur. Gestippeld is niet
-als wand gemeten.
+On the floor plan, a black line is a measured wall. Blue is an opening, such as a door. Dashed means it was not
+measured as a wall.
 
-**Schaal.** Meet één wand na. Klopt die niet, vul dan bij **Opnieuw berekenen** de schaalcorrectie in: de
-nagemeten maat gedeeld door de maat op de plattegrond.
+**Scale.** Measure one wall. If it is not right, enter the **Scale correction** under **Recalculate**: the measured
+length divided by the length on the floor plan.
 
-## Met losse opdrachten
+## With separate commands
 
-Geef de opdrachten in de map `workspace`, met de Python-omgeving aan.
+Run the commands in the `workspace` folder, with the Python environment activated.
 
 ```bash
-python ruimte_scannen.py woonkamer
-python ruimte_model.py woonkamer
+python ruimte_scannen.py living_room
+python ruimte_model.py living_room
 ```

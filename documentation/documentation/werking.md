@@ -1,49 +1,50 @@
-# Hoe het werkt
+# How it works
 
-## Van foto's naar model
+## From photos to model
 
-1. **Positie bepalen.** De software herkent de markers en berekent daaruit waar de camera stond.
-2. **Mat en lens kalibreren.** Uit alle beelden samen volgen de brandpuntsafstand, de lensvervorming en de
-   ware ligging van elke marker, ook als het papier bobbelt.
-3. **Vorm meten.** Elk beeld wordt vergeleken met beelden uit een iets andere richting. Hoe verder een punt
-   verschuift, hoe dichterbij het is.
-4. **Verfijnen.** Bij hoge resolutie wordt de diepte per pixel nog eens nauwkeurig bepaald.
-5. **Samenvoegen.** Alle dieptekaarten komen samen in één volume. Het oppervlak daarvan wordt de STL.
+1. **Finding the position.** The software recognises the markers and uses them to work out where the camera was.
+2. **Calibrating the mat and lens.** All images together give the focal length, the lens distortion and the true
+   position of each marker, even if the paper has bumps.
+3. **Measuring the shape.** Each image is compared with images from a slightly different direction. The further a
+   point shifts, the closer it is.
+4. **Refining.** At high resolution, the depth is determined once more, precisely, for each pixel.
+5. **Merging.** All depth maps are combined in one volume. Its surface becomes the STL.
 
-De diepte die de camera zelf berekent is te grof voor kleine objecten, want de twee lenzen staan maar 75 mm uit
-elkaar. Bij een afstand $Z$, brandpunt $f$, lensafstand $B$ en een meetfout van $\Delta d$ pixels is de fout:
+The depth that the camera calculates itself is too coarse for small objects, because the two lenses are only
+75 mm apart. At a distance $Z$, focal length $f$, lens spacing $B$ and a measuring error of $\Delta d$ pixels, the
+error is:
 
 $$
 \Delta Z \approx \frac{Z^2}{f \cdot B} \, \Delta d
 $$
 
-Door beelden te vergelijken die verder uit elkaar gemaakt zijn, wordt $B$ groter en de fout kleiner.
+Comparing images that were taken further apart makes $B$ larger and the error smaller.
 
-## Nauwkeurigheid
+## Accuracy
 
-Gemeten met nagebootste scans, dus onder ideale omstandigheden. Een echt object valt minder nauwkeurig uit.
+Measured with simulated scans, so under ideal conditions. A real object will turn out less accurate.
 
-| Manier | De helft van de punten binnen | 90 % van de punten binnen |
+| Method | Half of the points within | 90% of the points within |
 |---|---|---|
-| Draaiplateau, hoge resolutie | 0,02 mm | 0,15 mm |
-| Draaiplateau, gewone resolutie | 0,17 mm | 0,72 mm |
-| Markermat (groter object) | 0,43 mm | 1,85 mm |
+| Turntable, high resolution | 0.02 mm | 0.15 mm |
+| Turntable, normal resolution | 0.17 mm | 0.72 mm |
+| Marker mat (larger object) | 0.43 mm | 1.85 mm |
 
-![Links tot rechts vijf aanzichten: boven gewone resolutie, onder hoge resolutie](../images/vergelijking.png)
+![Five views from left to right: normal resolution at the top, high resolution at the bottom](../images/vergelijking.png)
 
-*Boven een nagebootst huisje op gewone resolutie. Onder hetzelfde huisje met ribbels van 1 mm, op hoge resolutie.*
+*Top: a simulated house at normal resolution. Bottom: the same house with 1 mm ridges, at high resolution.*
 
-## Bestanden
+## Files
 
-Alle software staat in de map `workspace`.
+All software is in the `workspace` folder.
 
-| Bestand | Wat het doet |
+| File | What it does |
 |---|---|
-| `app.py`, `web/` | De app |
-| `scannen.py`, `hoog.py` | Opnemen met een mat, en op hoge resolutie |
-| `mat.py`, `markermat.py`, `matkalibratie.py` | Markers herkennen, mat printen en kalibreren |
-| `reconstrueer.py`, `meerbeeld.py` | Van beelden naar STL |
-| `scannen_vrij.py`, `reconstrueer_vrij.py`, `volgen.py`, `tafel.py` | Scannen zonder mat |
-| `ruimte_*.py` | Ruimtescanner en plattegrond |
-| `oakd.py`, `cameratest.py` | Aansturen en testen van de camera |
-| `test_*.py` | Tests zonder camera |
+| `app.py`, `web/` | The app |
+| `scannen.py`, `hoog.py` | Capturing with a mat, and at high resolution |
+| `mat.py`, `markermat.py`, `matkalibratie.py` | Recognising markers, printing and calibrating the mat |
+| `reconstrueer.py`, `meerbeeld.py` | From images to STL |
+| `scannen_vrij.py`, `reconstrueer_vrij.py`, `volgen.py`, `tafel.py` | Scanning without a mat |
+| `ruimte_*.py` | Room scanner and floor plan |
+| `oakd.py`, `cameratest.py` | Controlling and testing the camera |
+| `test_*.py` | Tests without a camera |

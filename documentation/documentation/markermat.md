@@ -1,55 +1,55 @@
-# Object met markermat
+# Object with a marker mat
 
-Voor objecten tot 30 × 30 × 30 cm. Het object staat op een geprinte mat en jij loopt er met de camera omheen.
+For objects up to 30 × 30 × 30 cm. The object stands on a printed mat and you walk around it with the camera.
 
-## Mat maken
+## Making the mat
 
-1. Print `markermat.pdf`: 6 vellen A4, liggend, op **100 %**.
-2. Plak de vellen met de papierranden tegen elkaar op een vlakke plaat: 2 naast elkaar en 3 boven elkaar.
-   Op elk vel staat waar het hoort.
-3. [Kalibreer de mat](#mat-kalibreren).
+1. Print `markermat.pdf`: 6 sheets of A4, landscape, at **100%**. The text on the mat is in Dutch.
+2. Stick the sheets on a flat board with the paper edges touching: 2 side by side and 3 above each other. Each
+   sheet says where it belongs.
+3. [Calibrate the mat](#calibrate-mat).
 
-Voor kleine objecten kun je een kleinere mat maken:
+You can make a smaller mat for small objects:
 
 ```bash
 cd workspace
-python markermat.py --kolommen 1 --rijen 2 -o klein.pdf
+python markermat.py --kolommen 1 --rijen 2 -o small.pdf
 ```
 
-Scan daarna met losse opdrachten en geef `--kolommen 1 --rijen 2` ook mee aan `scannen.py`.
+Then scan with separate commands and pass `--kolommen 1 --rijen 2` to `scannen.py` as well.
 
-(mat-kalibreren)=
-## Mat kalibreren
+(calibrate-mat)=
+## Calibrating the mat
 
-Een printer maakt de mat vaak iets te klein of te groot, en dan kloppen de maten van je scan niet. Meet één
-vel na, van zwarte rand tot zwarte rand:
+A printer often makes the mat slightly too small or too large, and then the dimensions of your scan are wrong.
+Measure one sheet, from black edge to black edge:
 
-- **A, breedte:** van de linkerrand van de eerste marker tot de rechterrand van de vijfde. Hoort 258 mm te zijn.
-- **B, hoogte:** van de bovenrand van de bovenste marker tot de onderrand van de onderste. Hoort 150 mm te zijn.
+- **A, width:** from the left edge of the first marker to the right edge of the fifth. Should be 258 mm.
+- **B, height:** from the top edge of the top marker to the bottom edge of the bottom one. Should be 150 mm.
 
-Vul de maten in bij **Mat kalibreren** in de app, of gebruik `python matkalibratie.py 256.5 149`. Elke scan
-onthoudt de kalibratie van dat moment. Print je een nieuwe mat, meet dan opnieuw.
+Enter the measurements under **Calibrate mat** in the app, or use `python matkalibratie.py 256.5 149`. Each scan
+remembers the calibration of that moment. If you print a new mat, measure again.
 
-## Scannen
+## Scanning
 
-1. Zet het object midden op de mat en verplaats het daarna niet meer.
-2. Loop er rustig omheen, op **45 tot 80 cm** afstand.
-3. Maak drie rondes: laag, schuin en hoog.
-4. Houd steeds het hele object en een deel van de mat in beeld.
+1. Put the object in the middle of the mat and do not move it after that.
+2. Walk around it calmly, at a distance of **45 to 80 cm**.
+3. Make three rounds: low, at an angle and high.
+4. Always keep the whole object and part of the mat in view.
 
-## Met losse opdrachten
+## With separate commands
 
-Geef de opdrachten in de map `workspace`, met de Python-omgeving aan.
+Run the commands in the `workspace` folder, with the Python environment activated.
 
 ```bash
-python scannen.py mijn_object
-python reconstrueer.py mijn_object
+python scannen.py my_object
+python reconstrueer.py my_object
 ```
 
-| Optie van `reconstrueer.py` | Betekenis |
+| Option of `reconstrueer.py` | Meaning |
 |---|---|
-| `--voxel 1.5` | Detail in mm; kleiner is fijner en langzamer |
-| `--doos 150` | Kleiner scangebied, voor een klein object |
-| `--onderkant 6` | Snijdt meer weg boven de tafel |
-| `--marker 38.5` | Nagemeten breedte van een marker, zonder kalibratie |
-| `--kalibratie 1` | Gebruikt de nu opgeslagen kalibratie |
+| `--voxel 1.5` | Detail in mm; smaller is finer and slower |
+| `--doos 150` | Smaller scan area, for a small object |
+| `--onderkant 6` | Trims more above the table |
+| `--marker 38.5` | Measured width of a marker, without calibration |
+| `--kalibratie 1` | Uses the calibration that is stored now |

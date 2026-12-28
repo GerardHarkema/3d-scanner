@@ -1,6 +1,6 @@
-# De app
+# The app
 
-Open een terminal in de map van de scanner en start de app:
+Open a terminal in the scanner's folder and start the app:
 
 ::::{tab-set}
 :sync-group: systeem
@@ -14,7 +14,7 @@ cd workspace
 python app.py
 ```
 
-Met `python app.py --snelkoppeling` komt de app in het programmamenu.
+`python app.py --snelkoppeling` adds the app to the application menu.
 :::
 
 :::{tab-item} Windows
@@ -26,43 +26,43 @@ cd workspace
 python app.py
 ```
 
-Laat het zwarte venster open staan zolang je de app gebruikt. Zo maak je een
-[snelkoppeling op het bureaublad](#windows-snelkoppeling).
+Leave the black window open while you use the app. You can also make a
+[shortcut on the desktop](#windows-shortcut).
 :::
 ::::
 
-De app opent in een eigen venster of in je browser. Hij draait alleen op je eigen computer en is niet
-bereikbaar vanaf het netwerk.
+The app opens in its own window or in your browser. It only runs on your own computer and cannot be reached from
+the network. The app starts in Dutch the first time: choose **English** at the bottom left.
 
-## Een scan maken
+## Making a scan
 
-1. Kies **Object scannen** of **Ruimte scannen** en daarna de manier van scannen.
-2. Klik op **Camera starten**. Bovenin staat steeds wat je moet doen.
-3. Start de opname met de knop of de **spatiebalk**.
-4. Klik op **Klaar, maak het model**. Het rekenen duurt enkele minuten.
+1. Choose **Scan an object** or **Scan a room**, and then how you want to scan.
+2. Click **Start camera**. The top of the screen always tells you what to do.
+3. Start capturing with the button or the **space bar**.
+4. Click **Done, build the model**. The calculation takes a few minutes.
 
-![Voorbereiden van een scan op het draaiplateau](../images/app_voorbereiden.png)
+![Preparing a scan on the turntable](../images/en/app_voorbereiden.png)
 
-![Tijdens de opname, met het schijfje rechtsonder](../images/app_opname.png)
+![While capturing, with the disc at the bottom right](../images/en/app_opname.png)
 
-Het schijfje rechtsonder toont van bovenaf waar je al beelden hebt. De buitenste ring is de lage ronde, het
-midden is de hoge. Groen is genoeg, geel is te weinig en grijs is nog niets.
+The disc at the bottom right shows from above where you already have images. The outer ring is the low round, the
+centre is the high one. Green is enough, yellow is too few and grey is nothing yet.
 
-## Het resultaat bekijken
+## Viewing the result
 
-- **3D-model:** slepen draait, scrollen zoomt en slepen met de rechtermuisknop schuift.
-- **Meten:** klik twee punten aan voor de afstand.
-- **Afsnijden op:** snijdt het model op een hoogte door, zodat je erin kijkt.
-- **Beelden:** alle opgenomen foto's. Kijk hier als eerste als een model tegenvalt.
-- **Opnieuw berekenen:** met meer detail, een ander scangebied of een andere onderkant.
+- **3D model:** drag to rotate, scroll to zoom and drag with the right mouse button to pan.
+- **Measure:** click two points to get the distance.
+- **Cut off at:** cuts the model at a height so you can look inside.
+- **Images:** all captured photos. Look here first if a model is disappointing.
+- **Recalculate:** with more detail, a different scan area or a different bottom.
 
-Andere STL- en PLY-bestanden open je door ze in het venster te slepen.
+Open other STL and PLY files by dragging them into the window.
 
-## Taal
+## Language
 
-Linksonder kies je Nederlands of Engels. Een taal toevoegen doe je zo:
+Choose Dutch or English at the bottom left. To add a language:
 
-1. Kopieer in de map `workspace` het bestand `web/talen/en.json` naar bijvoorbeeld `web/talen/de.json`.
-2. Pas `naam` en `opmaak` aan en vertaal de tekst rechts van elke dubbele punt. Laat woorden tussen
-   accolades staan, zoals `{n}`.
-3. Controleer het met `python test_talen.py`.
+1. In the `workspace` folder, copy `web/talen/en.json` to, for example, `web/talen/de.json`.
+2. Change `naam` (the name of the language) and `opmaak` (the format code, such as `de-DE`), and translate the
+   text to the right of each colon. Keep words in braces, such as `{n}`.
+3. Check it with `python test_talen.py`.

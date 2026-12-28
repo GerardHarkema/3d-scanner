@@ -1,21 +1,21 @@
-# Object zonder mat
+# Object without a mat
 
-Handig als je geen printer hebt. De software volgt herkenbare punten in het beeld en gebruikt de
-bewegingssensor (IMU) van de camera. Deze manier is minder nauwkeurig dan scannen met een mat.
+Useful if you have no printer. The software follows recognisable points in the image and uses the motion sensor
+(IMU) of the camera. This method is less accurate than scanning with a mat.
 
-1. Leg een krant of ander druk bedrukt papier plat neer, ongeveer 60 × 60 cm, en zet het object erop.
-2. Kies in de app **Object scannen** en dan **Zonder mat**.
-3. Richt schuin van boven op het object en start de opname.
-4. Loop drie hele rondes: laag, schuin en hoog. Eindig waar je begon.
-5. Zie je *Spoor kwijt*, ga dan terug naar een standpunt waar je net was.
+1. Lay a newspaper or other busily printed paper flat, about 60 × 60 cm, and put the object on it.
+2. In the app, choose **Scan an object** and then **Without mat**.
+3. Point the camera at the object from above at an angle and start capturing.
+4. Walk three full rounds: low, at an angle and high. End where you started.
+5. If you see *Lost track*, go back to a position where you just were.
 
-Een OAK-D Lite zonder IMU werkt ook, maar is gevoeliger voor snelle bewegingen.
+An OAK-D Lite without an IMU also works, but is more sensitive to fast movements.
 
-## Met losse opdrachten
+## With separate commands
 
-Geef de opdrachten in de map `workspace`, met de Python-omgeving aan.
+Run the commands in the `workspace` folder, with the Python environment activated.
 
 ```bash
-python scannen_vrij.py mijn_object
-python reconstrueer_vrij.py mijn_object
+python scannen_vrij.py my_object
+python reconstrueer_vrij.py my_object
 ```

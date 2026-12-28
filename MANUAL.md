@@ -110,7 +110,20 @@ py -V:3.13 -m venv .venv
 pip install -r workspace\requirements.txt
 ```
 
-You do not need a udev rule. All steps are in the [documentation](documentation/en/documentation/installatie.md).
+You do not need a udev rule. All steps are in the [documentation](documentation/documentation/installatie.md).
+
+### Camera software from Luxonis
+
+The `pip install` step above also installs the camera software, DepthAI v3. You do not have to install
+anything else for the scanner. Luxonis, the maker of the camera, has its own instructions (in English):
+
+- [Installing DepthAI v3](https://docs.luxonis.com/software-v3/depthai/) on Linux and Windows.
+- [Connecting the camera over USB](https://docs.luxonis.com/hardware/platform/deploy/usb-deployment-guide): access on Linux, choosing a cable, and what to do if
+  the camera is not found or drops out.
+- [OAK Viewer](https://docs.luxonis.com/software-v3/depthai/tools/oak-viewer): an optional program for Linux and Windows to view the camera image and
+  check that the camera works. Close it before you start the scanner.
+
+Use the DepthAI **v3** pages. Older Luxonis pages describe v2, which does not work with this scanner.
 
 ## 2. Making the mat
 
@@ -215,7 +228,7 @@ the app, choose **Scan an object** and then **On a turntable**.
 4. Move the camera higher and make another round. Do three: low, at an angle and high. The app tells
    you when a round is complete.
 
-The [setup drawings](documentation/en/documentation/opstelling.md) show the camera heights, lighting and
+The [setup drawings](documentation/documentation/opstelling.md) show the camera heights, lighting and
 what a good image looks like.
 
 **High resolution** (on by default)

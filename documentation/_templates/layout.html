@@ -1,23 +1,23 @@
-{#- Taalkeuze in de zijbalk. Nederlands staat in de hoofdmap, Engels met dezelfde bestandsnamen in en/. #}
+{#- Taalkeuze in de zijbalk. Engels staat in de hoofdmap, Nederlands met dezelfde bestandsnamen in nl/. #}
 {%- set zoekpagina = pagename == 'search' %}
-{%- set engels = pagename.startswith('en/') %}
-{%- set basis = pagename[3:] if engels else pagename %}
-{%- set talen = [('nl', 'Nederlands', ''), ('en', 'English', 'en/')] %}
+{%- set engels = not pagename.startswith('nl/') %}
+{%- set basis = pagename if engels else pagename[3:] %}
+{%- set talen = [('en', 'English', ''), ('nl', 'Nederlands', 'nl/')] %}
 {%- set project = 'OAK-D 3D-scanner' %}
 {%- if engels %}
   {%- set language = 'en' %}
-  {%- set root_doc = 'en/index' %}
-  {%- set master_doc = 'en/index' %}
   {%- set docstitle = 'OAK-D 3D-scanner documentation' %}
   {#- de teksten van het thema zijn van zichzelf Engels #}
   {%- macro _(tekst) %}{{ tekst }}{% endmacro %}
   {%- macro gettext(tekst) %}{{ (tekst % kwargs if kwargs else tekst)|safe }}{% endmacro %}
 {%- else %}
+  {%- set root_doc = 'nl/index' %}
+  {%- set master_doc = 'nl/index' %}
   {%- set docstitle = 'OAK-D 3D-scanner documentatie' %}
 {%- endif %}
 {#- vorige en volgende blijven binnen dezelfde taal #}
-{%- if next and not engels and 'en/' in next.link %}{% set next = None %}{% endif %}
-{%- if prev and engels and prev.link.startswith('../../') %}{% set prev = None %}{% endif %}
+{%- if next and engels and 'nl/' in next.link %}{% set next = None %}{% endif %}
+{%- if prev and not engels and prev.link.startswith('../../') %}{% set prev = None %}{% endif %}
 {%- extends "!layout.html" %}
 
 {%- block extrahead %}
@@ -43,7 +43,7 @@
      {%- if (code == 'en') == engels %} aria-current="true"{% endif %}>{{ naam }}</a>
   {%- endfor %}
 </div>
-{%- if engels %}<input type="hidden" name="taal" value="en" form="rtd-search-form" />{% endif %}
+{%- if not engels %}<input type="hidden" name="taal" value="nl" form="rtd-search-form" />{% endif %}
 {%- endblock %}
 
 {#- index.rst heeft per taal een eigen inhoudsopgave; toon alleen die van deze taal #}
@@ -53,7 +53,7 @@
 {%- set delen = delen.split('<p class="caption"') %}
 {%- for code, naam, map in talen %}
 {%- if zoekpagina or (code == 'en') == engels %}
-<div data-menu="{{ code }}"{% if zoekpagina and code != 'nl' %} hidden{% endif %}>{{ ('<p class="caption"' + delen[loop.index])|safe }}</div>
+<div data-menu="{{ code }}"{% if zoekpagina and code != 'en' %} hidden{% endif %}>{{ ('<p class="caption"' + delen[loop.index])|safe }}</div>
 {%- endif %}
 {%- endfor %}
 {%- endblock %}
@@ -64,31 +64,29 @@
   // één zoekpagina voor alle talen: toon alleen treffers en teksten in de gekozen taal
   (function () {
     const adres = new URLSearchParams(location.search);
-    const engels = adres.get('taal') === 'en';
+    const engels = adres.get('taal') !== 'nl';
     document.querySelectorAll('[data-taal]').forEach(a => {
-      if (a.dataset.taal === 'en') adres.set('taal', 'en'); else adres.delete('taal');
+      if (a.dataset.taal === 'nl') adres.set('taal', 'nl'); else adres.delete('taal');
       a.href = '?' + adres;
       a.toggleAttribute('aria-current', (a.dataset.taal === 'en') === engels);
     });
     const zoek = Search._performSearch;
-    Search._performSearch = (...a) => zoek(...a).filter(r => r[0].startsWith('en/') === engels);
-    if (!engels) {
-      // In de Nederlandse vertaling van Sphinx is deze zin leeg en klopt de keuze van het meervoud niet
-      Documentation.PLURAL_EXPR = n => n === 1 ? 0 : 1;
-      Documentation.TRANSLATIONS['Search finished, found one page matching the search query.'] =
-        ['Zoeken voltooid: 1 resultaat.', 'Zoeken voltooid: ${resultCount} resultaten.'];
-      return;
-    }
-    document.documentElement.lang = 'en';
-    document.title = 'Search — OAK-D 3D-scanner documentation';
-    Documentation.TRANSLATIONS = {};
-    document.querySelectorAll('[data-menu]').forEach(m => { m.hidden = m.dataset.menu !== 'en'; });
-    document.querySelectorAll('.wy-side-nav-search > a, .wy-nav-top a, .wy-breadcrumbs a').forEach(a => { a.href = 'en/index.html'; });
-    document.querySelector('.wy-breadcrumbs .active').textContent = 'Search';
+    Search._performSearch = (...a) => zoek(...a).filter(r => r[0].startsWith('nl/') !== engels);
+    const titel = engels ? 'Search' : 'Zoeken';
+    document.title = titel + (engels ? ' — OAK-D 3D-scanner documentation' : ' — OAK-D 3D-scanner documentatie');
+    document.querySelector('.wy-breadcrumbs .active').textContent = titel;
+    if (engels) { Documentation.TRANSLATIONS = {}; return; }
+    // In de Nederlandse vertaling van Sphinx is deze zin leeg en klopt de keuze van het meervoud niet
+    Documentation.PLURAL_EXPR = n => n === 1 ? 0 : 1;
+    Documentation.TRANSLATIONS['Search finished, found one page matching the search query.'] =
+      ['Zoeken voltooid: 1 resultaat.', 'Zoeken voltooid: ${resultCount} resultaten.'];
+    document.documentElement.lang = 'nl';
+    document.querySelectorAll('[data-menu]').forEach(m => { m.hidden = m.dataset.menu !== 'nl'; });
+    document.querySelectorAll('.wy-side-nav-search > a, .wy-nav-top a, .wy-breadcrumbs a').forEach(a => { a.href = 'nl/index.html'; });
     const veld = document.querySelector('#rtd-search-form [name=q]');
-    veld.placeholder = 'Search docs';
-    veld.setAttribute('aria-label', 'Search docs');
-    veld.insertAdjacentHTML('afterend', '<input type="hidden" name="taal" value="en">');
+    veld.placeholder = 'Zoek in documentatie';
+    veld.setAttribute('aria-label', 'Zoek in documentatie');
+    veld.insertAdjacentHTML('afterend', '<input type="hidden" name="taal" value="nl">');
   })();
 </script>
 {%- endif %}
