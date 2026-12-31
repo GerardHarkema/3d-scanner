@@ -1,0 +1,35 @@
+BeginElementMap v1
+46 PostfixCount 3
+Edge
+Face
+Vertex
+
+MapCount 1
+
+ElementMap 1 46 3
+
+Edge
+
+ChildCount 2
+1 0 12 1915 0 ;:H77b,E 0
+1 12 12 1916 0 ;:H77c,E 0
+
+NameCount 0
+
+Face
+
+ChildCount 2
+1 0 6 1915 0 ;:H77b,F 0
+1 6 6 1916 0 ;:H77c,F 0
+
+NameCount 0
+
+Vertex
+
+ChildCount 2
+1 0 8 1915 0 ;:H77b,V 0
+1 8 8 1916 0 ;:H77c,V 0
+
+NameCount 0
+
+EndMap

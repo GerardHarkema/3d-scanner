@@ -1,0 +1,96 @@
+BeginElementMap v1
+39 PostfixCount 23
+Edge
+Face
+Vertex
+;:H76a,E
+;:G(Face2;K-1;:H76b:4,F);CUT;:H76a:1c,V
+;:M;CUT;:H76a:7,E
+;:G(Face3;K-1;:H76b:4,F);CUT;:H76a:1c,V
+;:G(Face5;K-1;:H76b:4,F);CUT;:H76a:1c,V
+;:G(Face6;K-1;:H76a:4,F);CUT;:H76b:1c,V
+;:M;CUT;:H76b:7,E
+;:G(Face4;K-1;:H76a:4,F);CUT;:H76b:1c,V
+;:G(Face1;K-1;:H76a:4,F);CUT;:H76b:1c,V
+;:G2(Face3;K-2;:H76b:4,F);CUT;:H76a:1d,E
+;:G3(Face5;K-2;:H76b:4,F);CUT;:H76a:1d,E
+;:M;CUT;:H76a:7,F
+;:H76a,F
+;:M;CUT;:H76b:7,F
+;:G2(Face2;K-2;:H76b:4,F);CUT;:H76a:1d,E
+;:G3(Face5;K-3;:H76b:4,F);CUT;:H76a:1d,E
+;:G2(Face2;K-3;:H76b:4,F);CUT;:H76a:1d,E
+;:G3(Face3;K-3;:H76b:4,F);CUT;:H76a:1d,E
+;:H76a,V
+;:H76b,V
+
+MapCount 1
+
+ElementMap 1 39 3
+
+Edge
+
+ChildCount 0
+
+NameCount 22
+0
+:1.2.6 0
+:2.1.d 0
+:2.1.e 0
+:1.3.6 0
+:1.4.4 0
+:1.1.4 0
+:2.6.15 0
+:2.6.14 0
+:1.c.6 0
+:1.6.4 0
+:1.a.4 0
+:1.9.a 0
+:1.5.a 0
+:2.4.13 0
+:1.8.a 0
+:1.7.4 0
+:2.4.12 0
+:1.b.4 0
+:1.8.4 0
+:1.9.4 0
+:1.5.4 0
+
+Face
+
+ChildCount 0
+
+NameCount 10
+0
+:2.1.f 0
+:2.6.f 0
+:2.3.11 0
+:2.5.11 0
+:2.4.f 0
+:2.5.10 0
+:2.3.10 0
+:2.2.11 0
+:2.2.10 0
+
+Vertex
+
+ChildCount 0
+
+NameCount 15
+0
+:3.1.16 0
+:1.2.7 0
+:1.9.c 0
+:1.3.8 0
+:3.4.16 0
+:3.2.16 0
+:1.5.9 0
+:1.c.5 0
+:3.7.16 0
+:3.5.16 0
+:3.6.17 0
+:1.8.b 0
+:3.8.16 0
+:3.6.16 0
+
+EndMap

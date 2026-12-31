@@ -1,0 +1,1915 @@
+BeginElementMap v1
+16 PostfixCount 553
+Edge
+Face
+Vertex
+;:G;XTR;:H711:7,E;:H712,E;:G#3ad;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:M;CUT;:H714:7,E
+;:H711,V;:H712,V;:H714,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3af;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3ae;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3b0;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3b1;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3b2;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3b4;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3b3;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3b5;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3b6;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#353;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3b7;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3b8;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3b9;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#352;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#355;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#354;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3a3;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3a2;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3a4;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3a5;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3a6;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3a7;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3a8;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3aa;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3a9;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3ab;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3ac;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3d9;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#363;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#362;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#365;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#364;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3cf;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3ce;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3d0;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3d1;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3d3;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3d2;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3d4;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3d5;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3d7;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3d6;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3d8;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3e5;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3e6;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3e8;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3e7;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3e9;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3ea;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3eb;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3ed;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3ec;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3ee;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#367;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3ef;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3f0;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3f1;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#366;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#369;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#368;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3db;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3da;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3dc;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3dd;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3de;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3e0;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3df;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3e1;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3e2;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3e4;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3e3;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#36f;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#36e;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#370;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#371;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#35b;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#35a;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#35c;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#35d;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#33f;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#33e;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#340;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#341;CUT;:H714:b,V
+;:G;XTR;:H711:7,F;:H712,F;:M;CUT;:H714:7,F
+;:H711,E;:H712,E;:H714,E
+;:H711,F;:H712,F;:H714,F
+;:G;XTR;:H711:7,E;:H712,E;:G#357;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#356;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#359;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#358;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3bb;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3ba;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3bc;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3bd;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3bf;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3be;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3c0;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3c1;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#387;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#347;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#346;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#349;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#348;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#37d;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#37c;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#37e;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#37f;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#380;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#381;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#382;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#384;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#383;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#385;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#386;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#343;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#342;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#345;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#344;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#373;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#372;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#374;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#375;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#376;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#377;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#379;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#378;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#37a;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#37b;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#393;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#34b;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#34a;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#34d;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#34c;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#389;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#388;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#38a;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#38b;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#38c;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#38d;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#38e;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#38f;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#391;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#390;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#392;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#39e;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3a0;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3a1;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#34f;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#34e;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#351;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#350;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#395;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#394;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#396;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#397;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#398;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#399;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#39a;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#39b;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#39c;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#39d;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#39f;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3fd;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#36b;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#36a;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#36d;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#36c;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3f3;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3f2;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3f4;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3f5;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3f7;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3f6;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3f8;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3f9;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3fb;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3fa;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3fc;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3cd;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#35f;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#35e;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#361;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#360;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3c3;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3c2;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3c4;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3c5;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3c6;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3c7;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3c8;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3c9;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3ca;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3cb;CUT;:H714:b,V
+;:G;XTR;:H711:7,E;:H712,E;:G#3cc;CUT;:H714:b,V
+;:M;CMN;:H6ff:7,E;:H6fe,E
+;:M;CMN;:H6ff:7,E;:G#333;CUT;:H6fe:b,V
+;:M;CMN;:H6ff:7,E;:G10#324;CUT;:H6fe:d,V
+;:M;CMN;:H6ff:7,E;:G11#338;CUT;:H6fe:d,V
+;:M;CMN;:H6ff:7,E;:G12#327;CUT;:H6fe:d,V
+;:M;CMN;:H6ff:7,E;:G2#32c;CUT;:H6fe:c,V
+;:M;CMN;:H6ff:7,E;:G3#330;CUT;:H6fe:c,V
+;:M;CMN;:H6ff:7,E;:G4#32f;CUT;:H6fe:c,V
+;:M;CMN;:H6ff:7,E;:G5#337;CUT;:H6fe:c,V
+;:M;CMN;:H6ff:7,E;:G6#328;CUT;:H6fe:c,V
+;:M;CMN;:H6ff:7,E;:G7#334;CUT;:H6fe:c,V
+;:M;CMN;:H6ff:7,E;:G8#32b;CUT;:H6fe:c,V
+;:M;CMN;:H6ff:7,E;:G9#33b;CUT;:H6fe:c,V
+;:M;CMN;:H6ff:7,E;:M2;CUT;:H6fe:8,E
+;:M;CMN;:H6ff:7,E;:M3;CUT;:H6fe:8,E
+;:M;CMN;:H6ff:7,E;:M4;CUT;:H6fe:8,E
+;:M;CMN;:H6ff:7,E;:M5;CUT;:H6fe:8,E
+;:M;CMN;:H6ff:7,E;:M6;CUT;:H6fe:8,E
+;:M;CMN;:H6ff:7,E;:M7;CUT;:H6fe:8,E
+;:M;CMN;:H6ff:7,E;:M;CUT;:H6fe:7,E
+;:H700,E;:M;CUT;:H714:7,E
+;:H701,E;:M;CUT;:H714:7,E
+;:H702,E;:M;CUT;:H714:7,E
+;:H703,E;:M;CUT;:H714:7,E
+;:H704,E;:M;CUT;:H714:7,E
+;:H705,E;:M;CUT;:H714:7,E
+;:H706,E;:G#33c;CUT;:H714:b,V
+;:H706,E;:M;CUT;:H714:7,E
+;:H707,E;:G#33d;CUT;:H714:b,V
+;:H707,E;:M;CUT;:H714:7,E
+;:G(Edge11;K-1;:H6ff:4,E);CMN;:H6fd:1d,V;:H6fe,V
+;:G2(Edge11;K-2;:H6ff:4,E);CMN;:H6fd:1e,V;:H6fe,V
+;:H708,E;:H70a,E;:G#332;CUT;:H714:b,V
+;:H708,E;:H70a,E;:G2#32d;CUT;:H714:c,V
+;:H708,E;:H70a,E;:M;CUT;:H714:7,E
+;:H70b,E;:H70d,E;:G#336;CUT;:H714:b,V
+;:H70b,E;:H70d,E;:G2#329;CUT;:H714:c,V
+;:H70b,E;:H70d,E;:M;CUT;:H714:7,E
+;:H70e,E;:H710,E;:G#33a;CUT;:H714:b,V
+;:H70e,E;:H710,E;:G2#325;CUT;:H714:c,V
+;:H70e,E;:H710,E;:M;CUT;:H714:7,E
+;:M;CMN;:H6fd:7,E;:H6fe,E
+;:M;CUT;:H709:7,E;:H70a,E;:G#331;CUT;:H714:b,V
+;:M;CUT;:H709:7,E;:H70a,E;:G2#32e;CUT;:H714:c,V
+;:M;CUT;:H709:7,E;:H70a,E;:M;CUT;:H714:7,E
+;:M;CUT;:H70c:7,E;:H70d,E;:G#335;CUT;:H714:b,V
+;:M;CUT;:H70c:7,E;:H70d,E;:G2#32a;CUT;:H714:c,V
+;:M;CUT;:H70c:7,E;:H70d,E;:M;CUT;:H714:7,E
+;:M;CUT;:H70f:7,E;:H710,E;:G#339;CUT;:H714:b,V
+;:M;CUT;:H70f:7,E;:H710,E;:G2#326;CUT;:H714:c,V
+;:M;CUT;:H70f:7,E;:H710,E;:M;CUT;:H714:7,E
+;:G(Edge12;K-1;:H6ff:4,E);CMN;:H6fd:1d,V;:H6fe,V
+;:G2(Edge12;K-2;:H6ff:4,E);CMN;:H6fd:1e,V;:H6fe,V
+;:H700,E;:H714,E
+;:H701,E;:H714,E
+;:H702,E;:H714,E
+;:H703,E;:H714,E
+;:H704,E;:H714,E
+;:H705,E;:H714,E
+;:H706,E;:H714,E
+;:H707,E;:H714,E
+;:G(Face4;K-1;:H6ff:4,F);CMN;:H6fd:1c,E;:H6fe,E
+;:G2(Face4;K-2;:H6ff:4,F);CMN;:H6fd:1d,E;:H6fe,E
+;:H700,F;:M;CUT;:H714:7,F
+;:H701,F;:M;CUT;:H714:7,F
+;:H702,F;:M;CUT;:H714:7,F
+;:H703,F;:M;CUT;:H714:7,F
+;:H704,F;:M;CUT;:H714:7,F
+;:H705,F;:M;CUT;:H714:7,F
+;:H706,F;:M;CUT;:H714:7,F
+;:H707,F;:M;CUT;:H714:7,F
+;:H708,F;:H70a,F;:M;CUT;:H714:7,F
+;:H70b,F;:H70d,F;:M;CUT;:H714:7,F
+;:H70e,F;:H710,F;:M;CUT;:H714:7,F
+;:M;CMN;:H6fd:7,F;:H6fe,F
+;:M;CUT;:H709:7,F;:H70a,F;:M;CUT;:H714:7,F
+;:M;CUT;:H70c:7,F;:H70d,F;:M;CUT;:H714:7,F
+;:M;CUT;:H70f:7,F;:H710,F;:M;CUT;:H714:7,F
+;:M(Face5;:H6ff,F);CMN;:H6fd:16,F;:M;CUT;:H6fe:7,F
+;:M;CUT;:H708:7,F;:H70a,F;:M;CUT;:H714:7,F
+;:M;CUT;:H70b:7,F;:H70d,F;:M;CUT;:H714:7,F
+;:M;CUT;:H70e:7,F;:H710,F;:M;CUT;:H714:7,F
+;:H700,F;:H714,F
+;:H701,F;:H714,F
+;:H702,F;:H714,F
+;:H703,F;:H714,F
+;:H704,F;:H714,F
+;:H705,F;:H714,F
+;:H706,F;:H714,F
+;:H707,F;:H714,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G193#296;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G194#297;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G195#294;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G196#295;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G197#25e;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G198#293;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G199#277;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G200#27a;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G201#279;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G202#278;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G203#2e0;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G204#2e1;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G205#2e2;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G206#2e3;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G207#2e4;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G208#2e5;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G209#2e6;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G210#2e7;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G211#267;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G212#26a;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G213#269;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G214#268;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G215#2a2;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G216#2a3;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G217#2a4;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G218#2a5;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G219#2a6;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G220#2a7;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G221#2a8;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G222#2a9;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G223#2aa;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G224#2ab;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G225#2ac;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G226#2ad;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G227#263;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G228#266;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G229#265;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G230#264;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G231#298;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G232#299;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G233#29a;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G234#29b;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G235#29c;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G236#29d;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G237#29e;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G238#29f;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G239#2a0;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G240#2a1;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G241#26b;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G242#26e;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G243#26d;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G244#26c;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G245#2ae;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G246#2af;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G247#2b0;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G248#2b1;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G249#2b2;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G250#2b3;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G251#2b4;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G252#2b5;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G253#2b6;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G254#2b7;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G255#2b8;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G256#2b9;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G257#26f;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G258#272;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G259#271;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G260#270;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G261#2ba;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G262#2bb;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G263#2bc;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G264#2bd;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G265#2be;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G266#2bf;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G267#2c0;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G268#2c1;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G269#2c2;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G270#2c3;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G271#2c4;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G272#2c5;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G273#2c6;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G274#2c7;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G275#28b;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G276#28e;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G277#28d;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G278#28c;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G279#318;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G280#319;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G281#31a;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G282#31b;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G283#31c;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G284#31d;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G285#31e;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G286#31f;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G287#320;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G288#321;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G289#322;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G290#323;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G291#27f;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G292#282;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G293#281;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G294#280;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G295#2e8;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G296#2e9;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G297#2ea;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G298#2eb;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G299#2ec;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G300#2ed;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G301#2ee;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G302#2ef;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G303#2f0;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G304#2f1;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G305#2f2;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G306#2f3;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G307#273;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G308#276;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G309#275;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G310#274;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G311#2c8;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G312#2c9;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G313#2ca;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G314#2cb;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G315#2cc;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G316#2cd;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G317#2ce;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G318#2cf;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G319#2d0;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G320#2d1;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G321#2d2;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G322#2d3;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G323#2d4;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G324#2d5;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G325#2d6;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G326#2d7;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G327#2d8;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G328#2d9;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G329#2da;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G330#2db;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G331#2dc;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G332#2dd;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G333#2de;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G334#2df;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G335#283;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G336#286;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G337#285;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G338#284;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G339#2f4;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G340#2f5;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G341#2f6;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G342#2f7;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G343#2f8;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G344#2f9;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G345#2fa;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G346#2fb;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G347#2fc;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G348#2fd;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G349#2fe;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G350#2ff;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G351#287;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G352#28a;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G353#289;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G354#288;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G355#300;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G356#301;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G357#302;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G358#303;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G359#304;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G360#305;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G361#306;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G362#307;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G363#308;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G364#309;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G365#30a;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G366#30b;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G367#30c;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G368#30d;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G369#30e;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G370#30f;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G371#310;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G372#311;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G373#312;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G374#313;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G375#314;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G376#315;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G377#316;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G378#317;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G379#28f;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G380#290;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G381#291;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G382#292;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G383#27b;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G384#27c;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G385#27d;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G386#27e;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G387#25f;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G388#260;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G389#261;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:G390#262;CUT;:H6fe:e,E
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M10;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M11;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M12;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M13;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M14;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M15;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M16;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M17;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M18;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M19;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M20;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M21;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M22;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M23;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M24;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M25;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M26;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M27;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M28;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M29;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M2;CUT;:H6fe:8,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M30;CUT;:H6fe:9,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M3;CUT;:H6fe:8,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M4;CUT;:H6fe:8,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M5;CUT;:H6fe:8,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M6;CUT;:H6fe:8,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M7;CUT;:H6fe:8,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M8;CUT;:H6fe:8,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M9;CUT;:H6fe:8,F
+;:M(Face6;:H6ff,F);CMN;:H6fd:16,F;:M;CUT;:H6fe:7,F
+;:M;CMN;:H6ff:7,F;:G15#25c;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G16#25d;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G17#255;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G18#250;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G19#254;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G20#251;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G21#253;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G22#252;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G23#258;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G24#24d;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G25#257;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G26#24e;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G27#256;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G28#24f;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G29#25b;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G30#24a;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G31#25a;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G32#24b;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G33#259;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:G34#24c;CUT;:H6fe:d,E
+;:M;CMN;:H6ff:7,F;:M;CUT;:H6fe:7,F
+;:H700,V;:M;CUT;:H714:7,V
+;:H701,V;:M;CUT;:H714:7,V
+;:H702,V;:M;CUT;:H714:7,V
+;:H703,V;:M;CUT;:H714:7,V
+;:H704,V;:M;CUT;:H714:7,V
+;:H705,V;:M;CUT;:H714:7,V
+;:H700,V;:H714,V
+;:H701,V;:H714,V
+;:H702,V;:H714,V
+;:H703,V;:H714,V
+;:H704,V;:H714,V
+;:H705,V;:H714,V
+;:H706,V;:H714,V
+;:H707,V;:H714,V
+
+MapCount 1
+
+ElementMap 1 16 3
+
+Edge
+
+ChildCount 0
+
+NameCount 643
+0
+:1.2.f2 0
+:2.1.107 0
+:1.3.f2 0
+:2.1.106 0
+:1.b.c9 0
+:1.2.e1 0
+:1.2.e0 0
+:1.2.dd 0
+:1.2.de 0
+:1.2.e2 0
+:1.2.df 0
+:1.c.db 0
+:2.4.216.24a 0
+:2.4.218.24b 0
+:2.4.21a.24c 0
+:1.c.da 0
+:2.4.210.24d 0
+:2.4.212.24e 0
+:2.4.214.24f 0
+:1.c.d9 0
+:2.4.20a.250 0
+:2.4.20c.251 0
+:2.4.20e.252 0
+:1.c.d8 0
+:2.4.20d.253 0
+:2.4.20b.254 0
+:2.4.209.255 0
+:1.c.d7 0
+:2.4.213.256 0
+:2.4.211.257 0
+:2.4.20f.258 0
+:1.c.d6 0
+:2.4.219.259 0
+:2.4.217.25a 0
+:2.4.215.25b 0
+:1.c.dc 0
+:2.4.207.25c 0
+:2.4.208.25d 0
+:2.3.127.25e 0
+:2.3.1e5.36.25f 0
+:2.3.1e6.36.260 0
+:2.3.1e7.36.261 0
+:2.3.1e8.36.262 0
+:2.3.145.22.263 0
+:2.3.148.22.264 0
+:2.3.147.22.265 0
+:2.3.146.22.266 0
+:2.3.135.20.267 0
+:2.3.138.20.268 0
+:2.3.137.20.269 0
+:2.3.136.20.26a 0
+:2.3.153.24.26b 0
+:2.3.156.24.26c 0
+:2.3.155.24.26d 0
+:2.3.154.24.26e 0
+:2.3.163.26.26f 0
+:2.3.166.26.270 0
+:2.3.165.26.271 0
+:2.3.164.26.272 0
+:2.3.195.2c.273 0
+:2.3.198.2c.274 0
+:2.3.197.2c.275 0
+:2.3.196.2c.276 0
+:2.3.129.1e.277 0
+:2.3.12c.1e.278 0
+:2.3.12b.1e.279 0
+:2.3.12a.1e.27a 0
+:2.3.1e1.34.27b 0
+:2.3.1e2.34.27c 0
+:2.3.1e3.34.27d 0
+:2.3.1e4.34.27e 0
+:2.3.185.2a.27f 0
+:2.3.188.2a.280 0
+:2.3.187.2a.281 0
+:2.3.186.2a.282 0
+:2.3.1b1.2e.283 0
+:2.3.1b4.2e.284 0
+:2.3.1b3.2e.285 0
+:2.3.1b2.2e.286 0
+:2.3.1c1.30.287 0
+:2.3.1c4.30.288 0
+:2.3.1c3.30.289 0
+:2.3.1c2.30.28a 0
+:2.3.175.28.28b 0
+:2.3.178.28.28c 0
+:2.3.177.28.28d 0
+:2.3.176.28.28e 0
+:2.3.1dd.32.28f 0
+:2.3.1de.32.290 0
+:2.3.1df.32.291 0
+:2.3.1e0.32.292 0
+:1.1.e1 0
+:1.3.102 0
+:1.1.e0 0
+:1.3.101 0
+:1.1.dd 0
+:1.3.fe 0
+:1.1.de 0
+:1.3.ff 0
+:1.1.e2 0
+:1.3.103 0
+:1.1.df 0
+:1.3.100 0
+:1.2.f1 0
+:1.2.fb 0
+:2.3.128.293 0
+:2.3.125.294 0
+:1.2.ee 0
+:1.2.f8 0
+:2.3.126.295 0
+:2.3.123.296 0
+:1.2.eb 0
+:1.2.f5 0
+:2.3.124.297 0
+:1.1.e4 0
+:1.3.104 0
+:1.1.e6 0
+:1.3.105 0
+$#36:1.5b 0
+$#1b:2.5 0
+$#1b:1.5 0
+$#36:2.5b 0
+$#1b:3.5 0
+$#36:3.5b 0
+$#1b:4.5 0
+$#36:4.5b 0
+$#22:1.5b 0
+$#7:2.5 0
+$#7:1.5 0
+$#22:4.5b 0
+$#7:4.5 0
+$#22:3.5b 0
+$#7:3.5 0
+$#22:2.5b 0
+$#20:1.5b 0
+$#5:2.5 0
+$#5:1.5 0
+$#20:4.5b 0
+$#5:4.5 0
+$#20:3.5b 0
+$#5:3.5 0
+$#20:2.5b 0
+$#24:1.5b 0
+$#9:2.5 0
+$#9:1.5 0
+$#24:4.5b 0
+$#9:4.5 0
+$#24:3.5b 0
+$#9:3.5 0
+$#24:2.5b 0
+$#26:1.5b 0
+$#b:2.5 0
+$#b:1.5 0
+$#26:4.5b 0
+$#b:4.5 0
+$#26:3.5b 0
+$#b:3.5 0
+$#26:2.5b 0
+$#2c:1.5b 0
+$#11:2.5 0
+$#11:1.5 0
+$#2c:4.5b 0
+$#11:4.5 0
+$#2c:3.5b 0
+$#11:3.5 0
+$#2c:2.5b 0
+$#1e:1.5b 0
+$#3:2.5 0
+$#3:1.5 0
+$#1e:4.5b 0
+$#3:4.5 0
+$#1e:3.5b 0
+$#3:3.5 0
+$#1e:2.5b 0
+$#34:1.5b 0
+$#19:2.5 0
+$#19:1.5 0
+$#34:2.5b 0
+$#19:3.5 0
+$#34:3.5b 0
+$#19:4.5 0
+$#34:4.5b 0
+$#2a:1.5b 0
+$#f:2.5 0
+$#f:1.5 0
+$#2a:4.5b 0
+$#f:4.5 0
+$#2a:3.5b 0
+$#f:3.5 0
+$#2a:2.5b 0
+$#2e:1.5b 0
+$#13:2.5 0
+$#13:1.5 0
+$#2e:4.5b 0
+$#13:4.5 0
+$#2e:3.5b 0
+$#13:3.5 0
+$#2e:2.5b 0
+$#30:1.5b 0
+$#15:2.5 0
+$#15:1.5 0
+$#30:4.5b 0
+$#15:4.5 0
+$#30:3.5b 0
+$#15:3.5 0
+$#30:2.5b 0
+$#28:1.5b 0
+$#d:2.5 0
+$#d:1.5 0
+$#28:4.5b 0
+$#d:4.5 0
+$#28:3.5b 0
+$#d:3.5 0
+$#28:2.5b 0
+$#32:1.5b 0
+$#17:2.5 0
+$#17:1.5 0
+$#32:2.5b 0
+$#17:3.5 0
+$#32:3.5b 0
+$#17:4.5 0
+$#32:4.5b 0
+$#22:5.5b 0
+$#22:6.5b 0
+$#22:7.5b 0
+$#22:8.5b 0
+$#22:9.5b 0
+$#22:a.5b 0
+$#22:b.5b 0
+$#22:c.5b 0
+$#22:d.5b 0
+$#22:e.5b 0
+$#20:5.5b 0
+$#20:6.5b 0
+$#20:7.5b 0
+$#20:8.5b 0
+$#20:9.5b 0
+$#20:a.5b 0
+$#20:b.5b 0
+$#20:c.5b 0
+$#20:d.5b 0
+$#20:e.5b 0
+$#20:f.5b 0
+$#20:10.5b 0
+$#24:5.5b 0
+$#24:6.5b 0
+$#24:7.5b 0
+$#24:8.5b 0
+$#24:9.5b 0
+$#24:a.5b 0
+$#24:b.5b 0
+$#24:c.5b 0
+$#24:d.5b 0
+$#24:e.5b 0
+$#24:f.5b 0
+$#24:10.5b 0
+$#26:5.5b 0
+$#26:6.5b 0
+$#26:7.5b 0
+$#26:8.5b 0
+$#26:9.5b 0
+$#26:a.5b 0
+$#26:b.5b 0
+$#26:c.5b 0
+$#26:d.5b 0
+$#26:e.5b 0
+$#26:f.5b 0
+$#26:10.5b 0
+$#26:11.5b 0
+$#26:12.5b 0
+$#2c:5.5b 0
+$#2c:6.5b 0
+$#2c:7.5b 0
+$#2c:8.5b 0
+$#2c:9.5b 0
+$#2c:a.5b 0
+$#2c:b.5b 0
+$#2c:c.5b 0
+$#2c:d.5b 0
+$#2c:e.5b 0
+$#2c:f.5b 0
+$#2c:10.5b 0
+$#2c:11.5b 0
+$#2c:12.5b 0
+$#2c:13.5b 0
+$#2c:14.5b 0
+$#2c:15.5b 0
+$#2c:16.5b 0
+$#2c:17.5b 0
+$#2c:18.5b 0
+$#2c:19.5b 0
+$#2c:1a.5b 0
+$#2c:1b.5b 0
+$#2c:1c.5b 0
+$#1e:5.5b 0
+$#1e:6.5b 0
+$#1e:7.5b 0
+$#1e:8.5b 0
+$#1e:9.5b 0
+$#1e:a.5b 0
+$#1e:b.5b 0
+$#1e:c.5b 0
+$#2a:5.5b 0
+$#2a:6.5b 0
+$#2a:7.5b 0
+$#2a:8.5b 0
+$#2a:9.5b 0
+$#2a:a.5b 0
+$#2a:b.5b 0
+$#2a:c.5b 0
+$#2a:d.5b 0
+$#2a:e.5b 0
+$#2a:f.5b 0
+$#2a:10.5b 0
+$#2e:5.5b 0
+$#2e:6.5b 0
+$#2e:7.5b 0
+$#2e:8.5b 0
+$#2e:9.5b 0
+$#2e:a.5b 0
+$#2e:b.5b 0
+$#2e:c.5b 0
+$#2e:d.5b 0
+$#2e:e.5b 0
+$#2e:f.5b 0
+$#2e:10.5b 0
+$#30:5.5b 0
+$#30:6.5b 0
+$#30:7.5b 0
+$#30:8.5b 0
+$#30:9.5b 0
+$#30:a.5b 0
+$#30:b.5b 0
+$#30:c.5b 0
+$#30:d.5b 0
+$#30:e.5b 0
+$#30:f.5b 0
+$#30:10.5b 0
+$#30:11.5b 0
+$#30:12.5b 0
+$#30:13.5b 0
+$#30:14.5b 0
+$#30:15.5b 0
+$#30:16.5b 0
+$#30:17.5b 0
+$#30:18.5b 0
+$#30:19.5b 0
+$#30:1a.5b 0
+$#30:1b.5b 0
+$#30:1c.5b 0
+$#28:5.5b 0
+$#28:6.5b 0
+$#28:7.5b 0
+$#28:8.5b 0
+$#28:9.5b 0
+$#28:a.5b 0
+$#28:b.5b 0
+$#28:c.5b 0
+$#28:d.5b 0
+$#28:e.5b 0
+$#28:f.5b 0
+$#28:10.5b 0
+$#7:6.5 0
+:2.3.149.22.298 0
+$#7:5.5 0
+$#7:7.5 0
+:2.3.14a.22.299 0
+$#7:8.5 0
+:2.3.14b.22.29a 0
+$#7:9.5 0
+:2.3.14c.22.29b 0
+$#7:a.5 0
+:2.3.14d.22.29c 0
+:2.3.14e.22.29d 0
+$#7:c.5 0
+:2.3.14f.22.29e 0
+$#7:b.5 0
+$#7:d.5 0
+:2.3.150.22.29f 0
+$#7:e.5 0
+:2.3.151.22.2a0 0
+:2.3.152.22.2a1 0
+$#5:6.5 0
+:2.3.139.20.2a2 0
+$#5:5.5 0
+$#5:7.5 0
+:2.3.13a.20.2a3 0
+$#5:8.5 0
+:2.3.13b.20.2a4 0
+$#5:9.5 0
+:2.3.13c.20.2a5 0
+$#5:a.5 0
+:2.3.13d.20.2a6 0
+$#5:b.5 0
+:2.3.13e.20.2a7 0
+:2.3.13f.20.2a8 0
+$#5:d.5 0
+:2.3.140.20.2a9 0
+$#5:c.5 0
+$#5:e.5 0
+:2.3.141.20.2aa 0
+$#5:f.5 0
+:2.3.142.20.2ab 0
+$#5:10.5 0
+:2.3.143.20.2ac 0
+:2.3.144.20.2ad 0
+$#9:6.5 0
+:2.3.157.24.2ae 0
+$#9:5.5 0
+$#9:7.5 0
+:2.3.158.24.2af 0
+$#9:8.5 0
+:2.3.159.24.2b0 0
+$#9:9.5 0
+:2.3.15a.24.2b1 0
+$#9:a.5 0
+:2.3.15b.24.2b2 0
+$#9:b.5 0
+:2.3.15c.24.2b3 0
+$#9:c.5 0
+:2.3.15d.24.2b4 0
+:2.3.15e.24.2b5 0
+$#9:e.5 0
+:2.3.15f.24.2b6 0
+$#9:d.5 0
+$#9:f.5 0
+:2.3.160.24.2b7 0
+$#9:10.5 0
+:2.3.161.24.2b8 0
+:2.3.162.24.2b9 0
+$#b:6.5 0
+:2.3.167.26.2ba 0
+$#b:5.5 0
+$#b:7.5 0
+:2.3.168.26.2bb 0
+$#b:8.5 0
+:2.3.169.26.2bc 0
+$#b:9.5 0
+:2.3.16a.26.2bd 0
+$#b:a.5 0
+:2.3.16b.26.2be 0
+$#b:b.5 0
+:2.3.16c.26.2bf 0
+$#b:c.5 0
+:2.3.16d.26.2c0 0
+$#b:d.5 0
+:2.3.16e.26.2c1 0
+$#b:e.5 0
+:2.3.16f.26.2c2 0
+:2.3.170.26.2c3 0
+$#b:10.5 0
+:2.3.171.26.2c4 0
+$#b:f.5 0
+$#b:11.5 0
+:2.3.172.26.2c5 0
+$#b:12.5 0
+:2.3.173.26.2c6 0
+:2.3.174.26.2c7 0
+$#11:6.5 0
+:2.3.199.2c.2c8 0
+$#11:5.5 0
+$#11:7.5 0
+:2.3.19a.2c.2c9 0
+$#11:8.5 0
+:2.3.19b.2c.2ca 0
+$#11:9.5 0
+:2.3.19c.2c.2cb 0
+$#11:a.5 0
+:2.3.19d.2c.2cc 0
+$#11:b.5 0
+:2.3.19e.2c.2cd 0
+:2.3.19f.2c.2ce 0
+$#11:d.5 0
+:2.3.1a0.2c.2cf 0
+$#11:c.5 0
+$#11:e.5 0
+:2.3.1a1.2c.2d0 0
+$#11:f.5 0
+:2.3.1a2.2c.2d1 0
+$#11:10.5 0
+:2.3.1a3.2c.2d2 0
+:2.3.1a4.2c.2d3 0
+$#11:12.5 0
+:2.3.1a5.2c.2d4 0
+$#11:11.5 0
+$#11:13.5 0
+:2.3.1a6.2c.2d5 0
+$#11:14.5 0
+:2.3.1a7.2c.2d6 0
+$#11:15.5 0
+:2.3.1a8.2c.2d7 0
+:2.3.1a9.2c.2d8 0
+$#11:17.5 0
+:2.3.1aa.2c.2d9 0
+$#11:16.5 0
+$#11:18.5 0
+:2.3.1ab.2c.2da 0
+$#11:19.5 0
+:2.3.1ac.2c.2db 0
+$#11:1a.5 0
+:2.3.1ad.2c.2dc 0
+$#11:1b.5 0
+:2.3.1ae.2c.2dd 0
+$#11:1c.5 0
+:2.3.1af.2c.2de 0
+:2.3.1b0.2c.2df 0
+$#3:6.5 0
+:2.3.12d.1e.2e0 0
+$#3:5.5 0
+$#3:7.5 0
+:2.3.12e.1e.2e1 0
+$#3:8.5 0
+:2.3.12f.1e.2e2 0
+:2.3.130.1e.2e3 0
+$#3:a.5 0
+:2.3.131.1e.2e4 0
+$#3:9.5 0
+$#3:b.5 0
+:2.3.132.1e.2e5 0
+$#3:c.5 0
+:2.3.133.1e.2e6 0
+:2.3.134.1e.2e7 0
+$#f:6.5 0
+:2.3.189.2a.2e8 0
+$#f:5.5 0
+$#f:7.5 0
+:2.3.18a.2a.2e9 0
+$#f:8.5 0
+:2.3.18b.2a.2ea 0
+$#f:9.5 0
+:2.3.18c.2a.2eb 0
+$#f:a.5 0
+:2.3.18d.2a.2ec 0
+$#f:b.5 0
+:2.3.18e.2a.2ed 0
+$#f:c.5 0
+:2.3.18f.2a.2ee 0
+$#f:d.5 0
+:2.3.190.2a.2ef 0
+$#f:e.5 0
+:2.3.191.2a.2f0 0
+$#f:f.5 0
+:2.3.192.2a.2f1 0
+$#f:10.5 0
+:2.3.193.2a.2f2 0
+:2.3.194.2a.2f3 0
+$#13:6.5 0
+:2.3.1b5.2e.2f4 0
+$#13:5.5 0
+$#13:7.5 0
+:2.3.1b6.2e.2f5 0
+$#13:8.5 0
+:2.3.1b7.2e.2f6 0
+:2.3.1b8.2e.2f7 0
+$#13:a.5 0
+:2.3.1b9.2e.2f8 0
+$#13:9.5 0
+$#13:b.5 0
+:2.3.1ba.2e.2f9 0
+$#13:c.5 0
+:2.3.1bb.2e.2fa 0
+:2.3.1bc.2e.2fb 0
+$#13:e.5 0
+:2.3.1bd.2e.2fc 0
+$#13:d.5 0
+$#13:f.5 0
+:2.3.1be.2e.2fd 0
+$#13:10.5 0
+:2.3.1bf.2e.2fe 0
+:2.3.1c0.2e.2ff 0
+$#15:6.5 0
+:2.3.1c5.30.300 0
+$#15:5.5 0
+$#15:7.5 0
+:2.3.1c6.30.301 0
+$#15:8.5 0
+:2.3.1c7.30.302 0
+$#15:9.5 0
+:2.3.1c8.30.303 0
+:2.3.1c9.30.304 0
+$#15:b.5 0
+:2.3.1ca.30.305 0
+$#15:a.5 0
+$#15:c.5 0
+:2.3.1cb.30.306 0
+$#15:d.5 0
+:2.3.1cc.30.307 0
+:2.3.1cd.30.308 0
+$#15:f.5 0
+:2.3.1ce.30.309 0
+$#15:e.5 0
+$#15:10.5 0
+:2.3.1cf.30.30a 0
+$#15:11.5 0
+:2.3.1d0.30.30b 0
+:2.3.1d1.30.30c 0
+$#15:13.5 0
+:2.3.1d2.30.30d 0
+$#15:12.5 0
+$#15:14.5 0
+:2.3.1d3.30.30e 0
+$#15:15.5 0
+:2.3.1d4.30.30f 0
+$#15:16.5 0
+:2.3.1d5.30.310 0
+:2.3.1d6.30.311 0
+$#15:18.5 0
+:2.3.1d7.30.312 0
+$#15:17.5 0
+$#15:19.5 0
+:2.3.1d8.30.313 0
+$#15:1a.5 0
+:2.3.1d9.30.314 0
+$#15:1b.5 0
+:2.3.1da.30.315 0
+$#15:1c.5 0
+:2.3.1db.30.316 0
+:2.3.1dc.30.317 0
+$#d:6.5 0
+:2.3.179.28.318 0
+$#d:5.5 0
+$#d:7.5 0
+:2.3.17a.28.319 0
+$#d:8.5 0
+:2.3.17b.28.31a 0
+:2.3.17c.28.31b 0
+$#d:a.5 0
+:2.3.17d.28.31c 0
+$#d:9.5 0
+$#d:b.5 0
+:2.3.17e.28.31d 0
+$#d:c.5 0
+:2.3.17f.28.31e 0
+:2.3.180.28.31f 0
+$#d:e.5 0
+:2.3.181.28.320 0
+$#d:d.5 0
+$#d:f.5 0
+:2.3.182.28.321 0
+$#d:10.5 0
+:2.3.183.28.322 0
+:2.3.184.28.323 0
+
+Face
+
+ChildCount 0
+
+NameCount 264
+0
+:2.1.113 0
+:2.2.117 0
+:2.4.21b 0
+:2.3.206 0
+:2.1.10c 0
+:2.1.10b 0
+:2.1.108 0
+:2.1.109 0
+:2.1.10d 0
+:2.1.10a 0
+:2.1.112 0
+:2.2.11a 0
+:2.1.116 0
+:2.3.1fd 0
+:2.1.111 0
+:2.2.119 0
+:2.1.115 0
+:2.3.1ff 0
+:2.1.110 0
+:2.2.118 0
+:2.1.114 0
+:2.3.200 0
+:2.1.10e 0
+:2.1.10f 0
+$#36:1.5a 0
+$#36:2.5a 0
+$#36:3.5a 0
+$#36:4.5a 0
+$#22:1.5a 0
+$#22:4.5a 0
+$#22:3.5a 0
+$#22:2.5a 0
+$#20:1.5a 0
+$#20:4.5a 0
+$#20:3.5a 0
+$#20:2.5a 0
+$#24:1.5a 0
+$#24:4.5a 0
+$#24:3.5a 0
+$#24:2.5a 0
+$#26:1.5a 0
+$#26:4.5a 0
+$#26:3.5a 0
+$#26:2.5a 0
+$#2c:1.5a 0
+$#2c:4.5a 0
+$#2c:3.5a 0
+$#2c:2.5a 0
+$#1e:1.5a 0
+$#1e:4.5a 0
+$#1e:3.5a 0
+$#1e:2.5a 0
+$#34:1.5a 0
+$#34:2.5a 0
+$#34:3.5a 0
+$#34:4.5a 0
+$#2a:1.5a 0
+$#2a:4.5a 0
+$#2a:3.5a 0
+$#2a:2.5a 0
+$#2e:1.5a 0
+$#2e:4.5a 0
+$#2e:3.5a 0
+$#2e:2.5a 0
+$#30:1.5a 0
+$#30:4.5a 0
+$#30:3.5a 0
+$#30:2.5a 0
+$#28:1.5a 0
+$#28:4.5a 0
+$#28:3.5a 0
+$#28:2.5a 0
+$#32:1.5a 0
+$#32:2.5a 0
+$#32:3.5a 0
+$#32:4.5a 0
+:2.3.11f 0
+:2.3.11e 0
+:2.3.11b 0
+:2.3.11c 0
+:2.3.120 0
+:2.3.11d 0
+:2.3.121 0
+:2.3.122 0
+$#51:1.5c 0
+$#3d:1.5c 0
+$#3b:1.5c 0
+$#3f:1.5c 0
+$#41:1.5c 0
+$#47:1.5c 0
+$#39:1.5c 0
+$#4f:1.5c 0
+$#45:1.5c 0
+$#49:1.5c 0
+$#4b:1.5c 0
+$#43:1.5c 0
+$#4d:1.5c 0
+$#22:5.5a 0
+$#22:6.5a 0
+$#22:7.5a 0
+$#22:8.5a 0
+$#22:9.5a 0
+$#22:a.5a 0
+$#22:b.5a 0
+$#22:c.5a 0
+$#22:d.5a 0
+$#22:e.5a 0
+$#20:5.5a 0
+$#20:6.5a 0
+$#20:7.5a 0
+$#20:8.5a 0
+$#20:9.5a 0
+$#20:a.5a 0
+$#20:b.5a 0
+$#20:c.5a 0
+$#20:d.5a 0
+$#20:e.5a 0
+$#20:f.5a 0
+$#20:10.5a 0
+$#24:5.5a 0
+$#24:6.5a 0
+$#24:7.5a 0
+$#24:8.5a 0
+$#24:9.5a 0
+$#24:a.5a 0
+$#24:b.5a 0
+$#24:c.5a 0
+$#24:d.5a 0
+$#24:e.5a 0
+$#24:f.5a 0
+$#24:10.5a 0
+$#26:5.5a 0
+$#26:6.5a 0
+$#26:7.5a 0
+$#26:8.5a 0
+$#26:9.5a 0
+$#26:a.5a 0
+$#26:b.5a 0
+$#26:c.5a 0
+$#26:d.5a 0
+$#26:e.5a 0
+$#26:f.5a 0
+$#26:10.5a 0
+$#26:11.5a 0
+$#26:12.5a 0
+$#2c:5.5a 0
+$#2c:6.5a 0
+$#2c:7.5a 0
+$#2c:8.5a 0
+$#2c:9.5a 0
+$#2c:a.5a 0
+$#2c:b.5a 0
+$#2c:c.5a 0
+$#2c:d.5a 0
+$#2c:e.5a 0
+$#2c:f.5a 0
+$#2c:10.5a 0
+$#2c:11.5a 0
+$#2c:12.5a 0
+$#2c:13.5a 0
+$#2c:14.5a 0
+$#2c:15.5a 0
+$#2c:16.5a 0
+$#2c:17.5a 0
+$#2c:18.5a 0
+$#2c:19.5a 0
+$#2c:1a.5a 0
+$#2c:1b.5a 0
+$#2c:1c.5a 0
+$#1e:5.5a 0
+$#1e:6.5a 0
+$#1e:7.5a 0
+$#1e:8.5a 0
+$#1e:9.5a 0
+$#1e:a.5a 0
+$#1e:b.5a 0
+$#1e:c.5a 0
+$#2a:5.5a 0
+$#2a:6.5a 0
+$#2a:7.5a 0
+$#2a:8.5a 0
+$#2a:9.5a 0
+$#2a:a.5a 0
+$#2a:b.5a 0
+$#2a:c.5a 0
+$#2a:d.5a 0
+$#2a:e.5a 0
+$#2a:f.5a 0
+$#2a:10.5a 0
+$#2e:5.5a 0
+$#2e:6.5a 0
+$#2e:7.5a 0
+$#2e:8.5a 0
+$#2e:9.5a 0
+$#2e:a.5a 0
+$#2e:b.5a 0
+$#2e:c.5a 0
+$#2e:d.5a 0
+$#2e:e.5a 0
+$#2e:f.5a 0
+$#2e:10.5a 0
+$#30:5.5a 0
+$#30:6.5a 0
+$#30:7.5a 0
+$#30:8.5a 0
+$#30:9.5a 0
+$#30:a.5a 0
+$#30:b.5a 0
+$#30:c.5a 0
+$#30:d.5a 0
+$#30:e.5a 0
+$#30:f.5a 0
+$#30:10.5a 0
+$#30:11.5a 0
+$#30:12.5a 0
+$#30:13.5a 0
+$#30:14.5a 0
+$#30:15.5a 0
+$#30:16.5a 0
+$#30:17.5a 0
+$#30:18.5a 0
+$#30:19.5a 0
+$#30:1a.5a 0
+$#30:1b.5a 0
+$#30:1c.5a 0
+$#28:5.5a 0
+$#28:6.5a 0
+$#28:7.5a 0
+$#28:8.5a 0
+$#28:9.5a 0
+$#28:a.5a 0
+$#28:b.5a 0
+$#28:c.5a 0
+$#28:d.5a 0
+$#28:e.5a 0
+$#28:f.5a 0
+$#28:10.5a 0
+:2.3.205 0
+:2.3.1e9 0
+:2.3.203 0
+:2.3.204 0
+:2.3.1ea 0
+:2.3.1eb 0
+:2.3.1ec 0
+:2.3.1ed 0
+:2.3.1f2 0
+:2.3.1f3 0
+:2.3.1f4 0
+:2.3.1f5 0
+:2.3.201 0
+:2.3.202 0
+:2.3.1f1 0
+:2.3.1f6 0
+:2.3.1f7 0
+:2.3.1f8 0
+:2.3.1f9 0
+:2.3.1fa 0
+:2.3.1fb 0
+:2.3.1fc 0
+:2.3.1fe 0
+:2.3.1ee 0
+:2.3.1ef 0
+:2.3.1f0 0
+
+Vertex
+
+ChildCount 0
+
+NameCount 429
+0
+:1.2.e7 0
+:1.2.e8 0
+:1.3.fd 0
+:1.3.fc 0
+:3.1.220 0
+:3.1.21f 0
+:3.1.21c 0
+:3.1.21d 0
+:3.1.221 0
+:3.1.21e 0
+:1.c.cb.324 0
+:1.2.f0.325 0
+:1.2.fa.326 0
+:1.c.cd.327 0
+:1.c.d2.328 0
+:1.2.ed.329 0
+:1.2.f7.32a 0
+:1.c.d4.32b 0
+:1.c.ce.32c 0
+:1.2.ea.32d 0
+:1.2.f4.32e 0
+:1.c.d0.32f 0
+:1.c.cf.330 0
+:1.2.f3.331 0
+:1.2.e9.332 0
+:1.c.ca.333 0
+:1.c.d3.334 0
+:1.2.f6.335 0
+:1.2.ec.336 0
+:1.c.d1.337 0
+:1.c.cc.338 0
+:1.2.f9.339 0
+:1.2.ef.33a 0
+:1.c.d5.33b 0
+:1.1.e3.33c 0
+:1.1.e5.33d 0
+$#1b:2.57.33e 0
+$#1b:1.56.33f 0
+$#1b:3.58.340 0
+$#1b:4.59.341 0
+$#7:2.7a.342 0
+$#7:1.79.343 0
+$#7:4.7c.344 0
+$#7:3.7b.345 0
+$#5:2.6b.346 0
+$#5:1.6a.347 0
+$#5:4.6d.348 0
+$#5:3.6c.349 0
+$#9:2.89.34a 0
+$#9:1.88.34b 0
+$#9:4.8b.34c 0
+$#9:3.8a.34d 0
+$#b:2.9b.34e 0
+$#b:1.9a.34f 0
+$#b:4.9d.350 0
+$#b:3.9c.351 0
+$#11:2.14.352 0
+$#11:1.10.353 0
+$#11:4.16.354 0
+$#11:3.15.355 0
+$#3:2.5e.356 0
+$#3:1.5d.357 0
+$#3:4.60.358 0
+$#3:3.5f.359 0
+$#19:2.53.35a 0
+$#19:1.52.35b 0
+$#19:3.54.35c 0
+$#19:4.55.35d 0
+$#f:2.bb.35e 0
+$#f:1.ba.35f 0
+$#f:4.bd.360 0
+$#f:3.bc.361 0
+$#13:2.24.362 0
+$#13:1.23.363 0
+$#13:4.26.364 0
+$#13:3.25.365 0
+$#15:2.40.366 0
+$#15:1.3c.367 0
+$#15:4.42.368 0
+$#15:3.41.369 0
+$#d:2.ab.36a 0
+$#d:1.aa.36b 0
+$#d:4.ad.36c 0
+$#d:3.ac.36d 0
+$#17:2.4f.36e 0
+$#17:1.4e.36f 0
+$#17:3.50.370 0
+$#17:4.51.371 0
+:3.2.226 0
+:3.2.225 0
+:3.2.222 0
+:3.2.223 0
+:3.2.227 0
+:3.2.224 0
+:3.2.228 0
+:3.2.229 0
+$#1b:1.6 0
+$#1b:2.6 0
+$#1b:3.6 0
+$#1b:4.6 0
+$#7:1.6 0
+$#7:2.6 0
+$#7:4.6 0
+$#7:3.6 0
+$#5:1.6 0
+$#5:2.6 0
+$#5:4.6 0
+$#5:3.6 0
+$#9:1.6 0
+$#9:2.6 0
+$#9:4.6 0
+$#9:3.6 0
+$#b:1.6 0
+$#b:2.6 0
+$#b:4.6 0
+$#b:3.6 0
+$#11:1.6 0
+$#11:2.6 0
+$#11:4.6 0
+$#11:3.6 0
+$#3:1.6 0
+$#3:2.6 0
+$#3:4.6 0
+$#3:3.6 0
+$#19:1.6 0
+$#19:2.6 0
+$#19:3.6 0
+$#19:4.6 0
+$#f:1.6 0
+$#f:2.6 0
+$#f:4.6 0
+$#f:3.6 0
+$#13:1.6 0
+$#13:2.6 0
+$#13:4.6 0
+$#13:3.6 0
+$#15:1.6 0
+$#15:2.6 0
+$#15:4.6 0
+$#15:3.6 0
+$#d:1.6 0
+$#d:2.6 0
+$#d:4.6 0
+$#d:3.6 0
+$#17:1.6 0
+$#17:2.6 0
+$#17:3.6 0
+$#17:4.6 0
+$#7:5.6 0
+$#7:6.6 0
+$#7:7.6 0
+$#7:8.6 0
+$#7:9.6 0
+$#7:a.6 0
+$#7:b.6 0
+$#7:c.6 0
+$#7:d.6 0
+$#7:e.6 0
+$#5:5.6 0
+$#5:6.6 0
+$#5:7.6 0
+$#5:8.6 0
+$#5:9.6 0
+$#5:a.6 0
+$#5:b.6 0
+$#5:c.6 0
+$#5:d.6 0
+$#5:e.6 0
+$#5:f.6 0
+$#5:10.6 0
+$#9:5.6 0
+$#9:6.6 0
+$#9:7.6 0
+$#9:8.6 0
+$#9:9.6 0
+$#9:a.6 0
+$#9:b.6 0
+$#9:c.6 0
+$#9:d.6 0
+$#9:e.6 0
+$#9:f.6 0
+$#9:10.6 0
+$#b:5.6 0
+$#b:6.6 0
+$#b:7.6 0
+$#b:8.6 0
+$#b:9.6 0
+$#b:a.6 0
+$#b:b.6 0
+$#b:c.6 0
+$#b:d.6 0
+$#b:e.6 0
+$#b:f.6 0
+$#b:10.6 0
+$#b:11.6 0
+$#b:12.6 0
+$#11:5.6 0
+$#11:6.6 0
+$#11:7.6 0
+$#11:8.6 0
+$#11:9.6 0
+$#11:a.6 0
+$#11:b.6 0
+$#11:c.6 0
+$#11:d.6 0
+$#11:e.6 0
+$#11:f.6 0
+$#11:10.6 0
+$#11:11.6 0
+$#11:12.6 0
+$#11:13.6 0
+$#11:14.6 0
+$#11:15.6 0
+$#11:16.6 0
+$#11:17.6 0
+$#11:18.6 0
+$#11:19.6 0
+$#11:1a.6 0
+$#11:1b.6 0
+$#11:1c.6 0
+$#3:5.6 0
+$#3:6.6 0
+$#3:7.6 0
+$#3:8.6 0
+$#3:9.6 0
+$#3:a.6 0
+$#3:b.6 0
+$#3:c.6 0
+$#f:5.6 0
+$#f:6.6 0
+$#f:7.6 0
+$#f:8.6 0
+$#f:9.6 0
+$#f:a.6 0
+$#f:b.6 0
+$#f:c.6 0
+$#f:d.6 0
+$#f:e.6 0
+$#f:f.6 0
+$#f:10.6 0
+$#13:5.6 0
+$#13:6.6 0
+$#13:7.6 0
+$#13:8.6 0
+$#13:9.6 0
+$#13:a.6 0
+$#13:b.6 0
+$#13:c.6 0
+$#13:d.6 0
+$#13:e.6 0
+$#13:f.6 0
+$#13:10.6 0
+$#15:5.6 0
+$#15:6.6 0
+$#15:7.6 0
+$#15:8.6 0
+$#15:9.6 0
+$#15:a.6 0
+$#15:b.6 0
+$#15:c.6 0
+$#15:d.6 0
+$#15:e.6 0
+$#15:f.6 0
+$#15:10.6 0
+$#15:11.6 0
+$#15:12.6 0
+$#15:13.6 0
+$#15:14.6 0
+$#15:15.6 0
+$#15:16.6 0
+$#15:17.6 0
+$#15:18.6 0
+$#15:19.6 0
+$#15:1a.6 0
+$#15:1b.6 0
+$#15:1c.6 0
+$#d:5.6 0
+$#d:6.6 0
+$#d:7.6 0
+$#d:8.6 0
+$#d:9.6 0
+$#d:a.6 0
+$#d:b.6 0
+$#d:c.6 0
+$#d:d.6 0
+$#d:e.6 0
+$#d:f.6 0
+$#d:10.6 0
+$#7:6.7e.372 0
+$#7:5.7d.373 0
+$#7:7.7f.374 0
+$#7:8.80.375 0
+$#7:9.81.376 0
+$#7:a.82.377 0
+$#7:c.84.378 0
+$#7:b.83.379 0
+$#7:d.85.37a 0
+$#7:e.86.37b 0
+$#5:6.6f.37c 0
+$#5:5.6e.37d 0
+$#5:7.70.37e 0
+$#5:8.71.37f 0
+$#5:9.72.380 0
+$#5:a.73.381 0
+$#5:b.74.382 0
+$#5:d.76.383 0
+$#5:c.75.384 0
+$#5:e.77.385 0
+$#5:f.78.386 0
+$#5:10.69.387 0
+$#9:6.8d.388 0
+$#9:5.8c.389 0
+$#9:7.8e.38a 0
+$#9:8.8f.38b 0
+$#9:9.90.38c 0
+$#9:a.91.38d 0
+$#9:b.92.38e 0
+$#9:c.93.38f 0
+$#9:e.95.390 0
+$#9:d.94.391 0
+$#9:f.96.392 0
+$#9:10.87.393 0
+$#b:6.9f.394 0
+$#b:5.9e.395 0
+$#b:7.a0.396 0
+$#b:8.a1.397 0
+$#b:9.a2.398 0
+$#b:a.a3.399 0
+$#b:b.a4.39a 0
+$#b:c.a5.39b 0
+$#b:d.a6.39c 0
+$#b:e.a7.39d 0
+$#b:10.97.39e 0
+$#b:f.a8.39f 0
+$#b:11.98.3a0 0
+$#b:12.99.3a1 0
+$#11:6.18.3a2 0
+$#11:5.17.3a3 0
+$#11:7.19.3a4 0
+$#11:8.1a.3a5 0
+$#11:9.1b.3a6 0
+$#11:a.1c.3a7 0
+$#11:b.1d.3a8 0
+$#11:d.1f.3a9 0
+$#11:c.1e.3aa 0
+$#11:e.20.3ab 0
+$#11:f.21.3ac 0
+$#11:10.4.3ad 0
+$#11:12.8.3ae 0
+$#11:11.7.3af 0
+$#11:13.9.3b0 0
+$#11:14.a.3b1 0
+$#11:15.b.3b2 0
+$#11:17.d.3b3 0
+$#11:16.c.3b4 0
+$#11:18.e.3b5 0
+$#11:19.f.3b6 0
+$#11:1a.11.3b7 0
+$#11:1b.12.3b8 0
+$#11:1c.13.3b9 0
+$#3:6.62.3ba 0
+$#3:5.61.3bb 0
+$#3:7.63.3bc 0
+$#3:8.64.3bd 0
+$#3:a.66.3be 0
+$#3:9.65.3bf 0
+$#3:b.67.3c0 0
+$#3:c.68.3c1 0
+$#f:6.bf.3c2 0
+$#f:5.be.3c3 0
+$#f:7.c0.3c4 0
+$#f:8.c1.3c5 0
+$#f:9.c2.3c6 0
+$#f:a.c3.3c7 0
+$#f:b.c4.3c8 0
+$#f:c.c5.3c9 0
+$#f:d.c6.3ca 0
+$#f:e.c7.3cb 0
+$#f:f.c8.3cc 0
+$#f:10.b9.3cd 0
+$#13:6.28.3ce 0
+$#13:5.27.3cf 0
+$#13:7.29.3d0 0
+$#13:8.2a.3d1 0
+$#13:a.2c.3d2 0
+$#13:9.2b.3d3 0
+$#13:b.2d.3d4 0
+$#13:c.2e.3d5 0
+$#13:e.30.3d6 0
+$#13:d.2f.3d7 0
+$#13:f.31.3d8 0
+$#13:10.22.3d9 0
+$#15:6.44.3da 0
+$#15:5.43.3db 0
+$#15:7.45.3dc 0
+$#15:8.46.3dd 0
+$#15:9.47.3de 0
+$#15:b.49.3df 0
+$#15:a.48.3e0 0
+$#15:c.4a.3e1 0
+$#15:d.4b.3e2 0
+$#15:f.4d.3e3 0
+$#15:e.4c.3e4 0
+$#15:10.32.3e5 0
+$#15:11.33.3e6 0
+$#15:13.35.3e7 0
+$#15:12.34.3e8 0
+$#15:14.36.3e9 0
+$#15:15.37.3ea 0
+$#15:16.38.3eb 0
+$#15:18.3a.3ec 0
+$#15:17.39.3ed 0
+$#15:19.3b.3ee 0
+$#15:1a.3d.3ef 0
+$#15:1b.3e.3f0 0
+$#15:1c.3f.3f1 0
+$#d:6.af.3f2 0
+$#d:5.ae.3f3 0
+$#d:7.b0.3f4 0
+$#d:8.b1.3f5 0
+$#d:a.b3.3f6 0
+$#d:9.b2.3f7 0
+$#d:b.b4.3f8 0
+$#d:c.b5.3f9 0
+$#d:e.b7.3fa 0
+$#d:d.b6.3fb 0
+$#d:f.b8.3fc 0
+$#d:10.a9.3fd 0
+
+EndMap

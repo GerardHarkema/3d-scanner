@@ -1,0 +1,50 @@
+BeginElementMap v1
+45 PostfixCount 3
+Edge
+Face
+Vertex
+
+MapCount 1
+
+ElementMap 1 45 3
+
+Edge
+
+ChildCount 7
+1 0 12 1907 0 ;:H773,E 0
+1 12 12 1908 0 ;:H774,E 0
+1 24 12 1909 0 ;:H775,E 0
+1 36 12 1910 0 ;:H776,E 0
+1 48 12 1911 0 ;:H777,E 0
+1 60 12 1912 0 ;:H778,E 0
+1 72 12 1913 0 ;:H779,E 0
+
+NameCount 0
+
+Face
+
+ChildCount 7
+1 0 6 1907 0 ;:H773,F 0
+1 6 6 1908 0 ;:H774,F 0
+1 12 6 1909 0 ;:H775,F 0
+1 18 6 1910 0 ;:H776,F 0
+1 24 6 1911 0 ;:H777,F 0
+1 30 6 1912 0 ;:H778,F 0
+1 36 6 1913 0 ;:H779,F 0
+
+NameCount 0
+
+Vertex
+
+ChildCount 7
+1 0 8 1907 0 ;:H773,V 0
+1 8 8 1908 0 ;:H774,V 0
+1 16 8 1909 0 ;:H775,V 0
+1 24 8 1910 0 ;:H776,V 0
+1 32 8 1911 0 ;:H777,V 0
+1 40 8 1912 0 ;:H778,V 0
+1 48 8 1913 0 ;:H779,V 0
+
+NameCount 0
+
+EndMap

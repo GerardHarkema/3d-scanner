@@ -1,0 +1,78 @@
+BeginElementMap v1
+24 PostfixCount 23
+Edge
+Face
+Vertex
+;:G(Edge4;K-1;:H73c:4,E);CMN;:H73b:1c,V
+;:G2(Edge4;K-2;:H73c:4,E);CMN;:H73b:1d,V
+;:G3(Edge8;K-1;:H73c:4,E);CMN;:H73b:1d,V
+;:G4(Edge8;K-2;:H73c:4,E);CMN;:H73b:1d,V
+;:M2;CMN;:H73b:8,E
+;:M;CMN;:H73b:7,E
+;:M;CMN;:H73c:7,E
+;:G(Edge2;K-1;:H73c:4,E);CMN;:H73b:1c,V
+;:G2(Edge2;K-2;:H73c:4,E);CMN;:H73b:1d,V
+;:G3(Edge6;K-1;:H73c:4,E);CMN;:H73b:1d,V
+;:G4(Edge6;K-2;:H73c:4,E);CMN;:H73b:1d,V
+;:G(Face1;K-1;:H73c:4,F);CMN;:H73b:1c,E
+;:G2(Face1;K-2;:H73c:4,F);CMN;:H73b:1d,E
+;:G3(Face2;K-1;:H73c:4,F);CMN;:H73b:1d,E
+;:G4(Face2;K-2;:H73c:4,F);CMN;:H73b:1d,E
+;:M2;CMN;:H73b:8,F
+;:M;CMN;:H73b:7,F
+;:M;CMN;:H73c:7,F
+;:M(Face5;:H73c,F);CMN;:H73b:16,F
+;:M(Face6;:H73c,F);CMN;:H73b:16,F
+
+MapCount 1
+
+ElementMap 1 24 3
+
+Edge
+
+ChildCount 0
+
+NameCount 13
+0
+:1.2.9 0
+:2.1.f 0
+:1.3.9 0
+:2.1.11 0
+:1.8.a 0
+:1.2.8 0
+:1.4.a 0
+:1.2.a 0
+:2.1.10 0
+:1.6.a 0
+:1.3.8 0
+:2.1.12 0
+
+Face
+
+ChildCount 0
+
+NameCount 7
+0
+:2.1.14 0
+:2.2.16 0
+:2.1.15 0
+:2.3.17 0
+:2.2.15 0
+:2.1.13 0
+
+Vertex
+
+ChildCount 0
+
+NameCount 9
+0
+:1.2.6 0
+:1.2.4 0
+:1.3.b 0
+:1.3.d 0
+:1.2.7 0
+:1.2.5 0
+:1.3.c 0
+:1.3.e 0
+
+EndMap
