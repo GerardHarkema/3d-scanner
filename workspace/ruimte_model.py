@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Maakt van een kamerscan een 3D-model (PLY en STL) en een plattegrond met maten (PDF en PNG)."""
+"""Maakt van een kamerscan een 3D-model (PLY en STL) en een plattegrond met maten (PDF, PNG en FreeCAD)."""
 import argparse
 import json
 import os
@@ -14,6 +14,7 @@ from scipy.sparse.csgraph import connected_components
 from skimage.measure import marching_cubes
 
 from reconstrueer import schrijf_stl
+from ruimte_freecad import schrijf_freecad
 from ruimte_plattegrond import maak_plattegrond, teken_plattegrond
 from ruimte_volgen import RuimteKenmerken, bepaal_standpunten, verklein
 from volgen import BASIS, Imu, rot
@@ -269,8 +270,9 @@ def maak_model(map_, uit=None, voxel=20.0, schaal=1.0, met_imu=True):
               "ook boven de meubels.")
     else:
         teken_plattegrond(plan, uit + "_plattegrond", map_.name)
+        schrijf_freecad(plan, uit + "_plattegrond.FCStd", map_.name)
         hoogte = f", plafond op {plan.hoogte / 1000:.2f} m" if plan.hoogte else ""
-        print(f"{uit}_plattegrond.pdf en .png: {plan.vorm.area / 1e6:.1f} m2{hoogte}")
+        print(f"{uit}_plattegrond.pdf, .png en .FCStd: {plan.vorm.area / 1e6:.1f} m2{hoogte}")
     return p, vlak, plan, houd, poses, (S, s)
 
 

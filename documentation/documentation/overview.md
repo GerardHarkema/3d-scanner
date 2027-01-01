@@ -11,7 +11,7 @@ single app, in Dutch or English.
 | Small object, up to about 17 cm | [On a turntable](draaiplateau.md) | STL, the most detail |
 | Object up to 30 × 30 × 30 cm | [With a marker mat](markermat.md) | STL |
 | Object, no printer needed | [Without a mat](zonder_mat.md) | STL, less accurate |
-| Room | [Scan a room](ruimte.md) | PLY, STL and a floor plan in PDF |
+| Room | [Scan a room](ruimte.md) | PLY, STL and a floor plan in PDF and FreeCAD |
 
 ## What do you need?
 

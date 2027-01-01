@@ -59,6 +59,12 @@ op schaal te printen. In de app staan ze in de map van de scan.
 **Plattegrond.** Een zwarte lijn is een gemeten wand, blauw is een opening zoals een open deur, en
 gestippeld is niet als wand gemeten. Een hoge kast tegen de wand telt als wand.
 
+**FreeCAD.** De plattegrond wordt ook bewaard als FreeCAD-bestand (`.FCStd`), in millimeters. Daarin staan de tekening
+met maten en de wanden in 3D, tot de gemeten plafondhoogte. Verberg de groep *Wanden in 3D* met de spatiebalk om alleen
+de tekening te zien. De camera ziet alleen de binnenkant van een wand, dus elke wand is 10 cm dik getekend. Een
+opening loopt door tot het plafond, en een doorzichtige wand is niet gemeten. Is het plafond niet gemeten, dan zijn de wanden
+2,5 m hoog. Voor een oudere scan maak je het bestand met *Opnieuw berekenen*.
+
 **Schaal.** Meet één wand na. Wijkt die af, vul dan bij *Opnieuw berekenen* de schaalcorrectie in:
 nagemeten maat gedeeld door de maat op de plattegrond (los: `--schaal 1.012`).
 

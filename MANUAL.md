@@ -63,6 +63,12 @@ a floor plan with dimensions that can be printed to scale. In the app these file
 **Floor plan.** A black line is a measured wall, blue is an opening such as an open door, and dashed was
 not measured as a wall. A tall cupboard against the wall counts as wall.
 
+**FreeCAD.** The floor plan is also saved as a FreeCAD file (`.FCStd`), in millimetres. It contains the drawing
+with dimensions and the walls in 3D, up to the measured ceiling height. Hide the group *Walls in 3D* with the space bar to
+see only the drawing. The camera only sees the inside of a wall, so every wall is drawn 10 cm thick. An opening runs
+up to the ceiling, and a transparent wall was not measured. If the ceiling was not measured, the walls are
+2.5 m high. For an older scan, use *Recalculate* to create the file.
+
 **Scale.** Measure one wall. If it is off, enter the scale correction under *Recalculate*: measured
 length divided by the length on the floor plan (separate command: `--schaal 1.012`).
 

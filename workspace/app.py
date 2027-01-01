@@ -401,6 +401,8 @@ class App:
                                    "ply": [m / "model.ply", self.map / f"{m.name}.ply"],
                                    "pdf": [m / "model_plattegrond.pdf", self.map / f"{m.name}_plattegrond.pdf"],
                                    "png": [m / "model_plattegrond.png", self.map / f"{m.name}_plattegrond.png"],
+                                   "fcstd": [m / "model_plattegrond.FCStd",
+                                             self.map / f"{m.name}_plattegrond.FCStd"],
                                    }.items():
                 for p in namen:
                     if p.is_file():
@@ -418,7 +420,8 @@ class App:
         m = self.pad(naam)
         if re.fullmatch(r"\d{4}_(grijs|diepte)\.png", wat):
             return m / wat
-        for a, p in {"stl": ".stl", "ply": ".ply", "pdf": "_plattegrond.pdf", "png": "_plattegrond.png"}.items():
+        for a, p in {"stl": ".stl", "ply": ".ply", "pdf": "_plattegrond.pdf", "png": "_plattegrond.png",
+                     "fcstd": "_plattegrond.FCStd"}.items():
             if wat == a:
                 q = m / f"model{p}"
                 return q if q.is_file() else self.map / f"{naam}{p}"
@@ -494,7 +497,7 @@ class App:
             if not re.sub(r"[^\w-]+", "", nieuw or ""):
                 raise Weiger(400, "Vul een naam in.")
             nieuw = self.vrije_naam(nieuw)
-            for p in ("", ".stl", ".ply", "_plattegrond.pdf", "_plattegrond.png"):
+            for p in ("", ".stl", ".ply", "_plattegrond.pdf", "_plattegrond.png", "_plattegrond.FCStd"):
                 if (self.map / f"{naam}{p}").exists() and not (self.map / f"{nieuw}{p}").exists():
                     (self.map / f"{naam}{p}").rename(self.map / f"{nieuw}{p}")
         return {"naam": nieuw}

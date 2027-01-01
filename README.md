@@ -8,7 +8,7 @@
 available in English and Dutch; choose the language at the bottom left.
 
 - **Objects** up to 30 × 30 × 30 cm, as a closed STL with dimensions in mm.
-- **Rooms**, as a 3D model (PLY and STL) and as a floor plan with dimensions (PDF).
+- **Rooms**, as a 3D model (PLY and STL) and as a floor plan with dimensions (PDF and FreeCAD).
 
 An object stands on a printed marker mat and you walk around it with the camera. A small object can also
 go on a 260 mm turntable, or you can scan without a mat on a patterned surface such as a newspaper.
@@ -88,7 +88,7 @@ Scanner in Python voor de OAK-D (Lite), met één app voor alles. De app is er i
 en Engels; de taal kies je linksonder.
 
 - **Objecten** tot 30 × 30 × 30 cm, als gesloten STL met maten in mm.
-- **Ruimtes**, als 3D-model (PLY en STL) en als plattegrond met maten (PDF).
+- **Ruimtes**, als 3D-model (PLY en STL) en als plattegrond met maten (PDF en FreeCAD).
 
 Een object staat op een geprinte markermat en jij loopt er
 met de camera omheen. Een klein object kan ook op een draaiplateau van 260 mm. Het kan ook zonder mat, op een ondergrond met patroon zoals een krant.

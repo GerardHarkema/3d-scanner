@@ -83,7 +83,7 @@ function start() {
     el('p', {class: 'zacht'}, t('Sluit de camera aan op een USB 3-poort. Je kunt links ook een eerdere scan openen, of een STL- of PLY-bestand in dit venster slepen.')),
     el('div', {class: 'keuzes'},
       el('button', {class: 'keuze', style: 'text-align:left', onclick: () => bereidVoor('object')}, el('b', {}, t('Een object')), el('p', {}, t('Tot 30 × 30 × 30 cm. Je loopt er met de camera omheen en krijgt een gesloten STL.'))),
-      el('button', {class: 'keuze', style: 'text-align:left', onclick: () => bereidVoor('ruimte')}, el('b', {}, t('Een ruimte')), el('p', {}, t('Een hele kamer. Je krijgt een 3D-model en een plattegrond met maten, op schaal te printen.'))))));
+      el('button', {class: 'keuze', style: 'text-align:left', onclick: () => bereidVoor('ruimte')}, el('b', {}, t('Een ruimte')), el('p', {}, t('Een hele kamer. Je krijgt een 3D-model en een plattegrond met maten, op schaal te printen en voor FreeCAD.'))))));
 }
 const STAPPEN = {
   mat: ['Leg de geprinte markermat vlak neer en zet het object in het midden.', 'Start de opname en loop er rustig omheen, op 45 tot 80 cm afstand.',
@@ -373,6 +373,7 @@ function toonPlan(w, s) {
   w.append(el('div', {class: 'plan'}, el('img', {src: url(s.naam, 'png') + '?' + s.bestanden.png, alt: t('Plattegrond met maten')})),
     el('div', {class: 'balk'}, el('span', {class: 'zacht'}, t('Print de PDF op 100 %, dan klopt de schaal.')), el('span', {class: 'rechts rij'},
       s.bestanden.pdf ? el('a', {class: 'knop', href: url(s.naam, 'pdf'), target: '_blank'}, t('PDF openen')) : null,
+      s.bestanden.fcstd ? el('a', {class: 'knop', href: url(s.naam, 'fcstd') + '?download', download: ''}, t('{soort} opslaan', {soort: 'FreeCAD'})) : null,
       el('a', {class: 'knop', href: url(s.naam, s.bestanden.pdf ? 'pdf' : 'png') + '?download', download: ''}, t('Opslaan')))));
 }
 function toonBeelden(w, s) {

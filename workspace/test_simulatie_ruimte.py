@@ -10,6 +10,7 @@ import argparse
 import json
 import os
 import shutil
+import zipfile
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
@@ -236,6 +237,7 @@ def main():
     e = s.compute_distance(o3d.core.Tensor(q)).numpy()
     print(f"Model: mediaan {np.median(e):.0f} mm fout, 90 % binnen {np.percentile(e, 90):.0f} mm")
     assert plan is not None, "geen plattegrond"
+    assert zipfile.ZipFile(naam + "_plattegrond.FCStd").testzip() is None
     vorm = Polygon(np.array(plan.vorm.exterior.coords) @ A[:2, :2].T + b[:2])
     echt = Polygon(KAMER)
     iou = vorm.intersection(echt).area / vorm.union(echt).area

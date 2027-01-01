@@ -30,7 +30,7 @@
     "Een object": "An object",
     "Tot 30 × 30 × 30 cm. Je loopt er met de camera omheen en krijgt een gesloten STL.": "Up to 30 × 30 × 30 cm. You walk around it with the camera and get a closed STL.",
     "Een ruimte": "A room",
-    "Een hele kamer. Je krijgt een 3D-model en een plattegrond met maten, op schaal te printen.": "A whole room. You get a 3D model and a floor plan with dimensions, printable to scale.",
+    "Een hele kamer. Je krijgt een 3D-model en een plattegrond met maten, op schaal te printen en voor FreeCAD.": "A whole room. You get a 3D model and a floor plan with dimensions, printable to scale and for FreeCAD.",
 
     "Leg de geprinte markermat vlak neer en zet het object in het midden.": "Lay the printed marker mat flat and put the object in the middle.",
     "Start de opname en loop er rustig omheen, op 45 tot 80 cm afstand.": "Start recording and walk around it slowly, at a distance of 45 to 80 cm.",
@@ -304,6 +304,16 @@
 
     "Maten in meters, plafond {hoogte} m. Schaal 1:{schaal} op A4, printen op 100 %.": "Dimensions in metres, ceiling {hoogte} m. Scale 1:{schaal} on A4, print at 100%.",
     "Maten in meters, plafondhoogte niet gemeten. Schaal 1:{schaal} op A4, printen op 100 %.": "Dimensions in metres, ceiling height not measured. Scale 1:{schaal} on A4, print at 100%.",
-    "Blauw: opening. Gestippeld: niet als wand gemeten. Grijs: meubels.": "Blue: opening. Dashed: not measured as wall. Grey: furniture."
+    "Blauw: opening. Gestippeld: niet als wand gemeten. Grijs: meubels.": "Blue: opening. Dashed: not measured as wall. Grey: furniture.",
+    "Wand": "Wall",
+    "Opening": "Opening",
+    "Niet gemeten": "Not measured",
+    "Niet gescand {i}": "Not scanned {i}",
+    "Omtrek van {naam}": "Outline of {naam}",
+    "Maat {lengte} m": "Dimension {lengte} m",
+    "plafond {hoogte} m": "ceiling {hoogte} m",
+    "Oppervlak": "Area",
+    "Maten": "Dimensions",
+    "Wanden in 3D": "Walls in 3D"
   }
 }

@@ -10,7 +10,7 @@ in Python en werkt op [Linux en Windows](installatie.md). Alles werkt vanuit é�
 | Klein object, tot ongeveer 17 cm | [Op een draaiplateau](draaiplateau.md) | STL, het meeste detail |
 | Object tot 30 × 30 × 30 cm | [Met markermat](markermat.md) | STL |
 | Object, zonder printer | [Zonder mat](zonder_mat.md) | STL, minder nauwkeurig |
-| Kamer | [Ruimte scannen](ruimte.md) | PLY, STL en plattegrond in PDF |
+| Kamer | [Ruimte scannen](ruimte.md) | PLY, STL en plattegrond in PDF en FreeCAD |
 
 ## Wat heb je nodig?
 

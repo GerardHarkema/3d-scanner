@@ -15,7 +15,7 @@ WEB = CODE / "web"
 # functies waarvan de teksten in de app terechtkomen
 PYTHON = {"app.py": None, "mat.py": None, "reconstrueer.py": None, "reconstrueer_vrij.py": None,
           "meerbeeld.py": None, "ruimte_model.py": None, "ruimte_volgen.py": None, "volgen.py": None,
-          "tafel.py": None, "ruimte_plattegrond.py": None,
+          "tafel.py": None, "ruimte_plattegrond.py": None, "ruimte_freecad.py": None,
           "scannen.py": ("advies", "advies_plato"), "scannen_vrij.py": ("advies", "begin"),
           "ruimte_scannen.py": ("advies",), "hoog.py": None, "oakd.py": None}
 MELDERS = {"print", "SystemExit", "Weiger", "ValueError", "t", "dieptekaarten", "voeg_samen", "lees", "RuntimeError", "OSError"}
@@ -23,7 +23,7 @@ MELDERS = {"print", "SystemExit", "Weiger", "ValueError", "t", "dieptekaarten", 
 TERMINAL = {"open_venster", "meld_tabblad", "maak_snelkoppeling", "main"}
 WAARDE = "\x01"
 # geen tekst voor in de app, of (de laatste) in twee vormen vertaald
-NIET = ("attachment;", "Te veel vellen", WAARDE + "_plattegrond.pdf en .png")
+NIET = ("attachment;", "Te veel vellen", WAARDE + "_plattegrond.pdf, .png en .FCStd")
 
 
 def stukken(k):
