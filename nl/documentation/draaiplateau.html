@@ -1,0 +1,203 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klein object op een draaiplateau &mdash; OAK-D 3D-scanner documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="Object met markermat" href="markermat.html" />
+    <link rel="prev" title="De ideale opstelling" href="opstelling.html" />
+ 
+<style>
+  .taalkeuze { display: flex; justify-content: center; gap: 6px; margin: 12px 0 2px; }
+  .wy-side-nav-search .taalkeuze a { margin: 0; padding: 4px 12px; border: 1px solid #ffffff99; border-radius: 4px;
+    color: #fff; font-size: 90%; font-weight: normal; }
+  .wy-side-nav-search .taalkeuze a:hover { background: #ffffff26; }
+  .wy-side-nav-search .taalkeuze a[aria-current] { background: #fff; color: #1f2a30; font-weight: bold; }
+</style>
+<link rel="alternate" hreflang="en" href="../../documentation/draaiplateau.html" />
+<link rel="alternate" hreflang="nl" href="#" />
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            OAK-D 3D-scanner
+              <img src="../../_static/mechatorium-logo-kleur.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+<div class="taalkeuze" role="group" aria-label="Taal / Language">
+  <a lang="en" data-taal="en" href="../../documentation/draaiplateau.html">English</a>
+  <a lang="nl" data-taal="nl" href="#" aria-current="true">Nederlands</a>
+</div><input type="hidden" name="taal" value="nl" form="rtd-search-form" />
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+<div data-menu="nl"><p class="caption" role="heading"><span class="caption-text">Inhoudsopgave:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installatie.html">Installatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app.html">De app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opstelling.html">De ideale opstelling</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Klein object op een draaiplateau</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#mat-maken">Mat maken</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scannen-op-hoge-resolutie">Scannen op hoge resolutie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scannen-op-gewone-resolutie">Scannen op gewone resolutie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#met-losse-opdrachten">Met losse opdrachten</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="markermat.html">Object met markermat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zonder_mat.html">Object zonder mat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ruimte.html">Een ruimte scannen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="werking.html">Hoe het werkt</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Veelgestelde vragen (FAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">Referenties</a></li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">OAK-D 3D-scanner</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Klein object op een draaiplateau</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/nl/documentation/draaiplateau.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="klein-object-op-een-draaiplateau">
+<h1>Klein object op een draaiplateau<a class="headerlink" href="#klein-object-op-een-draaiplateau" title="Link to this heading"></a></h1>
+<p>Voor objecten tot ongeveer 17 cm. De camera staat stil en jij draait het plateau van 260 mm met de hand.</p>
+<section id="mat-maken">
+<h2>Mat maken<a class="headerlink" href="#mat-maken" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Print <code class="docutils literal notranslate"><span class="pre">draaiplateau.pdf</span></code>: 2 vellen A4, liggend, op <strong>100 %</strong>.</p></li>
+<li><p>Meet één helft na en vul de maten in de app in bij <strong>Mat kalibreren</strong>, tabblad <strong>Draaiplateau</strong>:</p>
+<ul class="simple">
+<li><p><strong>A</strong>, tussen de twee streepjes A, hoort 250 mm te zijn.</p></li>
+<li><p><strong>B</strong>, van de rechte kant tot streepje B, hoort 122 mm te zijn.</p></li>
+</ul>
+</li>
+<li><p>Knip de helften uit en plak ze met de rechte kanten tegen elkaar op het plateau, met het midden op de
+draaias. Plak ze over het hele oppervlak vast, bijvoorbeeld met lijmspray, zodat er geen bobbels zijn.</p></li>
+<li><p>Knip de wijzer onder helft 1 uit en plak hem op de tafel, met de punt tegen de rand van het plateau.
+Langs de rand staat een schaal in graden: kleine streepjes per graad, dikke per 10 graden.</p></li>
+</ol>
+<p><img alt="Helft 1 van de mat, met schaalverdeling en wijzer" src="../../_images/draaiplateau.png" /></p>
+<div class="admonition warning">
+<p class="admonition-title">Waarschuwing</p>
+<p>Sla het nameten niet over. Bij deze mat ziet de software zelf niet dat hij verkleind geprint is.</p>
+</div>
+</section>
+<section id="scannen-op-hoge-resolutie">
+<h2>Scannen op hoge resolutie<a class="headerlink" href="#scannen-op-hoge-resolutie" title="Link to this heading"></a></h2>
+<p>Dit staat standaard aan. De app gebruikt de kleurencamera op volle resolutie, ongeveer 12 megapixel. Het
+plateau moet daarom bij elk beeld stilstaan.</p>
+<ol class="arabic simple">
+<li><p>Bouw <a class="reference internal" href="opstelling.html"><span class="std std-doc">de ideale opstelling</span></a> en zet het object vast met kneedgum.</p></li>
+<li><p>Kies <strong>Object scannen</strong>, <strong>Op een draaiplateau</strong> en start de camera.</p></li>
+<li><p>Start de opname. De app zet de scherpstelling dan vast.</p></li>
+<li><p>Draai het plateau <strong>één dik streepje verder</strong> (10 graden, ongeveer 2 cm), laat los en wacht op de tik.</p></li>
+<li><p>Herhaal dit tot de ronde compleet is: ongeveer <strong>36 beelden</strong>.</p></li>
+<li><p>Zet de camera op de volgende hoogte, op dezelfde afstand. Maak zo drie rondes.</p></li>
+</ol>
+<p>Een complete scan is ruim 100 beelden en 200 tot 300 MB. Het rekenen duurt daarna enkele minuten.</p>
+<div class="admonition note">
+<p class="admonition-title">Notitie</p>
+<p>Te grote stappen zijn de meest voorkomende oorzaak van gaten in het model. Het schijfje rechtsonder moet in
+elke ronde helemaal groen zijn.</p>
+</div>
+</section>
+<section id="scannen-op-gewone-resolutie">
+<h2>Scannen op gewone resolutie<a class="headerlink" href="#scannen-op-gewone-resolutie" title="Link to this heading"></a></h2>
+<p>Zet het vinkje <strong>Hoge resolutie</strong> uit. Zet de camera op ongeveer 40 cm en draai het plateau langzaam in één
+keer rond, drie keer op een andere hoogte. Dit gaat sneller, maar is veel grover.</p>
+</section>
+<section id="met-losse-opdrachten">
+<h2>Met losse opdrachten<a class="headerlink" href="#met-losse-opdrachten" title="Link to this heading"></a></h2>
+<p>Geef de opdrachten in de map <code class="docutils literal notranslate"><span class="pre">workspace</span></code>, met de Python-omgeving aan.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>matkalibratie.py<span class="w"> </span>--plato<span class="w"> </span><span class="m">249</span>.5<span class="w"> </span><span class="m">121</span>.5<span class="w">     </span><span class="c1"># nagemeten maten A en B</span>
+python<span class="w"> </span>scannen.py<span class="w"> </span>--plato<span class="w"> </span>--hoog<span class="w"> </span>mijn_object<span class="w">    </span><span class="c1"># spatie = start, r = opnieuw, q = klaar</span>
+python<span class="w"> </span>reconstrueer.py<span class="w"> </span>mijn_object<span class="w">              </span><span class="c1"># maakt mijn_object.stl</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="opstelling.html" class="btn btn-neutral float-left" title="De ideale opstelling" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="markermat.html" class="btn btn-neutral float-right" title="Object met markermat" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Mechatorium 2026.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ 
+
+</body>
+</html>

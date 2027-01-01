@@ -1,0 +1,207 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The app &mdash; OAK-D 3D-scanner documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="The ideal setup" href="opstelling.html" />
+    <link rel="prev" title="Installation" href="installatie.html" />
+ 
+<style>
+  .taalkeuze { display: flex; justify-content: center; gap: 6px; margin: 12px 0 2px; }
+  .wy-side-nav-search .taalkeuze a { margin: 0; padding: 4px 12px; border: 1px solid #ffffff99; border-radius: 4px;
+    color: #fff; font-size: 90%; font-weight: normal; }
+  .wy-side-nav-search .taalkeuze a:hover { background: #ffffff26; }
+  .wy-side-nav-search .taalkeuze a[aria-current] { background: #fff; color: #1f2a30; font-weight: bold; }
+</style>
+<link rel="alternate" hreflang="en" href="#" />
+<link rel="alternate" hreflang="nl" href="../nl/documentation/app.html" />
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            OAK-D 3D-scanner
+              <img src="../_static/mechatorium-logo-kleur.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+<div class="taalkeuze" role="group" aria-label="Taal / Language">
+  <a lang="en" data-taal="en" href="#" aria-current="true">English</a>
+  <a lang="nl" data-taal="nl" href="../nl/documentation/app.html">Nederlands</a>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div data-menu="en"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installatie.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">The app</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#making-a-scan">Making a scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#viewing-the-result">Viewing the result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#language">Language</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="opstelling.html">The ideal setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="draaiplateau.html">Small object on a turntable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="markermat.html">Object with a marker mat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zonder_mat.html">Object without a mat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ruimte.html">Scanning a room</a></li>
+<li class="toctree-l1"><a class="reference internal" href="werking.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently asked questions (FAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">OAK-D 3D-scanner</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">The app</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/documentation/app.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="the-app">
+<h1>The app<a class="headerlink" href="#the-app" title="Link to this heading"></a></h1>
+<p>Open a terminal in the <code class="docutils literal notranslate"><span class="pre">OAK-D-3D-scanner</span></code> folder and start the app:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="systeem" data-sync-id="linux" for="sd-tab-item-0">
+Linux</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./start.sh
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">./start.sh</span> <span class="pre">--snelkoppeling</span></code> adds the app to the application menu.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="systeem" data-sync-id="windows" for="sd-tab-item-1">
+Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<p>Double-click <code class="docutils literal notranslate"><span class="pre">start.bat</span></code>, or type this in the Command Prompt:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">start</span>.bat
+</pre></div>
+</div>
+<p>Leave the black window open while you use the app. You can also make a
+<a class="reference internal" href="installatie.html#windows-shortcut"><span class="std std-ref">shortcut on the desktop</span></a>.</p>
+</div>
+</div>
+<p>The app opens in its own window or in your browser. It only runs on your own computer and cannot be reached from
+the network. The app starts in Dutch the first time: choose <strong>English</strong> at the bottom left.</p>
+<p>If a tab or window of the app is still open from last time, the app uses that one instead of opening a new one. The
+page reconnects by itself. A web page cannot bring itself to the front, so look for the tab with a dot (●) before
+its name.</p>
+<section id="making-a-scan">
+<h2>Making a scan<a class="headerlink" href="#making-a-scan" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Choose <strong>Scan an object</strong> or <strong>Scan a room</strong>, and then how you want to scan.</p></li>
+<li><p>Click <strong>Start camera</strong>. The top of the screen always tells you what to do.</p></li>
+<li><p>Start capturing with the button or the <strong>space bar</strong>.</p></li>
+<li><p>Click <strong>Done, build the model</strong>. The calculation takes a few minutes.</p></li>
+</ol>
+<p><img alt="Preparing a scan on the turntable" src="../_images/app_voorbereiden.png" /></p>
+<p><img alt="While capturing, with the disc at the bottom right" src="../_images/app_opname.png" /></p>
+<p>The disc at the bottom right shows from above where you already have images. The outer ring is the low round, the
+centre is the high one. Green is enough, yellow is too few and grey is nothing yet.</p>
+</section>
+<section id="viewing-the-result">
+<h2>Viewing the result<a class="headerlink" href="#viewing-the-result" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>3D model:</strong> drag to rotate, scroll to zoom and drag with the right mouse button to pan.</p></li>
+<li><p><strong>Measure:</strong> click two points to get the distance.</p></li>
+<li><p><strong>Cut off at:</strong> cuts the model at a height so you can look inside.</p></li>
+<li><p><strong>Images:</strong> all captured photos. Look here first if a model is disappointing.</p></li>
+<li><p><strong>Recalculate:</strong> with more detail, a different scan area or a different bottom.</p></li>
+</ul>
+<p>Open other STL and PLY files by dragging them into the window.</p>
+</section>
+<section id="language">
+<h2>Language<a class="headerlink" href="#language" title="Link to this heading"></a></h2>
+<p>Choose Dutch or English at the bottom left. To add a language:</p>
+<ol class="arabic simple">
+<li><p>In the <code class="docutils literal notranslate"><span class="pre">workspace</span></code> folder, copy <code class="docutils literal notranslate"><span class="pre">web/talen/en.json</span></code> to, for example, <code class="docutils literal notranslate"><span class="pre">web/talen/de.json</span></code>.</p></li>
+<li><p>Change <code class="docutils literal notranslate"><span class="pre">naam</span></code> (the name of the language) and <code class="docutils literal notranslate"><span class="pre">opmaak</span></code> (the format code, such as <code class="docutils literal notranslate"><span class="pre">de-DE</span></code>), and translate the
+text to the right of each colon. Keep words in braces, such as <code class="docutils literal notranslate"><span class="pre">{n}</span></code>.</p></li>
+<li><p>Check it with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">test_talen.py</span></code>.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installatie.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="opstelling.html" class="btn btn-neutral float-right" title="The ideal setup" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Mechatorium 2026.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ 
+
+</body>
+</html>

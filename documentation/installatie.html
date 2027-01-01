@@ -1,0 +1,272 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; OAK-D 3D-scanner documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="The app" href="app.html" />
+    <link rel="prev" title="Introduction" href="overview.html" />
+ 
+<style>
+  .taalkeuze { display: flex; justify-content: center; gap: 6px; margin: 12px 0 2px; }
+  .wy-side-nav-search .taalkeuze a { margin: 0; padding: 4px 12px; border: 1px solid #ffffff99; border-radius: 4px;
+    color: #fff; font-size: 90%; font-weight: normal; }
+  .wy-side-nav-search .taalkeuze a:hover { background: #ffffff26; }
+  .wy-side-nav-search .taalkeuze a[aria-current] { background: #fff; color: #1f2a30; font-weight: bold; }
+</style>
+<link rel="alternate" hreflang="en" href="#" />
+<link rel="alternate" hreflang="nl" href="../nl/documentation/installatie.html" />
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            OAK-D 3D-scanner
+              <img src="../_static/mechatorium-logo-kleur.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+<div class="taalkeuze" role="group" aria-label="Taal / Language">
+  <a lang="en" data-taal="en" href="#" aria-current="true">English</a>
+  <a lang="nl" data-taal="nl" href="../nl/documentation/installatie.html">Nederlands</a>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div data-menu="en"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#manual-install">Installing by hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#camera-software-from-luxonis">Camera software from Luxonis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#testing-the-camera">Testing the camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#testing-without-a-camera">Testing without a camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#windows-shortcut">Shortcut on Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="app.html">The app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opstelling.html">The ideal setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="draaiplateau.html">Small object on a turntable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="markermat.html">Object with a marker mat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zonder_mat.html">Object without a mat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ruimte.html">Scanning a room</a></li>
+<li class="toctree-l1"><a class="reference internal" href="werking.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently asked questions (FAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">OAK-D 3D-scanner</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/documentation/installatie.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>You need Python 3.10 to 3.14. Choose your system:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="systeem" data-sync-id="linux" for="sd-tab-item-0">
+Linux</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<ol class="arabic">
+<li><p>Get the code:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Mechatorium/OAK-D-3D-scanner.git
+<span class="nb">cd</span><span class="w"> </span>OAK-D-3D-scanner
+</pre></div>
+</div>
+</li>
+<li><p>Give your user access to the camera. You only do this once:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;SUBSYSTEM==&quot;usb&quot;, ATTRS{idVendor}==&quot;03e7&quot;, MODE=&quot;0666&quot;&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/udev/rules.d/80-movidius.rules
+sudo<span class="w"> </span>udevadm<span class="w"> </span>control<span class="w"> </span>--reload-rules<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>udevadm<span class="w"> </span>trigger
+</pre></div>
+</div>
+</li>
+<li><p>Reconnect the camera, to a USB 3 port.</p></li>
+<li><p>Start the app:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./start.sh
+</pre></div>
+</div>
+</li>
+</ol>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="systeem" data-sync-id="windows" for="sd-tab-item-1">
+Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<ol class="arabic">
+<li><p>Install the <a class="reference external" href="https://www.python.org/downloads/windows/">Python install manager</a>. Then open the
+<strong>Command Prompt</strong> (search for <code class="docutils literal notranslate"><span class="pre">cmd</span></code> in the Start menu) and install Python 3.13:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>py install 3.13
+</pre></div>
+</div>
+</li>
+<li><p>Open <a class="reference external" href="https://github.com/Mechatorium/OAK-D-3D-scanner">the code on GitHub</a>, choose <strong>Code</strong> and <strong>Download ZIP</strong>,
+and extract the file. Rename the extracted folder <code class="docutils literal notranslate"><span class="pre">OAK-D-3D-scanner-main</span></code> to <code class="docutils literal notranslate"><span class="pre">OAK-D-3D-scanner</span></code> and put it in a
+short location without accents or other special characters, such as <code class="docutils literal notranslate"><span class="pre">C:\OAK-D-3D-scanner</span></code>. You should see
+<code class="docutils literal notranslate"><span class="pre">start.bat</span></code> and the <code class="docutils literal notranslate"><span class="pre">workspace</span></code> folder directly inside it.</p></li>
+<li><p>Connect the camera to a USB 3 port. Windows does not need the udev rule that Linux uses.</p></li>
+<li><p>Double-click <code class="docutils literal notranslate"><span class="pre">start.bat</span></code>. If Windows shows a warning about an unknown publisher, choose <strong>More info</strong> and
+<strong>Run anyway</strong>.</p></li>
+</ol>
+</div>
+</div>
+<p>The start script creates a Python environment in the <code class="docutils literal notranslate"><span class="pre">.venv</span></code> folder if needed, installs the packages and opens
+the app. The first time takes a few minutes and needs an internet connection. After that the app starts right away. After
+an update, the script only installs the packages again if the list has changed.</p>
+<section id="manual-install">
+<span id="installing-by-hand"></span><h2>Installing by hand<a class="headerlink" href="#manual-install" title="Link to this heading"></a></h2>
+<p>You need these steps for the camera test and the other separate commands. If you have used the start script,
+<code class="docutils literal notranslate"><span class="pre">.venv</span></code> already exists and you can skip the lines with <code class="docutils literal notranslate"><span class="pre">venv</span> <span class="pre">.venv</span></code> and <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code>. Open a terminal in the
+<code class="docutils literal notranslate"><span class="pre">OAK-D-3D-scanner</span></code> folder:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="systeem" data-sync-id="linux" for="sd-tab-item-2">
+Linux</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>workspace/requirements.txt
+<span class="nb">cd</span><span class="w"> </span>workspace
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="systeem" data-sync-id="windows" for="sd-tab-item-3">
+Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>py -V:3.13 -m venv .venv
+.venv\Scripts\activate
+pip install -r workspace\requirements.txt
+<span class="k">cd</span> workspace
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="camera-software-from-luxonis">
+<h2>Camera software from Luxonis<a class="headerlink" href="#camera-software-from-luxonis" title="Link to this heading"></a></h2>
+<p>The start script and the <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> step above also install the camera software, DepthAI v3. You do not have to install
+anything else for the scanner. Luxonis, the maker of the camera, has its own instructions (in English):</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.luxonis.com/software-v3/depthai/">Installing DepthAI v3</a> on Linux and Windows.</p></li>
+<li><p><a class="reference external" href="https://docs.luxonis.com/hardware/platform/deploy/usb-deployment-guide">Connecting the camera over USB</a>: access on Linux, choosing a cable, and what to do if
+the camera is not found or drops out.</p></li>
+<li><p><a class="reference external" href="https://docs.luxonis.com/software-v3/depthai/tools/oak-viewer">OAK Viewer</a>: an optional program for Linux and Windows to view the camera image and
+check that the camera works. Close it before you start the scanner.</p></li>
+</ul>
+<p>Use the DepthAI <strong>v3</strong> pages. Older Luxonis pages describe v2, which does not work with this scanner.</p>
+</section>
+<section id="testing-the-camera">
+<h2>Testing the camera<a class="headerlink" href="#testing-the-camera" title="Link to this heading"></a></h2>
+<p>First activate the Python environment and go to the <code class="docutils literal notranslate"><span class="pre">workspace</span></code> folder, as described under
+<a class="reference internal" href="#manual-install">Installing by hand</a>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>cameratest.py<span class="w">            </span><span class="c1"># with the marker mat in view, from about 50 cm</span>
+python<span class="w"> </span>cameratest.py<span class="w"> </span>--hoog<span class="w">     </span><span class="c1"># colour camera above the turntable, from about 30 cm</span>
+</pre></div>
+</div>
+<p>The first test shows whether the mat is recognised and how far off the measured depth is. The second measures
+how sharp the colour camera is and saves a photo as <code class="docutils literal notranslate"><span class="pre">cameratest_hoog.jpg</span></code>.</p>
+</section>
+<section id="testing-without-a-camera">
+<h2>Testing without a camera<a class="headerlink" href="#testing-without-a-camera" title="Link to this heading"></a></h2>
+<p>These tests simulate a complete scan and compare the model with the true shape. Run them in the
+<code class="docutils literal notranslate"><span class="pre">workspace</span></code> folder too.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>open3d<span class="w">                       </span><span class="c1"># only needed for these tests</span>
+python<span class="w"> </span>test_simulatie_plato.py<span class="w"> </span>--hoog<span class="w">    </span><span class="c1"># turntable, high resolution</span>
+python<span class="w"> </span>test_simulatie_plato.py<span class="w">           </span><span class="c1"># turntable, normal resolution</span>
+python<span class="w"> </span>test_simulatie.py<span class="w">                 </span><span class="c1"># marker mat</span>
+python<span class="w"> </span>test_simulatie_vrij.py<span class="w">            </span><span class="c1"># without a mat</span>
+python<span class="w"> </span>test_simulatie_ruimte.py<span class="w">          </span><span class="c1"># room</span>
+</pre></div>
+</div>
+</section>
+<section id="windows-shortcut">
+<span id="shortcut-on-windows"></span><h2>Shortcut on Windows<a class="headerlink" href="#windows-shortcut" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Right-click the desktop and choose <strong>New</strong> and <strong>Shortcut</strong>.</p></li>
+<li><p>Enter this location: <code class="docutils literal notranslate"><span class="pre">C:\OAK-D-3D-scanner\start.bat</span></code></p></li>
+<li><p>Name it <em>3D-scanner</em>.</p></li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">--snelkoppeling</span></code> option of <code class="docutils literal notranslate"><span class="pre">start.sh</span></code> only works on Linux.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="overview.html" class="btn btn-neutral float-left" title="Introduction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="app.html" class="btn btn-neutral float-right" title="The app" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Mechatorium 2026.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ 
+
+</body>
+</html>

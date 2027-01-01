@@ -1,0 +1,216 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Object with a marker mat &mdash; OAK-D 3D-scanner documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Object without a mat" href="zonder_mat.html" />
+    <link rel="prev" title="Small object on a turntable" href="draaiplateau.html" />
+ 
+<style>
+  .taalkeuze { display: flex; justify-content: center; gap: 6px; margin: 12px 0 2px; }
+  .wy-side-nav-search .taalkeuze a { margin: 0; padding: 4px 12px; border: 1px solid #ffffff99; border-radius: 4px;
+    color: #fff; font-size: 90%; font-weight: normal; }
+  .wy-side-nav-search .taalkeuze a:hover { background: #ffffff26; }
+  .wy-side-nav-search .taalkeuze a[aria-current] { background: #fff; color: #1f2a30; font-weight: bold; }
+</style>
+<link rel="alternate" hreflang="en" href="#" />
+<link rel="alternate" hreflang="nl" href="../nl/documentation/markermat.html" />
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            OAK-D 3D-scanner
+              <img src="../_static/mechatorium-logo-kleur.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+<div class="taalkeuze" role="group" aria-label="Taal / Language">
+  <a lang="en" data-taal="en" href="#" aria-current="true">English</a>
+  <a lang="nl" data-taal="nl" href="../nl/documentation/markermat.html">Nederlands</a>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div data-menu="en"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installatie.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app.html">The app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opstelling.html">The ideal setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="draaiplateau.html">Small object on a turntable</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Object with a marker mat</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#making-the-mat">Making the mat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calibrate-mat">Calibrating the mat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scanning">Scanning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#with-separate-commands">With separate commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="zonder_mat.html">Object without a mat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ruimte.html">Scanning a room</a></li>
+<li class="toctree-l1"><a class="reference internal" href="werking.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently asked questions (FAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">OAK-D 3D-scanner</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Object with a marker mat</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/documentation/markermat.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="object-with-a-marker-mat">
+<h1>Object with a marker mat<a class="headerlink" href="#object-with-a-marker-mat" title="Link to this heading"></a></h1>
+<p>For objects up to 30 × 30 × 30 cm. The object stands on a printed mat and you walk around it with the camera.</p>
+<section id="making-the-mat">
+<h2>Making the mat<a class="headerlink" href="#making-the-mat" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Print <code class="docutils literal notranslate"><span class="pre">markermat.pdf</span></code>: 6 sheets of A4, landscape, at <strong>100%</strong>. The text on the mat is in Dutch.</p></li>
+<li><p>Stick the sheets on a flat board with the paper edges touching: 2 side by side and 3 above each other. Each
+sheet says where it belongs.</p></li>
+<li><p><a class="reference internal" href="#calibrate-mat">Calibrate the mat</a>.</p></li>
+</ol>
+<p>You can make a smaller mat for small objects:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>workspace
+python<span class="w"> </span>markermat.py<span class="w"> </span>--kolommen<span class="w"> </span><span class="m">1</span><span class="w"> </span>--rijen<span class="w"> </span><span class="m">2</span><span class="w"> </span>-o<span class="w"> </span>small.pdf
+</pre></div>
+</div>
+<p>Then scan with separate commands and pass <code class="docutils literal notranslate"><span class="pre">--kolommen</span> <span class="pre">1</span> <span class="pre">--rijen</span> <span class="pre">2</span></code> to <code class="docutils literal notranslate"><span class="pre">scannen.py</span></code> as well.</p>
+</section>
+<section id="calibrate-mat">
+<span id="calibrating-the-mat"></span><h2>Calibrating the mat<a class="headerlink" href="#calibrate-mat" title="Link to this heading"></a></h2>
+<p>A printer often makes the mat slightly too small or too large, and then the dimensions of your scan are wrong.
+Measure one sheet, from black edge to black edge:</p>
+<ul class="simple">
+<li><p><strong>A, width:</strong> from the left edge of the first marker to the right edge of the fifth. Should be 258 mm.</p></li>
+<li><p><strong>B, height:</strong> from the top edge of the top marker to the bottom edge of the bottom one. Should be 150 mm.</p></li>
+</ul>
+<p>Enter the measurements under <strong>Calibrate mat</strong> in the app, or use <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">matkalibratie.py</span> <span class="pre">256.5</span> <span class="pre">149</span></code>. Each scan
+remembers the calibration of that moment. If you print a new mat, measure again.</p>
+</section>
+<section id="scanning">
+<h2>Scanning<a class="headerlink" href="#scanning" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Put the object in the middle of the mat and do not move it after that.</p></li>
+<li><p>Walk around it calmly, at a distance of <strong>45 to 80 cm</strong>.</p></li>
+<li><p>Make three rounds: low, at an angle and high.</p></li>
+<li><p>Always keep the whole object and part of the mat in view.</p></li>
+</ol>
+</section>
+<section id="with-separate-commands">
+<h2>With separate commands<a class="headerlink" href="#with-separate-commands" title="Link to this heading"></a></h2>
+<p>Run the commands in the <code class="docutils literal notranslate"><span class="pre">workspace</span></code> folder, with the Python environment activated.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scannen.py<span class="w"> </span>my_object
+python<span class="w"> </span>reconstrueer.py<span class="w"> </span>my_object
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option of <code class="docutils literal notranslate"><span class="pre">reconstrueer.py</span></code></p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--voxel</span> <span class="pre">1.5</span></code></p></td>
+<td><p>Detail in mm; smaller is finer and slower</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--doos</span> <span class="pre">150</span></code></p></td>
+<td><p>Smaller scan area, for a small object</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--onderkant</span> <span class="pre">6</span></code></p></td>
+<td><p>Trims more above the table</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--marker</span> <span class="pre">38.5</span></code></p></td>
+<td><p>Measured width of a marker, without calibration</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--kalibratie</span> <span class="pre">1</span></code></p></td>
+<td><p>Uses the calibration that is stored now</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="draaiplateau.html" class="btn btn-neutral float-left" title="Small object on a turntable" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="zonder_mat.html" class="btn btn-neutral float-right" title="Object without a mat" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Mechatorium 2026.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ 
+
+</body>
+</html>

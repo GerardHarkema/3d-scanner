@@ -1,0 +1,175 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scanning a room &mdash; OAK-D 3D-scanner documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="How it works" href="werking.html" />
+    <link rel="prev" title="Object without a mat" href="zonder_mat.html" />
+ 
+<style>
+  .taalkeuze { display: flex; justify-content: center; gap: 6px; margin: 12px 0 2px; }
+  .wy-side-nav-search .taalkeuze a { margin: 0; padding: 4px 12px; border: 1px solid #ffffff99; border-radius: 4px;
+    color: #fff; font-size: 90%; font-weight: normal; }
+  .wy-side-nav-search .taalkeuze a:hover { background: #ffffff26; }
+  .wy-side-nav-search .taalkeuze a[aria-current] { background: #fff; color: #1f2a30; font-weight: bold; }
+</style>
+<link rel="alternate" hreflang="en" href="#" />
+<link rel="alternate" hreflang="nl" href="../nl/documentation/ruimte.html" />
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            OAK-D 3D-scanner
+              <img src="../_static/mechatorium-logo-kleur.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+<div class="taalkeuze" role="group" aria-label="Taal / Language">
+  <a lang="en" data-taal="en" href="#" aria-current="true">English</a>
+  <a lang="nl" data-taal="nl" href="../nl/documentation/ruimte.html">Nederlands</a>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div data-menu="en"><p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installatie.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app.html">The app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opstelling.html">The ideal setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="draaiplateau.html">Small object on a turntable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="markermat.html">Object with a marker mat</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zonder_mat.html">Object without a mat</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Scanning a room</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#with-separate-commands">With separate commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="werking.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Frequently asked questions (FAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">OAK-D 3D-scanner</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Scanning a room</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/documentation/ruimte.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="scanning-a-room">
+<h1>Scanning a room<a class="headerlink" href="#scanning-a-room" title="Link to this heading"></a></h1>
+<p>You get a 3D model of the room and a floor plan with dimensions, which you can print to scale or open in FreeCAD.</p>
+<div class="admonition note">
+<p class="admonition-title">Notitie</p>
+<p>The room scanner has been tested with a simulated room. In a real room, always check a few dimensions.</p>
+</div>
+<ol class="arabic simple">
+<li><p>Turn on the lights. Hang newspapers or sheets of text on bare walls, otherwise the camera measures nothing
+there.</p></li>
+<li><p>Choose <strong>Scan a room</strong>. Stand in the middle, 1 to 3 m from the walls, and aim at a corner with things in it.</p></li>
+<li><p>Walk and turn calmly around three times: straight ahead, angled up and angled down.</p></li>
+<li><p>End where you started. Do not move anything along the way.</p></li>
+</ol>
+<p><img alt="Floor plan of a simulated room" src="../_images/plattegrond.png" /></p>
+<p>On the floor plan, a black line is a measured wall. Blue is an opening, such as a door. Dashed means it was not
+measured as a wall.</p>
+<p><strong>FreeCAD.</strong> The floor plan is also saved as a FreeCAD file (<code class="docutils literal notranslate"><span class="pre">.FCStd</span></code>), in millimetres. It contains the drawing
+with dimensions and the walls in 3D, up to the measured ceiling height. Hide the group <em>Walls in 3D</em> with the space bar to
+see only the drawing. The camera only sees the inside of a wall, so every wall is drawn 10 cm thick. An opening runs
+up to the ceiling, and a transparent wall was not measured. If the ceiling was not measured, the walls are
+2.5 m high. For an older scan, use <em>Recalculate</em> to create the file.</p>
+<p><strong>Scale.</strong> Measure one wall. If it is not right, enter the <strong>Scale correction</strong> under <strong>Recalculate</strong>: the measured
+length divided by the length on the floor plan.</p>
+<section id="with-separate-commands">
+<h2>With separate commands<a class="headerlink" href="#with-separate-commands" title="Link to this heading"></a></h2>
+<p>Run the commands in the <code class="docutils literal notranslate"><span class="pre">workspace</span></code> folder, with the Python environment activated.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>ruimte_scannen.py<span class="w"> </span>living_room
+python<span class="w"> </span>ruimte_model.py<span class="w"> </span>living_room
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="zonder_mat.html" class="btn btn-neutral float-left" title="Object without a mat" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="werking.html" class="btn btn-neutral float-right" title="How it works" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Mechatorium 2026.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ 
+
+</body>
+</html>
